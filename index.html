@@ -149,6 +149,16 @@ details.method summary{cursor:pointer;color:var(--ink);font-weight:600;font-size
 .list .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .list .nm small{display:block;color:var(--muted);font-size:11px}
 .list .val{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
+.ov-list{margin:16px 0 4px}
+.ov-list > summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:6px}
+.ov-list > summary::-webkit-details-marker{display:none}
+.ov-list > summary .section-title{flex:1;min-width:0;margin:0}
+.ov-toggle{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--line);border-radius:14px;padding:3px 10px;background:#fff}
+.ov-list > summary:hover .ov-toggle{background:var(--soft)}
+.ov-list > summary:focus-visible{outline:3px solid #e0a21a;outline-offset:2px;border-radius:6px}
+.ov-toggle i{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg) translate(-1px,-1px);transition:transform .15s}
+.ov-list:not([open]) .ov-toggle i{transform:rotate(45deg) translate(-2px,-2px)}
+.ov-list[open] .when-closed,.ov-list:not([open]) .when-open{display:none}
 .pub-card{background:var(--accent-soft);border:1px solid #bcd8cb;border-radius:10px;padding:12px;margin-bottom:16px}
 .pub-card .section-title{margin-top:0}
 .pub-lead{margin:0 0 10px;font-size:14px;font-weight:600;line-height:1.5}
@@ -351,7 +361,7 @@ const I18N = {
     title:'文山區屋頂太陽能潛力地圖', subtitle:'臺北市文山區 · 建物屋頂光電初步評估', docTitle:'文山區屋頂太陽能潛力地圖',
     searchPh:'搜尋建物名稱、編號或道路', about:'關於本圖',
     tabLayers:'圖層', tabBuilding:'建物資訊', tabOverview:'全區統計',
-    grpThematic:'主題圖層', ddNone:'未開啟任何圖層', grpReference:'參考圖層', grpBasemap:'底圖',
+    grpThematic:'主題圖層', collapse:'收合', expand:'展開', ddNone:'未開啟任何圖層', grpReference:'參考圖層', grpBasemap:'底圖',
     lyrBuildings:'建物太陽能潛力', lyrBuildingsSub:'10,488 棟建物，依發電潛力分級上色',
     colorBy:'上色依據', metricKwh:'整棟年發電量', metricKwhm2:'每 m² 年發電量（日照）',
     hintKwh:'顏色代表「整棟建物一年可發多少電」。屋頂越大，數值越高，適合找大型案場。',
@@ -413,7 +423,7 @@ const I18N = {
     title:'Wenshan Rooftop Solar Potential', subtitle:'Wenshan District, Taipei · Rooftop PV screening map', docTitle:'Wenshan Rooftop Solar Potential',
     searchPh:'Search building name, ID or road', about:'About',
     tabLayers:'Layers', tabBuilding:'Building', tabOverview:'Overview',
-    grpThematic:'Thematic layers', ddNone:'No layers on', grpReference:'Reference layers', grpBasemap:'Basemap',
+    grpThematic:'Thematic layers', collapse:'Collapse', expand:'Expand', ddNone:'No layers on', grpReference:'Reference layers', grpBasemap:'Basemap',
     lyrBuildings:'Building solar potential', lyrBuildingsSub:'10,488 buildings, classed by generation potential',
     colorBy:'Color by', metricKwh:'Whole building', metricKwhm2:'Per m² (sunlight)',
     hintKwh:'Colour shows how much the whole building could generate in a year. Bigger roofs score higher, which helps find large sites.',
@@ -948,6 +958,12 @@ const largeKwh = largeIdx.reduce((s, j) => s + kwhMap[j], 0);
 const pct = (a, b) => fmt(a / b * 100, 1);
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 const byType = (() => { const m = new Map(); rows.forEach((r, j) => { const k = r[7] || ''; m.set(k, (m.get(k) || 0) + kwhMap[j]); }); const arr = [...m].sort((a, b) => b[1] - a[1]); const top = arr.slice(0, 6); const rest = arr.slice(6).reduce((s, x) => s + x[1], 0); return [...top, ['__other', rest]]; })();
+// Collapsible top-10 lists; open state survives re-renders (language / filter changes)
+const listOpen = {pub: true, top: true};
+const topList = (key, title, hint, idx) => `<details class="ov-list" data-list="${key}"${listOpen[key] ? ' open' : ''}>
+  <summary><span class="section-title">${title}</span><span class="ov-toggle"><span class="when-open">${t('collapse')}</span><span class="when-closed">${t('expand')}</span><i aria-hidden="true"></i></span></summary>
+  ${hint ? `<p class="hint" style="margin:-2px 0 6px">${hint}</p>` : ''}<div class="list">${idx.map((j, i) => `<button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${energy(kwhMap[j])}</span></button>`).join('')}</div>
+</details>`;
 function renderOverview() {
   const P = $('pane-overview'); const maxT = Math.max(...byType.map(x => x[1]));
   P.innerHTML = `
@@ -964,18 +980,17 @@ function renderOverview() {
     <button type="button" class="btn ${S.filter === 'public' ? '' : 'primary'}" data-filter="${S.filter === 'public' ? 'all' : 'public'}">${S.filter === 'public' ? t('fAll') : t('ovPubShow')}</button>
     <p class="hint">${t('ovPubHint')}</p>
   </div>
-  <div class="section-title">${t('ovPubTop')}</div>
-  <div class="list">${pubTop.map((j, i) => `<button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${energy(kwhMap[j])}</span></button>`).join('')}</div>
+  ${topList('pub', t('ovPubTop'), '', pubTop)}
   <div class="pub-card" style="margin-top:16px">
     <p class="pub-lead">${fill(t('ovLargeLead'), {n: fmt(largeIdx.length), pn: pct(largeIdx.length, rows.length), pg: pct(largeKwh, totalKwh)})}</p>
     <button type="button" class="btn" data-filter="${S.filter === 'large' ? 'all' : 'large'}">${S.filter === 'large' ? t('fAll') : t('ovLargeShow')}</button>
   </div>
-  <div class="section-title" style="margin-top:20px">${t('ovTop')}</div><p class="hint" style="margin:-4px 0 6px">${t('ovTopHint')}</p>
-  <div class="list">${top10.map((j, i) => `<button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${energy(kwhMap[j])}</span></button>`).join('')}</div>
+  ${topList('top', t('ovTop'), t('ovTopHint'), top10)}
   <div class="section-title" style="margin-top:20px">${t('ovByType')}</div>
   <div class="bars">${byType.map(([k, v]) => `<div class="bar"><span>${k === '__other' ? t('typeOther') : bClass(k)}</span><i style="width:${Math.max(2, v / maxT * 100)}%"></i><b>${energy(v)}</b></div>`).join('')}</div>`;
   P.querySelectorAll('[data-nm]').forEach(el => el.textContent = bName(rows[+el.dataset.nm]));
   P.querySelectorAll('[data-go]').forEach(b => b.onclick = () => select(+b.dataset.go));
+  P.querySelectorAll('details[data-list]').forEach(d => d.addEventListener('toggle', () => { listOpen[d.dataset.list] = d.open; }));
   P.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { setFilter(b.dataset.filter); if (b.dataset.filter !== 'all') { fitBox(wenshan); schedule(); } });
 }
 
