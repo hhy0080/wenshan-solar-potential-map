@@ -554,10 +554,11 @@ function schedule() { if (!queued) { queued = true; requestAnimationFrame(() => 
 
 /* ---------------- tiles ---------------- */
 const tileCache = new Map();
-const TILE = {emap: 'EMAP', photo: 'PHOTO2'};
+// NLSC layers: EMAP = 通用電子地圖 (Chinese labels), EMAP8 = Taiwan e-Map (English labels), PHOTO2 = orthophoto
+const TILE = {emap: {zh: 'EMAP', en: 'EMAP8'}, photo: 'PHOTO2'};
 let tileState = {pending: false, failed: false};
 function drawTiles(sc, left, top, w, h) {
-  const layer = TILE[S.basemap]; if (!layer) { tileState = {pending: false, failed: false}; return; }
+  const src = TILE[S.basemap], layer = src && typeof src === 'object' ? src[lang] : src; if (!layer) { tileState = {pending: false, failed: false}; return; }
   // Pick the tile level that matches real screen pixels (incl. Windows display scaling); NLSC serves up to level 20
   const z = Math.min(20, Math.max(0, Math.ceil(zoom + Math.log2(pixelRatio) - 0.15))), n = 2 ** z, size = sc / n;
   ctx.imageSmoothingQuality = 'high';
