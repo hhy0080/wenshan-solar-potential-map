@@ -54,6 +54,18 @@ a{color:var(--accent)}
 .section-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:4px 0 8px}
 .section-title + .section-title{margin-top:0}
 .group{margin-bottom:20px}
+/* thematic layers dropdown */
+.dd{border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.dd > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px}
+.dd > summary::-webkit-details-marker{display:none}
+.dd > summary:hover{background:rgba(0,0,0,.03)}
+.dd > summary:focus-visible{outline:3px solid #e0a21a;outline-offset:2px}
+.dd-txt{flex:1;min-width:0}
+.dd-txt .section-title{display:block;margin:0 0 2px}
+.dd-on{display:block;font-size:13px;color:var(--ink,#21403a);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .15s;flex:none}
+.dd[open] .dd-chev{transform:rotate(-135deg) translateY(-1px)}
+.dd-body{padding:0 8px 2px}
 
 .layer{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
 .layer.on{border-color:#bcd8cb;background:#fbfdfb}
@@ -66,8 +78,6 @@ a{color:var(--accent)}
 .sw-p{background:linear-gradient(135deg,#fff3c4,#fbaa55,#d24a22)}
 .sw-d{background:#fff;border:2px solid var(--wen)}
 .sw-3{background:linear-gradient(180deg,#8fb3a3 0 45%,#4d6f63 45%)}
-.sw-r{background:repeating-linear-gradient(135deg,#fff 0 5px,#e9e2cf 5px 8px)}
-.sw-l{background:#fff;display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--muted)}
 .switch{position:relative;width:38px;height:22px;flex:none}
 .switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .switch span{position:absolute;inset:0;border-radius:11px;background:#c9d3ce;transition:.15s;pointer-events:none}
@@ -87,11 +97,10 @@ input[type=range]{flex:1;min-width:0;width:100%;margin:0;accent-color:var(--acce
 .sub-check{display:flex;align-items:center;gap:8px;font-size:13px}
 .sub-check input{accent-color:var(--accent);width:16px;height:16px}
 
-.basemaps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.basemaps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .basemaps button{border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px;text-align:center;font-size:12px;line-height:1.3}
 .basemaps button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);color:var(--accent);font-weight:600}
 .basemaps i{display:block;height:44px;border-radius:6px;margin-bottom:6px}
-.bm-street{background:linear-gradient(90deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(0deg,transparent 40%,#fff 40% 47%,transparent 47%),#ecebe3}
 .bm-emap{background:linear-gradient(90deg,transparent 44%,#f7d27a 44% 52%,transparent 52%),linear-gradient(20deg,transparent 46%,#fff 46% 53%,transparent 53%),#dfeedd}
 .bm-photo{background:radial-gradient(circle at 30% 30%,#7a8b62,transparent 40%),radial-gradient(circle at 70% 65%,#8e8a7a,transparent 45%),#4e5f47}
 .note{font-size:12px;color:var(--muted);background:var(--soft);border-radius:8px;padding:8px 10px;margin-top:8px}
@@ -237,8 +246,9 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
     </div>
 
     <section class="pane" id="pane-layers" role="tabpanel" aria-labelledby="tab-layers">
-      <div class="group">
-        <div class="section-title" data-i18n="grpThematic"></div>
+      <details class="group dd" id="thematic" open>
+        <summary><span class="dd-txt"><span class="section-title" data-i18n="grpThematic"></span><span class="dd-on" id="thematicOn"></span></span><span class="dd-chev" aria-hidden="true"></span></summary>
+        <div class="dd-body">
 
         <div class="layer" data-layer="buildings">
           <div class="layer-head">
@@ -287,30 +297,12 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
             <label class="switch"><input type="checkbox" data-toggle="mode3d" data-i18n-aria="lyr3d"><span></span></label>
           </div>
         </div>
-      </div>
-
-      <div class="group">
-        <div class="section-title" data-i18n="grpReference"></div>
-        <div class="layer" data-layer="roads">
-          <div class="layer-head">
-            <span class="swatch sw-r"></span>
-            <div class="txt"><strong data-i18n="lyrRoads"></strong><small data-i18n="lyrRoadsSub"></small></div>
-            <label class="switch"><input type="checkbox" data-toggle="roads" data-i18n-aria="lyrRoads"><span></span></label>
-          </div>
         </div>
-        <div class="layer" data-layer="labels">
-          <div class="layer-head">
-            <span class="swatch sw-l">Aa</span>
-            <div class="txt"><strong data-i18n="lyrLabels"></strong><small data-i18n="lyrLabelsSub"></small></div>
-            <label class="switch"><input type="checkbox" data-toggle="labels" data-i18n-aria="lyrLabels"><span></span></label>
-          </div>
-        </div>
-      </div>
+      </details>
 
       <div class="group">
         <div class="section-title" data-i18n="grpBasemap"></div>
         <div class="basemaps" role="group" data-i18n-aria="grpBasemap">
-          <button type="button" data-basemap="street"><i class="bm-street"></i><span data-i18n="bmStreet"></span></button>
           <button type="button" data-basemap="emap"><i class="bm-emap"></i><span data-i18n="bmEmap"></span></button>
           <button type="button" data-basemap="photo"><i class="bm-photo"></i><span data-i18n="bmPhoto"></span></button>
         </div>
@@ -359,7 +351,7 @@ const I18N = {
     title:'文山區屋頂太陽能潛力地圖', subtitle:'臺北市文山區 · 建物屋頂光電初步評估', docTitle:'文山區屋頂太陽能潛力地圖',
     searchPh:'搜尋建物名稱、編號或道路', about:'關於本圖',
     tabLayers:'圖層', tabBuilding:'建物資訊', tabOverview:'全區統計',
-    grpThematic:'主題圖層', grpReference:'參考圖層', grpBasemap:'底圖',
+    grpThematic:'主題圖層', ddNone:'未開啟任何圖層', grpReference:'參考圖層', grpBasemap:'底圖',
     lyrBuildings:'建物太陽能潛力', lyrBuildingsSub:'10,488 棟建物，依發電潛力分級上色',
     colorBy:'上色依據', metricKwh:'整棟年發電量', metricKwhm2:'每 m² 年發電量（日照）',
     hintKwh:'顏色代表「整棟建物一年可發多少電」。屋頂越大，數值越高，適合找大型案場。',
@@ -421,7 +413,7 @@ const I18N = {
     title:'Wenshan Rooftop Solar Potential', subtitle:'Wenshan District, Taipei · Rooftop PV screening map', docTitle:'Wenshan Rooftop Solar Potential',
     searchPh:'Search building name, ID or road', about:'About',
     tabLayers:'Layers', tabBuilding:'Building', tabOverview:'Overview',
-    grpThematic:'Thematic layers', grpReference:'Reference layers', grpBasemap:'Basemap',
+    grpThematic:'Thematic layers', ddNone:'No layers on', grpReference:'Reference layers', grpBasemap:'Basemap',
     lyrBuildings:'Building solar potential', lyrBuildingsSub:'10,488 buildings, classed by generation potential',
     colorBy:'Color by', metricKwh:'Whole building', metricKwhm2:'Per m² (sunlight)',
     hintKwh:'Colour shows how much the whole building could generate in a year. Bigger roofs score higher, which helps find large sites.',
@@ -518,8 +510,8 @@ const classOf = (v, br) => br.filter(b => v >= b).length;
 
 /* ---------------- state ---------------- */
 const S = {
-  basemap: 'street', mode3d: false, metric: 'kwh', style: 'fill', filter: 'all',
-  layers: {buildings: true, pvout: false, districts: true, dim: true, roads: true, labels: true, genLabels: true, pvLabels: true},
+  basemap: 'emap', mode3d: false, metric: 'kwh', style: 'fill', filter: 'all',
+  layers: {buildings: true, pvout: false, districts: true, dim: true, genLabels: true, pvLabels: true},
   opacity: {buildings: 85, pvout: 60},
   rate: DEFAULT_RATE, selected: -1, hover: -1, covers: new Map(), legendOpen: innerWidth >= 1100 && innerHeight >= 720
 };
@@ -606,8 +598,8 @@ function draw() {
   pixelRatio = Math.min(devicePixelRatio || 1, 2);
   if (canvas.width !== Math.round(w * pixelRatio) || canvas.height !== Math.round(h * pixelRatio)) { canvas.width = Math.round(w * pixelRatio); canvas.height = Math.round(h * pixelRatio); }
   ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-  const photo = S.basemap === 'photo', street = S.basemap === 'street';
-  ctx.fillStyle = photo ? '#3d4a3a' : street ? '#f1f0e9' : '#eef0ea'; ctx.fillRect(0, 0, w, h);
+  const photo = S.basemap === 'photo';
+  ctx.fillStyle = photo ? '#3d4a3a' : '#eef0ea'; ctx.fillRect(0, 0, w, h);
   const sc = 256 * 2 ** zoom, left = center[0] * sc - w / 2, top = center[1] * sc - h / (2 * tilt());
   const xy = p => [p[0] * sc - left, (p[1] * sc - top) * tilt()];
   const visible = s => s.maxX * sc >= left && s.minX * sc < left + w && s.maxY * sc >= top && s.minY * sc < top + h / tilt() + (S.mode3d ? 200 : 0);
@@ -634,18 +626,6 @@ function draw() {
     const p = new Path2D(); p.rect(-10, -10, w + 20, h + 20);
     for (const r of wenshan.rings) r.forEach((q, i) => { const a = xy(q); i ? p.lineTo(a[0], a[1]) : p.moveTo(a[0], a[1]); });
     ctx.fillStyle = photo ? 'rgba(20,28,24,.45)' : 'rgba(244,244,238,.62)'; ctx.fill(p, 'evenodd');
-  }
-
-  // Roads
-  const activeRoads = S.layers.roads && zoom >= 12.5 ? roads.filter(visible).filter(r => zoom >= 16 || !PED.test(r.kind)).filter(r => zoom >= 14 || MAJOR.test(r.kind)) : [];
-  if (activeRoads.length) {
-    const width = r => { const f = 2 ** (zoom - 17); if (MAJOR.test(r.kind)) return Math.max(2.2, Math.min(14, 7 * f)); if (PED.test(r.kind)) return Math.max(.8, Math.min(4, 1.2 * f)); return Math.max(1, Math.min(8, 3.3 * f)); };
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha = photo ? .45 : S.basemap === 'emap' ? .7 : 1;
-    for (const edge of [true, false]) for (const r of activeRoads) {
-      const m = MAJOR.test(r.kind); ctx.lineWidth = width(r) + (edge ? (m ? 1.5 : .9) : 0);
-      ctx.strokeStyle = edge ? (m ? '#a4a68c' : '#b8c0b6') : (m ? '#fff1c8' : '#ffffff'); ctx.stroke(pathOf(r.v));
-    }
-    ctx.globalAlpha = 1;
   }
 
   // District boundaries
@@ -746,13 +726,10 @@ function draw() {
   };
   if (S.selected >= 0) { const s = shown.find(q => q[2] === S.selected); if (s) { const m = model(S.selected, coverOf(S.selected), S.rate); label(bName(rows[S.selected]).split(' · ')[0] + ' · ' + energy(m.gen), s[0], s[1] - 22, {bg: '#d6246e', color: '#fff', force: true}); } }
   if (S.layers.pvout && S.layers.pvLabels && zoom >= 13 && zoom < 16.5) for (const c of pvCells) { if (!visible(c)) continue; const a = xy([(c.minX + c.maxX) / 2, (c.minY + c.maxY) / 2]); label(c.v.toFixed(2), a[0], a[1], {halo: 'rgba(255,255,255,.85)', color: '#8a3412', size: 11, weight: 700}); }
-  if (S.layers.labels && S.layers.districts && zoom < 15) for (const d of districts) { const a = xy(d.lp); const nm = lang === 'zh' ? d.zh : d.en.replace(' District', ''); label(nm, a[0], a[1], {halo: photo ? 'rgba(0,0,0,.6)' : 'rgba(255,255,255,.9)', color: d === wenshan ? (photo ? '#ffb184' : '#a3360a') : (photo ? '#fff' : '#5a6964'), size: d === wenshan ? 16 : 13, weight: 700}); }
   if (S.layers.buildings && S.layers.genLabels && zoom >= 17) {
     const vis = shown.filter(([x, y]) => x > 30 && x < w - 30 && y > 20 && y < h - 20).sort((a, b) => kwhMap[b[2]] - kwhMap[a[2]]);
     for (const [x, y, j] of vis.filter(q => q[2] !== S.selected && passes(q[2])).slice(0, zoom >= 18 ? 50 : 25)) { const m = model(j, coverOf(j), S.rate); label(energy(m.gen) + ' · ' + money(m.value), x, y, {size: 11, color: '#4b3a05', bg: 'rgba(255,244,205,.95)'}); }
   }
-  if (S.layers.labels && zoom >= 17) for (const [x, y, j] of shown) { const n = rows[j][6]; if (!n) continue; label(lang === 'en' && NAME_EN[n] ? NAME_EN[n] : n, x, y - 16, {size: 11}); }
-  if (S.layers.labels && S.layers.roads && zoom >= 15) { const used = new Set(); for (const r of activeRoads) { const nm = lang === 'en' ? (r.name || r.zh) : (r.zh || r.name); if (!nm || used.has(nm) || (zoom < 16 && !MAJOR.test(r.kind))) continue; const a = xy(r.v[Math.floor(r.v.length / 2)]); if (a[0] < 40 || a[0] > w - 40 || a[1] < 20 || a[1] > h - 20) continue; if (label(nm, a[0], a[1], {size: 11, halo: 'rgba(255,255,255,.95)', color: '#5b5a45', weight: 500})) used.add(nm); } }
 
   $('status').hidden = !(tileState.pending || tileState.failed);
   $('status').textContent = tileState.failed ? t('tileFail') : t('loading');
@@ -834,6 +811,8 @@ function syncLayerUI() {
   document.querySelectorAll('.layer').forEach(el => { const k = el.dataset.layer; el.classList.toggle('on', k === 'mode3d' ? S.mode3d : !!S.layers[k]); });
   document.querySelectorAll('[data-opacity]').forEach(el => el.value = S.opacity[el.dataset.opacity]);
   document.querySelectorAll('[data-basemap]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.basemap === S.basemap)));
+  const on = [['buildings', 'lyrBuildings'], ['pvout', 'lyrPvout'], ['districts', 'lyrDistricts'], ['mode3d', 'lyr3d']].filter(([k]) => k === 'mode3d' ? S.mode3d : S.layers[k]).map(q => t(q[1]));
+  $('thematicOn').textContent = on.length ? on.join(lang === 'zh' ? '、' : ', ') : t('ddNone');
   $('bstyle').value = S.style; $('bfilter').value = S.filter;
   $('v2').setAttribute('aria-pressed', String(!S.mode3d)); $('v3').setAttribute('aria-pressed', String(S.mode3d));
   renderLegend();
@@ -846,7 +825,7 @@ document.querySelectorAll('[data-toggle]').forEach(el => el.addEventListener('ch
 document.querySelectorAll('[data-opacity]').forEach(el => el.addEventListener('input', () => { S.opacity[el.dataset.opacity] = +el.value; schedule(); }));
 document.querySelectorAll('[data-basemap]').forEach(el => el.onclick = () => {
   const wasPhoto = S.basemap === 'photo';
-  S.basemap = el.dataset.basemap; S.layers.roads = S.basemap === 'street';
+  S.basemap = el.dataset.basemap;
   // Orthophoto: draw outlines and hide value chips so the roofs stay visible; restore on leaving it
   if (S.basemap === 'photo' && !wasPhoto) { S.style = 'outline'; S.layers.genLabels = false; }
   if (S.basemap !== 'photo' && wasPhoto) { S.style = 'fill'; S.layers.genLabels = true; }
@@ -1046,7 +1025,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-title]').forEach(el => el.title = t(el.dataset.i18nTitle));
   $('attr').textContent = t('attr'); $('aboutBody').innerHTML = t('aboutHtml');
   canvas.setAttribute('aria-label', t('title'));
-  renderLegend(); renderBuilding(); renderOverview(); if (!$('results').hidden) runSearch(); schedule();
+  syncLayerUI(); renderBuilding(); renderOverview(); if (!$('results').hidden) runSearch(); schedule();
 }
 $('lang').onchange = () => { lang = $('lang').value; try { localStorage.setItem('wsLang', lang); } catch (e) {} applyLang(); };
 $('aboutBtn').onclick = () => $('about').showModal(); $('aboutClose').onclick = () => $('about').close();
