@@ -158,32 +158,57 @@ details.method{margin-top:16px;border-top:1px solid var(--line);padding-top:10px
 details.method summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:13px}
 
 /* overview pane */
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.list{display:grid;gap:4px}
-.list button{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;border:0;background:none;text-align:left;padding:7px 6px;border-radius:7px}
-.list button:hover{background:var(--soft)}
-.list .rank{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;text-align:right}
-.list .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.list .nm small{display:block;color:var(--muted);font-size:11px}
-.list .val{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
-.ov-list{margin:16px 0 4px}
+.btn.block{width:100%;justify-content:center;padding:9px 12px}
+/* ---------- overview pane: one type scale — 16 title · 15 section · 13 body · 12 caption; figures 18 / 15 ---------- */
+#pane-overview{padding:16px 16px 28px}
+.ov-head h2{font-size:16px;font-weight:700;line-height:1.4;margin:0}
+.ov-head p{font-size:12px;color:var(--muted);line-height:1.5;margin:2px 0 12px}
+.ov-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ov-kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-width:0}
+.ov-kpi.accent{background:var(--accent-soft);border-color:#c9e1d5}
+.ov-kpi small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.ov-kpi strong{display:block;font-size:18px;font-weight:600;line-height:1.35;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-sec{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.ov-sec h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.4;margin:0}
+.ov-sec h3 .tag{font-size:11px;font-weight:600;line-height:1.6;color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:0 8px}
+.ov-sub{font-size:12px;color:var(--muted);line-height:1.5;margin:2px 0 12px}
+.ov-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ov-mini > div{background:var(--soft);border-radius:8px;padding:8px 10px;min-width:0}
+.ov-mini b{display:block;font-size:15px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ov-mini span{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.ov-meter{margin:0 0 12px}
+.ov-meter .lab{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:5px}
+.ov-meter .lab b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.ov-meter .track{height:8px;border-radius:4px;background:#e3e9e5;overflow:hidden}
+.ov-meter .track i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.ov-more{margin-top:8px;font-size:12px;color:var(--muted)}
+.ov-more summary{cursor:pointer;width:max-content;max-width:100%;color:var(--accent);font-weight:600}
+.ov-more p{margin:6px 0 0;line-height:1.55}
+.ov-list{margin-top:16px}
 .ov-list > summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:6px}
 .ov-list > summary::-webkit-details-marker{display:none}
-.ov-list > summary .section-title{flex:1;min-width:0;margin:0}
-.ov-toggle{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--line);border-radius:14px;padding:3px 10px;background:#fff}
+.ov-sec > .ov-list:first-child{margin-top:0}
+.ov-sec > .ov-list:first-child .ov-lt{font-size:15px}
+.ov-lt{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.4}
+.ov-toggle{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--line);border-radius:14px;padding:2px 10px;background:#fff}
 .ov-list > summary:hover .ov-toggle{background:var(--soft)}
 .ov-list > summary:focus-visible{outline:3px solid #e0a21a;outline-offset:2px;border-radius:6px}
 .ov-toggle i{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg) translate(-1px,-1px);transition:transform .15s}
 .ov-list:not([open]) .ov-toggle i{transform:rotate(45deg) translate(-2px,-2px)}
 .ov-list[open] .when-closed,.ov-list:not([open]) .when-open{display:none}
-.pub-card{background:var(--accent-soft);border:1px solid #bcd8cb;border-radius:10px;padding:12px;margin-bottom:16px}
-.pub-card .section-title{margin-top:0}
-.pub-lead{margin:0 0 10px;font-size:14px;font-weight:600;line-height:1.5}
-.pub-card .hint{margin-top:8px}
-.bars{display:grid;gap:6px}
-.bar{display:grid;grid-template-columns:96px 1fr 70px;gap:8px;align-items:center;font-size:12px}
-.bar i{display:block;height:10px;border-radius:5px;background:var(--accent)}
-.bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.list button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 6px;border-radius:8px;color:var(--ink)}
+.list button:hover{background:var(--soft)}
+.list .rank{width:22px;height:22px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.list .nm{min-width:0;font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .nm small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.list .val{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,5.5em) 1fr auto;gap:10px;align-items:center;font-size:12px}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.bar i{display:block;height:8px;border-radius:4px;background:#e3e9e5;overflow:hidden}
+.bar em{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:4.6em}
 
 /* ---------- map ---------- */
 .map{position:relative;min-height:0;overflow:hidden;background:#e9ece6}
@@ -324,7 +349,6 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
 
     <div class="submenu" id="sub-districts" data-layer="districts" role="group" data-i18n-aria="lyrDistricts" hidden>
       <div class="sm-head"><span class="txt"><strong data-i18n="lyrDistricts"></strong><small data-i18n="lyrDistrictsSub"></small></span><label class="switch"><input type="checkbox" data-toggle="districts" data-i18n-aria="layerShow"><span></span></label></div>
-      <div class="sm-body"><p class="hint" style="margin:0" data-i18n="distAutoDim"></p></div>
     </div>
   </aside>
 
@@ -365,7 +389,7 @@ const I18N = {
     title:'文山區屋頂太陽能潛力地圖', subtitle:'臺北市文山區 · 建物屋頂光電初步評估', docTitle:'文山區屋頂太陽能潛力地圖',
     searchPh:'搜尋建物名稱、編號或道路', about:'關於本圖',
     tabLayers:'圖層', tabBuilding:'建物資訊', tabOverview:'全區統計',
-    grpThematic:'主題圖層', thPick:'選擇主題圖層', stOn:'已開啟', stOff:'未開啟', layerShow:'顯示圖層', distAutoDim:'開啟後會自動淡化文山區以外的範圍。', bmEmapSub:'國土測繪中心，含路名與地標', bmPhotoSub:'航空影像，可目視比對屋頂現況', collapse:'收合', expand:'展開', ddNone:'未開啟任何圖層', grpReference:'參考圖層', grpBasemap:'底圖',
+    grpThematic:'主題圖層', thPick:'選擇主題圖層', stOn:'已開啟', stOff:'未開啟', layerShow:'顯示圖層', bmEmapSub:'國土測繪中心，含路名與地標', bmPhotoSub:'航空影像，可目視比對屋頂現況', collapse:'收合', expand:'展開', ddNone:'未開啟任何圖層', grpReference:'參考圖層', grpBasemap:'底圖',
     lyrBuildings:'建物太陽能潛力', lyrBuildingsSub:'10,488 棟建物，依發電潛力分級上色',
     colorBy:'上色依據', metricKwh:'整棟年發電量', metricKwhm2:'每 m² 年發電量（日照）',
     hintKwh:'顏色代表「整棟建物一年可發多少電」。屋頂越大，數值越高，適合找大型案場。',
@@ -397,11 +421,11 @@ const I18N = {
     ovBuildings:'建物數', ovTotalGen:'年發電潛力', ovTotalVal:'年經濟價值', ovCapacity:'裝置容量潛力',
     filterLabel:'篩選', fAll:'全部建物', fPublic:'公有建物（學校、機關等）', fLarge:'大型屋頂（≥ 1,000 m²）',
     lgDimmed:'灰色：不符合目前篩選',
-    ovPubTitle:'公有建物優先', ovPubLead:'{n} 棟公有類建物（占全區 {pn}%）貢獻 {g}，占全區發電潛力 {pg}%。',
-    ovPubHint:'依 Overture 建物用途分類推定（學校、大學、幼兒園、政府機關、公共建物、圖書館、醫院、郵局、消防局），非產權資料；產權清楚、合法性風險低，適合優先評估。',
-    ovPubShow:'在地圖上只看公有建物', ovPubTop:'公有建物發電潛力前 5 名',
+    ovPubTitle:'公有建物', ovPubLead:'{n} 棟公有類建物（占全區 {pn}%）貢獻 {g}，占全區發電潛力 {pg}%。',
+    ovPubHint:'依 Overture 建物用途分類推定（學校、大學、幼兒園、政府機關、公共建物、圖書館、醫院、郵局、消防局），並非產權資料。',
+    ovPubShow:'在地圖上只看公有建物', ovPubTop:'公有建物前 5 名',
     ovLargeLead:'占地 ≥ 1,000 m² 的大型屋頂共 {n} 棟（{pn}%），貢獻全區 {pg}% 發電潛力。', ovLargeShow:'在地圖上只看大型屋頂',
-    ovTop:'發電潛力前 5 名建物', ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型（年發電量）',
+    ovTop:'全區發電潛力前 5 名', ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型', ovByTypeSub:'各類建物的年發電潛力合計', ovPubSub:'產權清楚、合法性風險低，適合優先評估。', ovMethod:'公有建物的判定方式', ovLargeTitle:'大型屋頂', ovLargeSub:'占地 ≥ 1,000 m²，單一案場規模較大。', ovMiniBld:'棟建物', ovMiniGen:'年發電潛力', ovOfAll:'占全區 {p}%', ovShareGen:'占全區發電潛力', ovRecommend:'優先',
     typeOther:'其他', typeUnknown:'未分類',
     resBuilding:'建物', resRoad:'道路', resNone:'找不到符合的建物或道路',
     close:'關閉', months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
@@ -427,7 +451,7 @@ const I18N = {
     title:'Wenshan Rooftop Solar Potential', subtitle:'Wenshan District, Taipei · Rooftop PV screening map', docTitle:'Wenshan Rooftop Solar Potential',
     searchPh:'Search building name, ID or road', about:'About',
     tabLayers:'Layers', tabBuilding:'Building', tabOverview:'Overview',
-    grpThematic:'Thematic layers', thPick:'Choose thematic layers', stOn:'On', stOff:'Off', layerShow:'Show layer', distAutoDim:'When on, areas outside Wenshan are dimmed automatically.', bmEmapSub:'NLSC map with road names and landmarks', bmPhotoSub:'Aerial imagery for checking rooftops', collapse:'Collapse', expand:'Expand', ddNone:'No layers on', grpReference:'Reference layers', grpBasemap:'Basemap',
+    grpThematic:'Thematic layers', thPick:'Choose thematic layers', stOn:'On', stOff:'Off', layerShow:'Show layer', bmEmapSub:'NLSC map with road names and landmarks', bmPhotoSub:'Aerial imagery for checking rooftops', collapse:'Collapse', expand:'Expand', ddNone:'No layers on', grpReference:'Reference layers', grpBasemap:'Basemap',
     lyrBuildings:'Building solar potential', lyrBuildingsSub:'10,488 buildings, classed by generation potential',
     colorBy:'Color by', metricKwh:'Whole building', metricKwhm2:'Per m² (sunlight)',
     hintKwh:'Colour shows how much the whole building could generate in a year. Bigger roofs score higher, which helps find large sites.',
@@ -456,14 +480,14 @@ const I18N = {
     methodTitle:'How it is calculated',
     methodBody:'Capacity = footprint × coverage × 0.20 kWp/m². Annual generation = capacity × Σ(monthly average daily PVOUT × days in month). Annual value = generation × value per kWh. PVOUT is from Global Solar Atlas 2.0 (2007–2018 long-term average, ~1 km cells) for optimally tilted modules; roof orientation and shading are not modelled per building.',
     ovTitle:'Wenshan at a glance', ovNote:'Assumes panels on 50% of each footprint and the current value per kWh.',
-    ovBuildings:'Buildings', ovTotalGen:'Annual generation potential', ovTotalVal:'Annual value', ovCapacity:'Capacity potential',
+    ovBuildings:'Buildings', ovTotalGen:'Annual generation', ovTotalVal:'Annual value', ovCapacity:'Capacity potential',
     filterLabel:'Filter', fAll:'All buildings', fPublic:'Public buildings', fLarge:'Large roofs (≥ 1,000 m²)',
     lgDimmed:'Grey: not in the current filter',
-    ovPubTitle:'Public buildings first', ovPubLead:'{n} public-type buildings ({pn}% of all) produce {g}, or {pg}% of the district’s potential.',
-    ovPubHint:'Inferred from Overture building use (school, university, kindergarten, government, public, library, hospital, post office, fire station), not ownership records. Clear ownership and low legal risk make them good first candidates.',
-    ovPubShow:'Show only public buildings on the map', ovPubTop:'Top 5 public buildings by generation',
+    ovPubTitle:'Public buildings', ovPubLead:'{n} public-type buildings ({pn}% of all) produce {g}, or {pg}% of the district’s potential.',
+    ovPubHint:'Inferred from Overture building use (school, university, kindergarten, government, public, library, hospital, post office, fire station), not from ownership records.',
+    ovPubShow:'Show only public buildings on the map', ovPubTop:'Top 5 public buildings',
     ovLargeLead:'{n} large roofs with footprint ≥ 1,000 m² ({pn}% of buildings) hold {pg}% of the potential.', ovLargeShow:'Show only large roofs on the map',
-    ovTop:'Top 5 buildings by generation', ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type (annual generation)',
+    ovTop:'Top 5 buildings overall', ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type', ovByTypeSub:'Total annual generation potential per type', ovPubSub:'Clear ownership and low legal risk make them good first candidates.', ovMethod:'How public buildings are identified', ovLargeTitle:'Large roofs', ovLargeSub:'Footprint ≥ 1,000 m², larger single sites.', ovMiniBld:'buildings', ovMiniGen:'annual generation', ovOfAll:'{p}% of all', ovShareGen:'Share of district potential', ovRecommend:'Priority',
     typeOther:'Other', typeUnknown:'Unclassified',
     resBuilding:'Building', resRoad:'Road', resNone:'No matching building or road',
     close:'Close', months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -1023,36 +1047,59 @@ const largeKwh = largeIdx.reduce((s, j) => s + kwhMap[j], 0);
 const pct = (a, b) => fmt(a / b * 100, 1);
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 const byType = (() => { const m = new Map(); rows.forEach((r, j) => { const k = r[7] || ''; m.set(k, (m.get(k) || 0) + kwhMap[j]); }); const arr = [...m].sort((a, b) => b[1] - a[1]); const top = arr.slice(0, 6); const rest = arr.slice(6).reduce((s, x) => s + x[1], 0); return [...top, ['__other', rest]]; })();
-// Collapsible top-10 lists; open state survives re-renders (language / filter changes)
+// Overview lists are collapsible; open state survives re-renders (language / filter changes)
 const listOpen = {pub: true, top: true};
+const mwh = v => fmt(v / 1e3) + ' MWh';   // one unit in ranked lists so values compare at a glance
 const topList = (key, title, hint, idx) => `<details class="ov-list" data-list="${key}"${listOpen[key] ? ' open' : ''}>
-  <summary><span class="section-title">${title}</span><span class="ov-toggle"><span class="when-open">${t('collapse')}</span><span class="when-closed">${t('expand')}</span><i aria-hidden="true"></i></span></summary>
-  ${hint ? `<p class="hint" style="margin:-2px 0 6px">${hint}</p>` : ''}<div class="list">${idx.map((j, i) => `<button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${energy(kwhMap[j])}</span></button>`).join('')}</div>
+  <summary><span class="ov-lt">${title}</span><span class="ov-toggle"><span class="when-open">${t('collapse')}</span><span class="when-closed">${t('expand')}</span><i aria-hidden="true"></i></span></summary>
+  ${hint ? `<p class="ov-sub" style="margin:0 0 6px">${hint}</p>` : ''}<ol class="list">${idx.map((j, i) => `<li><button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${mwh(kwhMap[j])}</span></button></li>`).join('')}</ol>
 </details>`;
+const meter = (label, p) => `<div class="ov-meter"><div class="lab"><span>${label}</span><b>${fmt(p, 1)}%</b></div><div class="track"><i style="width:${Math.max(1, Math.min(100, p))}%"></i></div></div>`;
+const filterBtn = (key, showKey) => { const on = S.filter === key; return `<button type="button" class="btn block${on ? '' : ' primary'}" data-filter="${on ? 'all' : key}" aria-pressed="${on}">${on ? t('fAll') : t(showKey)}</button>`; };
 function renderOverview() {
   const P = $('pane-overview'); const maxT = Math.max(...byType.map(x => x[1]));
   P.innerHTML = `
-  <div class="section-title">${t('ovTitle')}</div>
-  <div class="stat-grid">
-    <div class="kpi"><small>${t('ovBuildings')}</small><strong>${fmt(rows.length)}</strong></div>
-    <div class="kpi"><small>${t('ovCapacity')}</small><strong>${fmt(totalCap / 1000, 1)} MWp</strong></div>
-    <div class="kpi hero"><small>${t('ovTotalGen')}</small><strong>${energy(totalKwh)}</strong><span>${money(totalKwh * S.rate)} · ${t('ovTotalVal')}</span></div>
+  <header class="ov-head"><h2>${t('ovTitle')}</h2><p>${t('ovNote')}</p></header>
+  <div class="ov-kpis">
+    <div class="ov-kpi accent"><small>${t('ovTotalGen')}</small><strong>${energy(totalKwh)}</strong></div>
+    <div class="ov-kpi accent"><small>${t('ovTotalVal')}</small><strong>${money(totalKwh * S.rate)}</strong></div>
+    <div class="ov-kpi"><small>${t('ovBuildings')}</small><strong>${fmt(rows.length)}</strong></div>
+    <div class="ov-kpi"><small>${t('ovCapacity')}</small><strong>${fmt(totalCap / 1000, 1)} MWp</strong></div>
   </div>
-  <p class="hint" style="margin:-8px 0 16px">${t('ovNote')}</p>
-  <div class="pub-card">
-    <div class="section-title" style="color:var(--accent)">${t('ovPubTitle')}</div>
-    <p class="pub-lead">${fill(t('ovPubLead'), {n: fmt(pubIdx.length), pn: pct(pubIdx.length, rows.length), g: energy(pubKwh), pg: pct(pubKwh, totalKwh)})}</p>
-    <button type="button" class="btn ${S.filter === 'public' ? '' : 'primary'}" data-filter="${S.filter === 'public' ? 'all' : 'public'}">${S.filter === 'public' ? t('fAll') : t('ovPubShow')}</button>
-    <p class="hint">${t('ovPubHint')}</p>
-  </div>
-  ${topList('pub', t('ovPubTop'), '', pubTop)}
-  <div class="pub-card" style="margin-top:16px">
-    <p class="pub-lead">${fill(t('ovLargeLead'), {n: fmt(largeIdx.length), pn: pct(largeIdx.length, rows.length), pg: pct(largeKwh, totalKwh)})}</p>
-    <button type="button" class="btn" data-filter="${S.filter === 'large' ? 'all' : 'large'}">${S.filter === 'large' ? t('fAll') : t('ovLargeShow')}</button>
-  </div>
-  ${topList('top', t('ovTop'), t('ovTopHint'), topN)}
-  <div class="section-title" style="margin-top:20px">${t('ovByType')}</div>
-  <div class="bars">${byType.map(([k, v]) => `<div class="bar"><span>${k === '__other' ? t('typeOther') : bClass(k)}</span><i style="width:${Math.max(2, v / maxT * 100)}%"></i><b>${energy(v)}</b></div>`).join('')}</div>`;
+
+  <section class="ov-sec">
+    <h3>${t('ovPubTitle')}<span class="tag">${t('ovRecommend')}</span></h3>
+    <p class="ov-sub">${t('ovPubSub')}</p>
+    <div class="ov-mini">
+      <div><b>${fmt(pubIdx.length)}</b><span>${t('ovMiniBld')} · ${fill(t('ovOfAll'), {p: pct(pubIdx.length, rows.length)})}</span></div>
+      <div><b>${energy(pubKwh)}</b><span>${t('ovMiniGen')}</span></div>
+    </div>
+    ${meter(t('ovShareGen'), pubKwh / totalKwh * 100)}
+    ${filterBtn('public', 'ovPubShow')}
+    <details class="ov-more"><summary>${t('ovMethod')}</summary><p>${t('ovPubHint')}</p></details>
+    ${topList('pub', t('ovPubTop'), '', pubTop)}
+  </section>
+
+  <section class="ov-sec">
+    <h3>${t('ovLargeTitle')}</h3>
+    <p class="ov-sub">${t('ovLargeSub')}</p>
+    <div class="ov-mini">
+      <div><b>${fmt(largeIdx.length)}</b><span>${t('ovMiniBld')} · ${fill(t('ovOfAll'), {p: pct(largeIdx.length, rows.length)})}</span></div>
+      <div><b>${energy(largeKwh)}</b><span>${t('ovMiniGen')}</span></div>
+    </div>
+    ${meter(t('ovShareGen'), largeKwh / totalKwh * 100)}
+    ${filterBtn('large', 'ovLargeShow')}
+  </section>
+
+  <section class="ov-sec">
+    ${topList('top', t('ovTop'), t('ovTopHint'), topN)}
+  </section>
+
+  <section class="ov-sec">
+    <h3>${t('ovByType')}</h3>
+    <p class="ov-sub">${t('ovByTypeSub')}</p>
+    <div class="bars">${byType.map(([k, v]) => `<div class="bar"><span>${k === '__other' ? t('typeOther') : bClass(k)}</span><i><em style="width:${Math.max(2, v / maxT * 100)}%"></em></i><b>${fmt(v / 1e6, 1)} GWh</b></div>`).join('')}</div>
+  </section>`;
   P.querySelectorAll('[data-nm]').forEach(el => el.textContent = bName(rows[+el.dataset.nm]));
   P.querySelectorAll('[data-go]').forEach(b => b.onclick = () => select(+b.dataset.go));
   P.querySelectorAll('details[data-list]').forEach(d => d.addEventListener('toggle', () => { listOpen[d.dataset.list] = d.open; }));
