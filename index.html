@@ -244,6 +244,8 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
 .dlg h3{font-size:14px;margin:16px 0 4px}
 .dlg p,.dlg li{font-size:13px;color:#34504a}
 .dlg ul{padding-left:18px;margin:4px 0}
+.dlg ul.src li{margin-bottom:4px}
+.dlg a{color:var(--accent)}
 .dlg-foot{display:flex;justify-content:flex-end;padding:12px 24px;border-top:1px solid var(--line)}
 
 /* ---------- responsive ---------- */
@@ -435,7 +437,7 @@ const I18N = {
     attr:'底圖 © 國土測繪中心 · 道路與輪廓 © OpenStreetMap contributors (ODbL) · 太陽能資料 © Solargis / Global Solar Atlas',
     aboutHtml:`<h2>關於本圖</h2>
 <p>本地圖為「環境科學」期末專案（Team 1）提案成果，目標是提供臺北市文山區屋頂太陽能發電潛力的簡易查詢介面，服務三類使用者：</p>
-<ul><li><b>政府</b>：政策規劃與選址（參考「全區統計」中的前 10 名與建物類型）。</li><li><b>民眾</b>：查詢自家建物的發電量與經濟價值。</li><li><b>光電廠商</b>：尋找潛在安裝案場。</li></ul>
+<ul><li><b>政府</b>：政策規劃與選址（參考「全區統計」中的前 5 名與建物類型）。</li><li><b>民眾</b>：查詢自家建物的發電量與經濟價值。</li><li><b>光電廠商</b>：尋找潛在安裝案場。</li></ul>
 <h3>圖層</h3>
 <ul><li><b>行政區界</b>：內政部鄉鎮市區界線（TOWN_MOI_1120317）。</li>
 <li><b>3D 建物</b>：Overture Maps / OpenStreetMap 建物輪廓；高度缺漏時以樓層數 × 3.2 m 推估。</li>
@@ -447,7 +449,16 @@ const I18N = {
 <ul><li>PVOUT 解析度約 1 km，無法反映個別屋頂的遮蔭、朝向與傾角；數值為潛力上限。</li>
 <li>占地面積不等於可施工屋頂面積；屋頂加蓋是否合法、結構安全與產權，須依建管資料與現勘確認。</li>
 <li>未計入建置、維護成本與補助，非投資報酬分析。</li>
-<li>正射影像僅供目視比對屋頂現況，拍攝時間與現況可能不同。</li></ul>`
+<li>正射影像僅供目視比對屋頂現況，拍攝時間與現況可能不同。</li></ul>
+<h3>資料來源</h3>
+<ul class="src">
+<li><b>建物輪廓、名稱、用途與高度</b>：Overture Maps Foundation（Buildings、Places 主題），部分源自 OpenStreetMap contributors（ODbL）。<a href="https://overturemaps.org/" target="_blank" rel="noopener">overturemaps.org</a></li>
+<li><b>太陽能光電潛力 PVOUT</b>：Global Solar Atlas 2.0（2019 年發布，2007–2018 長期平均，約 1 km 網格），© Solargis／World Bank Group（ESMAP），CC BY 4.0。<a href="https://globalsolaratlas.info/" target="_blank" rel="noopener">globalsolaratlas.info</a></li>
+<li><b>鄉鎮市區界線</b>：內政部國土測繪中心，鄉鎮市區界線（TWD97 經緯度）TOWN_MOI_1120317，政府資料開放授權條款第 1 版。<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">政府資料開放平臺</a></li>
+<li><b>通用電子地圖（中文 EMAP、英文 EMAP8）與正射影像（PHOTO2）</b>：內政部國土測繪中心 WMTS 服務。<a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">國土測繪圖資服務雲</a></li>
+<li><b>部分建物名稱</b>：萬芳醫院、木柵高工、景美國中、台北市立動物園教育中心等名稱由專案團隊人工校正。</li>
+<li><b>參數假設</b>：裝置密度 0.20 kWp/m²、面板覆蓋率 50%、每度電價值 NT$5.7 為本專案設定的預設值；覆蓋率與每度電價值可在建物資訊中調整。</li>
+</ul>`
   },
   en: {
     title:'Wenshan Rooftop Solar Potential', subtitle:'Wenshan District, Taipei · Rooftop PV screening map', docTitle:'Wenshan Rooftop Solar Potential',
@@ -497,7 +508,7 @@ const I18N = {
     attr:'Basemap © NLSC Taiwan · Roads & outlines © OpenStreetMap contributors (ODbL) · Solar data © Solargis / Global Solar Atlas',
     aboutHtml:`<h2>About this map</h2>
 <p>This map is the proposal outcome of Team 1’s Environmental Science final project. It offers a simple way to explore rooftop solar potential in Wenshan District, Taipei, for three user groups:</p>
-<ul><li><b>Government</b>: policy planning and site selection (see the top-10 list and building types under “Overview”).</li><li><b>Residents</b>: estimate generation and value for their own building.</li><li><b>PV suppliers</b>: find installation leads.</li></ul>
+<ul><li><b>Government</b>: policy planning and site selection (see the top-5 lists and building types under “Overview”).</li><li><b>Residents</b>: estimate generation and value for their own building.</li><li><b>PV suppliers</b>: find installation leads.</li></ul>
 <h3>Layers</h3>
 <ul><li><b>District boundaries</b>: Ministry of the Interior township boundaries (TOWN_MOI_1120317).</li>
 <li><b>3D buildings</b>: Overture Maps / OpenStreetMap footprints; missing heights are estimated as floors × 3.2 m.</li>
@@ -509,7 +520,16 @@ const I18N = {
 <ul><li>PVOUT has ~1 km resolution and does not capture roof shading, orientation or tilt; figures are an upper bound.</li>
 <li>Footprint area is not the buildable roof area; the legality of rooftop additions, structural safety and ownership need building records and on-site checks.</li>
 <li>Installation and maintenance costs and subsidies are not included; this is not a return-on-investment analysis.</li>
-<li>The orthophoto is for visual comparison only and may not reflect current conditions.</li></ul>`
+<li>The orthophoto is for visual comparison only and may not reflect current conditions.</li></ul>
+<h3>Data sources</h3>
+<ul class="src">
+<li><b>Building footprints, names, use and height</b>: Overture Maps Foundation (Buildings and Places themes), partly derived from OpenStreetMap contributors (ODbL). <a href="https://overturemaps.org/" target="_blank" rel="noopener">overturemaps.org</a></li>
+<li><b>Solar PV potential (PVOUT)</b>: Global Solar Atlas 2.0 (released 2019; 2007–2018 long-term average, ~1 km grid), © Solargis / World Bank Group (ESMAP), CC BY 4.0. <a href="https://globalsolaratlas.info/" target="_blank" rel="noopener">globalsolaratlas.info</a></li>
+<li><b>District boundaries</b>: National Land Surveying and Mapping Center, Ministry of the Interior, township boundaries TOWN_MOI_1120317, Open Government Data License v1.0. <a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">data.gov.tw</a></li>
+<li><b>Taiwan e-map (Chinese EMAP, English EMAP8) and orthophoto (PHOTO2)</b>: NLSC WMTS service. <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">maps.nlsc.gov.tw</a></li>
+<li><b>Some building names</b>: Wanfang Hospital, Muzha Vocational High School, Jingmei Junior High School, Taipei Zoo Education Center and others were corrected by hand by the project team.</li>
+<li><b>Assumptions</b>: 0.20 kWp/m² panel density, 50% coverage and NT$5.7 per kWh are this project’s defaults; coverage and value per kWh can be changed in the building panel.</li>
+</ul>`
   }
 };
 const CLASS_ZH = {apartments:'公寓',residential:'住宅',house:'獨棟住宅',school:'學校',university:'大學',roof:'棚頂',shelter:'遮蔽棚',outbuilding:'附屬建物',temple:'寺廟',office:'辦公',dormitory:'宿舍',industrial:'工業',shed:'棚屋',service:'服務設施',public:'公共建物',commercial:'商業',warehouse:'倉庫',toilets:'廁所',terrace:'露臺',government:'政府機關',transportation:'交通設施',retail:'零售',kindergarten:'幼兒園',church:'教堂',storage_tank:'儲槽',library:'圖書館',post_office:'郵局',guardhouse:'警衛室',semidetached_house:'雙併住宅',detached:'獨立住宅',fire_station:'消防局',hotel:'旅館',hospital:'醫院',train_station:'車站',hut:'小屋',college:'學院',wayside_shrine:'路旁神龕',kiosk:'亭',chapel:'禮拜堂'};
@@ -1074,6 +1094,9 @@ function renderOverview() {
     <div class="ov-kpi"><small>${t('ovCapacity')}</small><strong>${fmt(totalCap / 1000, 1)} MWp</strong></div>
   </div>
 
+  <section class="ov-sec">
+    ${topList('top', t('ovTop'), t('ovTopHint'), topN)}
+  </section>
   <section class="ov-sec">${secBlock('pubSec', t('ovPubTitle'), `
     <div class="ov-mini">
       <div><b>${fmt(pubIdx.length)}</b><span>${t('ovMiniBld')} · ${fill(t('ovOfAll'), {p: pct(pubIdx.length, rows.length)})}</span></div>
@@ -1095,9 +1118,6 @@ function renderOverview() {
     ${filterBtn('large', 'ovLargeShow')}`)}
   </section>
 
-  <section class="ov-sec">
-    ${topList('top', t('ovTop'), t('ovTopHint'), topN)}
-  </section>
 
   <section class="ov-sec">
     <h3>${t('ovByType')}</h3>
