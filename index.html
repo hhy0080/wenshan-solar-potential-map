@@ -1194,6 +1194,11 @@ function applyLang() {
 }
 $('lang').onchange = () => { lang = $('lang').value; try { localStorage.setItem('wsLang', lang); } catch (e) {} applyLang(); };
 $('aboutBtn').onclick = () => $('about').showModal(); $('aboutClose').onclick = () => $('about').close();
+// Click on the dimmed backdrop (outside the box) closes the dialog. The dialog has no padding, so only
+// backdrop clicks target the <dialog> itself; requiring press and release there ignores text-selection drags.
+{ const dlg = $('about'); let downOut = false;
+  dlg.addEventListener('pointerdown', e => { downOut = e.target === dlg; });
+  dlg.addEventListener('click', e => { if (downOut && e.target === dlg) dlg.close(); downOut = false; }); }
 
 /* ---------------- init ---------------- */
 new ResizeObserver(() => schedule()).observe(canvas);
