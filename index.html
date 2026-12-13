@@ -158,46 +158,42 @@ details.method{margin-top:16px;border-top:1px solid var(--line);padding-top:10px
 details.method summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:13px}
 
 /* overview pane */
-.btn.block{width:100%;justify-content:center;padding:9px 12px}
 /* ---------- overview pane: one type scale — 16 title · 15 section · 13 body · 12 caption; figures 18 / 15 ---------- */
-#pane-overview{padding:16px 16px 28px}
-.ov-head h2{font-size:16px;font-weight:700;line-height:1.4;margin:0}
-.ov-head p{font-size:12px;color:var(--muted);line-height:1.5;margin:2px 0 12px}
+#pane-overview{padding:12px 12px 24px;background:var(--soft);display:grid;gap:12px;align-content:start}
+/* overview: four cards · 16 title · 15 card heading · 13 body · 12 caption · figures 18 */
+.ov-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.ov-card h2{font-size:16px;font-weight:700;line-height:1.4;margin:0}
+.ov-card h3{font-size:15px;font-weight:600;line-height:1.4;margin:0}
+.ov-sub{font-size:12px;color:var(--muted);line-height:1.5;margin:2px 0 12px}
 .ov-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ov-kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-width:0}
 .ov-kpi.accent{background:var(--accent-soft);border-color:#c9e1d5}
 .ov-kpi small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
 .ov-kpi strong{display:block;font-size:18px;font-weight:600;line-height:1.35;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ov-sec{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
-.ov-sec h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.4;margin:0}
-.ov-sub{font-size:12px;color:var(--muted);line-height:1.5;margin:2px 0 12px}
-.ov-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.ov-mini > div{background:var(--soft);border-radius:8px;padding:8px 10px;min-width:0}
-.ov-mini b{display:block;font-size:15px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ov-mini span{display:block;font-size:12px;color:var(--muted);line-height:1.4}
-.ov-meter{margin:0 0 12px}
-.ov-meter .lab{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:5px}
-.ov-meter .lab b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.ov-meter .track{height:8px;border-radius:4px;background:#e3e9e5;overflow:hidden}
-.ov-meter .track i{display:block;height:100%;border-radius:4px;background:var(--accent)}
-.ov-more{margin-top:8px;font-size:12px;color:var(--muted)}
-.ov-more summary{cursor:pointer;width:max-content;max-width:100%;color:var(--accent);font-weight:600}
-.ov-more p{margin:6px 0 0;line-height:1.55}
-.ov-list{margin-top:16px}
-.ov-list > summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:6px}
-.ov-list > summary::-webkit-details-marker{display:none}
-.ov-sec > .ov-list:first-child{margin-top:0}
-.ov-sec > .ov-list:first-child .ov-lt{font-size:15px}
-.ov-sec > .ov-list:first-child > summary{margin-bottom:0}
-.ov-sec > .ov-list:first-child[open] > summary{margin-bottom:10px}
-.ov-sec > .ov-list:first-child > summary + .ov-sub{margin-top:-6px}
-.ov-lt{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.4}
-.ov-toggle{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--line);border-radius:14px;padding:2px 10px;background:#fff}
-.ov-list > summary:hover .ov-toggle{background:var(--soft)}
-.ov-list > summary:focus-visible{outline:3px solid #e0a21a;outline-offset:2px;border-radius:6px}
-.ov-toggle i{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg) translate(-1px,-1px);transition:transform .15s}
-.ov-list:not([open]) .ov-toggle i{transform:rotate(45deg) translate(-2px,-2px)}
-.ov-list[open] .when-closed,.ov-list:not([open]) .when-open{display:none}
+.ov-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;padding:3px;background:var(--soft);border-radius:9px;margin-bottom:8px}
+.ov-tabs button{border:0;background:none;border-radius:7px;padding:6px 4px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-tabs button:hover{color:var(--ink)}
+.ov-tabs button[aria-selected="true"]{background:#fff;color:var(--accent);box-shadow:0 1px 2px rgba(20,48,42,.12)}
+.ov-tabs button:focus-visible{outline:3px solid #e0a21a;outline-offset:1px}
+.ov-grp{padding:10px 0}
+.ov-grp + .ov-grp{border-top:1px solid var(--line)}
+.ov-grp:last-child{padding-bottom:0}
+.g-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.g-name{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;font-weight:600}
+.g-name small{font-size:12px;font-weight:400;color:var(--muted)}
+.g-meta{font-size:12px;color:var(--muted);margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.g-bar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.g-bar .track{height:8px;border-radius:4px;background:#e3e9e5;overflow:hidden}
+.g-bar .track i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.g-bar b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;min-width:3.4em;text-align:right}
+.ov-link{flex:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:2px 10px;font-size:12px;font-weight:600;color:var(--accent)}
+.ov-link:hover{background:var(--soft)}
+.ov-link.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ov-tip{position:relative;display:inline-flex}
+.ov-i{width:16px;height:16px;border-radius:50%;border:1px solid var(--faint);background:#fff;color:var(--muted);font:italic 600 10px/1 Georgia,serif;display:grid;place-items:center;padding:0;cursor:help}
+.ov-i:hover,.ov-tip.open .ov-i{border-color:var(--accent);color:var(--accent)}
+.ov-tip [role=tooltip]{display:none;position:absolute;left:-40px;top:calc(100% + 6px);z-index:20;width:240px;max-width:calc(100vw - 48px);background:var(--ink);color:#fff;font-size:12px;font-weight:400;line-height:1.55;border-radius:8px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.ov-tip:hover [role=tooltip],.ov-tip:focus-within [role=tooltip],.ov-tip.open [role=tooltip]{display:block}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .list button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 6px;border-radius:8px;color:var(--ink)}
 .list button:hover{background:var(--soft)}
@@ -429,7 +425,7 @@ const I18N = {
     ovPubHint:'依 Overture 建物用途分類推定（學校、大學、幼兒園、政府機關、公共建物、圖書館、醫院、郵局、消防局），並非產權資料。',
     ovPubShow:'在地圖上只看公有建物', ovPubTop:'公有建物前 5 名',
     ovLargeLead:'占地 ≥ 1,000 m² 的大型屋頂共 {n} 棟（{pn}%），貢獻全區 {pg}% 發電潛力。', ovLargeShow:'在地圖上只看大型屋頂',
-    ovTop:'全區發電潛力前 5 名', ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型', ovByTypeSub:'各類建物的年發電潛力合計', ovMethod:'公有建物的判定方式', ovLargeTitle:'大型屋頂', ovLargeSub:'占地 ≥ 1,000 m²，單一案場規模較大。', ovMiniBld:'棟建物', ovMiniGen:'年發電潛力', ovOfAll:'占全區 {p}%', ovShareGen:'占全區發電潛力',
+    ovTop:'全區發電潛力前 5 名', ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型', ovByTypeSub:'各類建物的年發電潛力合計', ovRankTitle:'發電潛力前 5 名', ovTabAll:'全區', ovTabPub:'公有建物', ovGroups:'重點族群', ovLargeDef:'占地 ≥ 1,000 m²', ovMapShow:'地圖篩選', ovMapClear:'取消篩選', ovInfo:'判定方式', ovMethod:'公有建物的判定方式', ovLargeTitle:'大型屋頂', ovLargeSub:'占地 ≥ 1,000 m²，單一案場規模較大。', ovMiniBld:'棟建物', ovMiniGen:'年發電潛力', ovOfAll:'占全區 {p}%', ovShareGen:'占全區發電潛力',
     typeOther:'其他', typeUnknown:'未分類',
     resBuilding:'建物', resRoad:'道路', resNone:'找不到符合的建物或道路',
     close:'關閉', months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
@@ -501,7 +497,7 @@ const I18N = {
     ovPubHint:'Inferred from Overture building use (school, university, kindergarten, government, public, library, hospital, post office, fire station), not from ownership records.',
     ovPubShow:'Show only public buildings on the map', ovPubTop:'Top 5 public buildings',
     ovLargeLead:'{n} large roofs with footprint ≥ 1,000 m² ({pn}% of buildings) hold {pg}% of the potential.', ovLargeShow:'Show only large roofs on the map',
-    ovTop:'Top 5 buildings overall', ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type', ovByTypeSub:'Total annual generation potential per type', ovMethod:'How public buildings are identified', ovLargeTitle:'Large roofs', ovLargeSub:'Footprint ≥ 1,000 m², larger single sites.', ovMiniBld:'buildings', ovMiniGen:'annual generation', ovOfAll:'{p}% of all', ovShareGen:'Share of district potential',
+    ovTop:'Top 5 buildings overall', ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type', ovByTypeSub:'Total annual generation potential per type', ovRankTitle:'Top 5 by generation', ovTabAll:'All', ovTabPub:'Public', ovGroups:'Key groups', ovLargeDef:'Footprint ≥ 1,000 m²', ovMapShow:'Show on map', ovMapClear:'Clear filter', ovInfo:'How this is identified', ovMethod:'How public buildings are identified', ovLargeTitle:'Large roofs', ovLargeSub:'Footprint ≥ 1,000 m², larger single sites.', ovMiniBld:'buildings', ovMiniGen:'annual generation', ovOfAll:'{p}% of all', ovShareGen:'Share of district potential',
     typeOther:'Other', typeUnknown:'Unclassified',
     resBuilding:'Building', resRoad:'Road', resNone:'No matching building or road',
     close:'Close', months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -1071,64 +1067,79 @@ const largeKwh = largeIdx.reduce((s, j) => s + kwhMap[j], 0);
 const pct = (a, b) => fmt(a / b * 100, 1);
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 const byType = (() => { const m = new Map(); rows.forEach((r, j) => { const k = r[7] || ''; m.set(k, (m.get(k) || 0) + kwhMap[j]); }); const arr = [...m].sort((a, b) => b[1] - a[1]); const top = arr.slice(0, 6); const rest = arr.slice(6).reduce((s, x) => s + x[1], 0); return [...top, ['__other', rest]]; })();
-// Overview lists are collapsible; open state survives re-renders (language / filter changes)
-const listOpen = {pub: true, top: true, pubSec: true, largeSec: true};
+// Overview: four cards, no collapsing. One ranked list at a time, switched by tabs.
+const RANKS = [['top', 'ovTabAll', topN], ['pub', 'ovTabPub', pubTop]];
+let ovRank = 'top';
 const mwh = v => fmt(v / 1e3) + ' MWh';   // one unit in ranked lists so values compare at a glance
-const topList = (key, title, hint, idx) => `<details class="ov-list" data-list="${key}"${listOpen[key] ? ' open' : ''}>
-  <summary><span class="ov-lt">${title}</span><span class="ov-toggle"><span class="when-open">${t('collapse')}</span><span class="when-closed">${t('expand')}</span><i aria-hidden="true"></i></span></summary>
-  ${hint ? `<p class="ov-sub" style="margin:0 0 6px">${hint}</p>` : ''}<ol class="list">${idx.map((j, i) => `<li><button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${mwh(kwhMap[j])}</span></button></li>`).join('')}</ol>
-</details>`;
-// Collapsible section: same open/close button as the ranked lists
-const secBlock = (key, title, body) => `<details class="ov-list" data-list="${key}"${listOpen[key] ? ' open' : ''}>
-  <summary><span class="ov-lt">${title}</span><span class="ov-toggle"><span class="when-open">${t('collapse')}</span><span class="when-closed">${t('expand')}</span><i aria-hidden="true"></i></span></summary>
-  ${body}
-</details>`;
-const meter = (label, p) => `<div class="ov-meter"><div class="lab"><span>${label}</span><b>${fmt(p, 1)}%</b></div><div class="track"><i style="width:${Math.max(1, Math.min(100, p))}%"></i></div></div>`;
-const filterBtn = (key, showKey) => { const on = S.filter === key; return `<button type="button" class="btn block${on ? '' : ' primary'}" data-filter="${on ? 'all' : key}" aria-pressed="${on}">${on ? t('fAll') : t(showKey)}</button>`; };
+const rankList = idx => `<ol class="list">${idx.map((j, i) => `<li><button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${mwh(kwhMap[j])}</span></button></li>`).join('')}</ol>`;
+const groupRow = (key, title, extra, idx, kwh) => {
+  const on = S.filter === key, p = kwh / totalKwh * 100;
+  return `<div class="ov-grp">
+    <div class="g-top"><span class="g-name">${title}${extra}</span>
+      <button type="button" class="ov-link${on ? ' on' : ''}" data-filter="${on ? 'all' : key}" aria-pressed="${on}">${t(on ? 'ovMapClear' : 'ovMapShow')}</button></div>
+    <div class="g-meta">${fmt(idx.length)} ${t('ovMiniBld')} · ${fill(t('ovOfAll'), {p: pct(idx.length, rows.length)})} · ${energy(kwh)}</div>
+    <div class="g-bar"><div class="track"><i style="width:${Math.max(1, Math.min(100, p))}%"></i></div><b>${fmt(p, 1)}%</b></div>
+  </div>`;
+};
+// tap outside the info tooltip closes it
+document.addEventListener('pointerdown', e => { document.querySelectorAll('.ov-tip.open').forEach(x => { if (!x.contains(e.target)) x.classList.remove('open'); }); });
 function renderOverview() {
   const P = $('pane-overview'); const maxT = Math.max(...byType.map(x => x[1]));
+  const cur = RANKS.find(r => r[0] === ovRank);
   P.innerHTML = `
-  <header class="ov-head"><h2>${t('ovTitle')}</h2><p>${t('ovNote')}</p></header>
-  <div class="ov-kpis">
-    <div class="ov-kpi accent"><small>${t('ovTotalGen')}</small><strong>${energy(totalKwh)}</strong></div>
-    <div class="ov-kpi accent"><small>${t('ovTotalVal')}</small><strong>${money(totalKwh * S.rate)}</strong></div>
-    <div class="ov-kpi"><small>${t('ovBuildings')}</small><strong>${fmt(rows.length)}</strong></div>
-    <div class="ov-kpi"><small>${t('ovCapacity')}</small><strong>${fmt(totalCap / 1000, 1)} MWp</strong></div>
-  </div>
-
-  <section class="ov-sec">
-    ${topList('top', t('ovTop'), t('ovTopHint'), topN)}
-  </section>
-  <section class="ov-sec">${secBlock('pubSec', t('ovPubTitle'), `
-    <div class="ov-mini">
-      <div><b>${fmt(pubIdx.length)}</b><span>${t('ovMiniBld')} · ${fill(t('ovOfAll'), {p: pct(pubIdx.length, rows.length)})}</span></div>
-      <div><b>${energy(pubKwh)}</b><span>${t('ovMiniGen')}</span></div>
+  <section class="ov-card">
+    <h2>${t('ovTitle')}</h2><p class="ov-sub">${t('ovNote')}</p>
+    <div class="ov-kpis">
+      <div class="ov-kpi accent"><small>${t('ovTotalGen')}</small><strong>${energy(totalKwh)}</strong></div>
+      <div class="ov-kpi accent"><small>${t('ovTotalVal')}</small><strong>${money(totalKwh * S.rate)}</strong></div>
+      <div class="ov-kpi"><small>${t('ovBuildings')}</small><strong>${fmt(rows.length)}</strong></div>
+      <div class="ov-kpi"><small>${t('ovCapacity')}</small><strong>${fmt(totalCap / 1000, 1)} MWp</strong></div>
     </div>
-    ${meter(t('ovShareGen'), pubKwh / totalKwh * 100)}
-    ${filterBtn('public', 'ovPubShow')}
-    <details class="ov-more"><summary>${t('ovMethod')}</summary><p>${t('ovPubHint')}</p></details>
-    ${topList('pub', t('ovPubTop'), '', pubTop)}`)}
   </section>
 
-  <section class="ov-sec">${secBlock('largeSec', t('ovLargeTitle'), `
-    <p class="ov-sub">${t('ovLargeSub')}</p>
-    <div class="ov-mini">
-      <div><b>${fmt(largeIdx.length)}</b><span>${t('ovMiniBld')} · ${fill(t('ovOfAll'), {p: pct(largeIdx.length, rows.length)})}</span></div>
-      <div><b>${energy(largeKwh)}</b><span>${t('ovMiniGen')}</span></div>
-    </div>
-    ${meter(t('ovShareGen'), largeKwh / totalKwh * 100)}
-    ${filterBtn('large', 'ovLargeShow')}`)}
+  <section class="ov-card">
+    <h3>${t('ovRankTitle')}</h3><p class="ov-sub">${t('ovTopHint')}</p>
+    <div class="ov-tabs" role="tablist" aria-label="${t('ovRankTitle')}">${RANKS.map(([k, lab]) => `<button type="button" role="tab" id="ovt-${k}" data-rank="${k}" aria-selected="${k === ovRank}" aria-controls="ov-rank" tabindex="${k === ovRank ? 0 : -1}">${t(lab)}</button>`).join('')}</div>
+    <div id="ov-rank" role="tabpanel" aria-labelledby="ovt-${ovRank}">${rankList(cur[2])}</div>
   </section>
 
+  <section class="ov-card">
+    <h3>${t('ovGroups')}</h3><p class="ov-sub">${t('ovShareGen')}</p>
+    ${groupRow('public', t('ovPubTitle'), `<span class="ov-tip"><button type="button" class="ov-i" aria-label="${t('ovInfo')}" aria-describedby="ov-tip-pub">i</button><span role="tooltip" id="ov-tip-pub">${t('ovPubHint')}</span></span>`, pubIdx, pubKwh)}
+    ${groupRow('large', t('ovLargeTitle'), `<small>${t('ovLargeDef')}</small>`, largeIdx, largeKwh)}
+  </section>
 
-  <section class="ov-sec">
-    <h3>${t('ovByType')}</h3>
-    <p class="ov-sub">${t('ovByTypeSub')}</p>
+  <section class="ov-card">
+    <h3>${t('ovByType')}</h3><p class="ov-sub">${t('ovByTypeSub')}</p>
     <div class="bars">${byType.map(([k, v]) => `<div class="bar"><span>${k === '__other' ? t('typeOther') : bClass(k)}</span><i><em style="width:${Math.max(2, v / maxT * 100)}%"></em></i><b>${fmt(v / 1e6, 1)} GWh</b></div>`).join('')}</div>
   </section>`;
-  P.querySelectorAll('[data-nm]').forEach(el => el.textContent = bName(rows[+el.dataset.nm]));
-  P.querySelectorAll('[data-go]').forEach(b => b.onclick = () => select(+b.dataset.go));
-  P.querySelectorAll('details[data-list]').forEach(d => d.addEventListener('toggle', () => { listOpen[d.dataset.list] = d.open; }));
+  const bindList = () => {
+    P.querySelectorAll('[data-nm]').forEach(el => el.textContent = bName(rows[+el.dataset.nm]));
+    P.querySelectorAll('[data-go]').forEach(b => b.onclick = () => select(+b.dataset.go));
+  };
+  bindList();
+  const tabs = [...P.querySelectorAll('[data-rank]')];
+  const pick = (b, focus) => {
+    ovRank = b.dataset.rank;
+    tabs.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+    const panel = $('ov-rank'); panel.setAttribute('aria-labelledby', b.id);
+    panel.innerHTML = rankList(RANKS.find(r => r[0] === ovRank)[2]); bindList();
+    if (focus) b.focus();
+  };
+  tabs.forEach((b, i) => {
+    b.onclick = () => pick(b);
+    b.onkeydown = e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); pick(tabs[e.key === 'Home' ? 0 : tabs.length - 1], true); }
+    };
+  });
+  const tip = P.querySelector('.ov-tip');
+  if (tip) {
+    const btn = tip.querySelector('button');
+    btn.onclick = e => { e.stopPropagation(); tip.classList.toggle('open'); };
+    btn.onkeydown = e => { if (e.key === 'Escape') tip.classList.remove('open'); };
+  }
   P.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { setFilter(b.dataset.filter); if (b.dataset.filter !== 'all') { fitBox(wenshan); schedule(); } });
 }
 
