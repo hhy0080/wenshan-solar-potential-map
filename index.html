@@ -54,30 +54,11 @@ a{color:var(--accent)}
 .section-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:4px 0 8px}
 .section-title + .section-title{margin-top:0}
 .group{margin-bottom:20px}
-/* thematic layers dropdown */
-.dd{border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.dd > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px}
-.dd > summary::-webkit-details-marker{display:none}
-.dd > summary:hover{background:rgba(0,0,0,.03)}
-.dd > summary:focus-visible{outline:3px solid #e0a21a;outline-offset:2px}
-.dd-txt{flex:1;min-width:0}
-.dd-txt .section-title{display:block;margin:0 0 2px}
-.dd-on{display:block;font-size:13px;color:var(--ink,#21403a);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dd-chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .15s;flex:none}
-.dd[open] .dd-chev{transform:rotate(-135deg) translateY(-1px)}
-.dd-body{padding:0 8px 2px}
 
-.layer{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
-.layer.on{border-color:#bcd8cb;background:#fbfdfb}
-.layer-head{display:flex;align-items:center;gap:10px}
-.layer-head .txt{flex:1;min-width:0}
-.layer-head strong{display:block;font-size:14px}
-.layer-head small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
 .swatch{width:26px;height:26px;border-radius:6px;flex:none;border:1px solid rgba(0,0,0,.08)}
 .sw-b{background:linear-gradient(90deg,#3b2f7a,#2f6aa3,#1d8a85,#6cb45c,#e2c93a)}
 .sw-p{background:linear-gradient(135deg,#fff3c4,#fbaa55,#d24a22)}
 .sw-d{background:#fff;border:2px solid var(--wen)}
-.sw-3{background:linear-gradient(180deg,#8fb3a3 0 45%,#4d6f63 45%)}
 .switch{position:relative;width:38px;height:22px;flex:none}
 .switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .switch span{position:absolute;inset:0;border-radius:11px;background:#c9d3ce;transition:.15s;pointer-events:none}
@@ -85,11 +66,9 @@ a{color:var(--accent)}
 .switch input:checked + span{background:var(--accent)}
 .switch input:checked + span::after{left:19px}
 .switch input:focus-visible + span{outline:3px solid #e0a21a;outline-offset:2px}
-.layer-extra{margin:10px 0 2px 36px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
-.layer-extra .row > *{min-width:0}
-.layer-extra .row label{flex:none}
+.sm-body .row > *{min-width:0}
+.sm-body .row label{flex:none}
 .pane{overflow-x:hidden}
-.layer:not(.on) .layer-extra{display:none}
 .row{display:flex;align-items:center;gap:8px}
 .row label{font-size:12px;color:var(--muted);min-width:56px}
 input[type=range]{flex:1;min-width:0;width:100%;margin:0;accent-color:var(--accent)}
@@ -97,10 +76,48 @@ input[type=range]{flex:1;min-width:0;width:100%;margin:0;accent-color:var(--acce
 .sub-check{display:flex;align-items:center;gap:8px;font-size:13px}
 .sub-check input{accent-color:var(--accent);width:16px;height:16px}
 
-.basemaps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.basemaps button{border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px;text-align:center;font-size:12px;line-height:1.3}
-.basemaps button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);color:var(--accent);font-weight:600}
-.basemaps i{display:block;height:44px;border-radius:6px;margin-bottom:6px}
+/* thematic layers: cascading menu */
+.menu-trigger{width:100%;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;text-align:left;color:var(--ink)}
+.menu-trigger:hover{background:var(--soft)}
+.menu-trigger[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.mt-ico{width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.mt-txt{flex:1;min-width:0}
+.mt-txt strong{display:block;font-size:14px}
+.mt-txt small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);flex:none;transition:transform .15s}
+.menu-trigger[aria-expanded=true] .chev{transform:rotate(-135deg) translateY(-1px)}
+.menu,.submenu{position:absolute;z-index:40;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.16)}
+.menu[hidden],.submenu[hidden]{display:none}
+.menu{width:250px;padding:6px 0}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;border:0;background:none;padding:8px 14px 8px 16px;text-align:left;color:var(--ink);font-size:14px}
+.mi:hover,.mi:focus-visible,.mi[aria-expanded=true]{background:#f0f2f1;outline:none}
+.mi .swatch{width:20px;height:20px;border-radius:5px}
+.mi-txt{flex:1;min-width:0}
+.mi-txt .st{display:block;font-size:11px;font-weight:600;color:var(--faint)}
+.mi.on .st{color:var(--accent)}
+.mi.on .when-off,.mi:not(.on) .when-on{display:none}
+.arrow{width:0;height:0;border:5px solid transparent;border-left:6px solid #757575;border-right:0;flex:none}
+.submenu{width:290px;padding:14px 16px;display:grid;gap:12px}
+.sm-head{display:flex;align-items:center;gap:12px}
+.sm-head .txt{flex:1;min-width:0}
+.sm-head strong{display:block;font-size:14px}
+.sm-head small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.sm-body{display:grid;gap:10px;min-width:0;padding-top:12px;border-top:1px solid var(--line)}
+.submenu:not(.on) .sm-body{opacity:.5}
+/* basemap list */
+.bm-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.bm-list li + li{border-top:1px solid var(--line)}
+.bm-list button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;text-align:left;color:var(--ink)}
+.bm-list button:hover{background:var(--soft)}
+.bm-list button[aria-checked=true]{background:var(--accent-soft)}
+.bm-list button:focus-visible{outline:3px solid #e0a21a;outline-offset:-3px}
+.bm-list i{width:46px;height:34px;border-radius:6px;flex:none;border:1px solid rgba(0,0,0,.08)}
+.bm-list .txt{flex:1;min-width:0}
+.bm-list strong{display:block;font-size:14px}
+.bm-list small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.bm-list .check{width:18px;height:18px;border-radius:50%;border:2px solid #c9d3ce;flex:none;position:relative;background:#fff}
+.bm-list button[aria-checked=true] .check{border-color:var(--accent)}
+.bm-list button[aria-checked=true] .check::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
 .bm-emap{background:linear-gradient(90deg,transparent 44%,#f7d27a 44% 52%,transparent 52%),linear-gradient(20deg,transparent 46%,#fff 46% 53%,transparent 53%),#dfeedd}
 .bm-photo{background:radial-gradient(circle at 30% 30%,#7a8b62,transparent 40%),radial-gradient(circle at 70% 65%,#8e8a7a,transparent 45%),#4e5f47}
 .note{font-size:12px;color:var(--muted);background:var(--soft);border-radius:8px;padding:8px 10px;margin-top:8px}
@@ -256,72 +273,59 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
     </div>
 
     <section class="pane" id="pane-layers" role="tabpanel" aria-labelledby="tab-layers">
-      <details class="group dd" id="thematic" open>
-        <summary><span class="dd-txt"><span class="section-title" data-i18n="grpThematic"></span><span class="dd-on" id="thematicOn"></span></span><span class="dd-chev" aria-hidden="true"></span></summary>
-        <div class="dd-body">
-
-        <div class="layer" data-layer="buildings">
-          <div class="layer-head">
-            <span class="swatch sw-b"></span>
-            <div class="txt"><strong data-i18n="lyrBuildings"></strong><small data-i18n="lyrBuildingsSub"></small></div>
-            <label class="switch"><input type="checkbox" data-toggle="buildings" data-i18n-aria="lyrBuildings"><span></span></label>
-          </div>
-          <div class="layer-extra">
-            <p class="hint" id="metricHint" style="margin:-2px 0 2px"></p>
-            <div class="row"><label for="bfilter" data-i18n="filterLabel"></label>
-              <select class="select" id="bfilter"><option value="all" data-i18n="fAll"></option><option value="public" data-i18n="fPublic"></option><option value="large" data-i18n="fLarge"></option></select></div>
-            <div class="row"><label for="bstyle" data-i18n="styleLabel"></label>
-              <select class="select" id="bstyle"><option value="fill" data-i18n="styleFill"></option><option value="outline" data-i18n="styleOutline"></option></select></div>
-            <div class="row"><label data-i18n="opacity"></label><input type="range" min="10" max="100" data-opacity="buildings" data-i18n-aria="opacity"></div>
-            <label class="sub-check"><input type="checkbox" data-toggle="genLabels"><span data-i18n="genLabels"></span></label>
-          </div>
-        </div>
-
-        <div class="layer" data-layer="pvout">
-          <div class="layer-head">
-            <span class="swatch sw-p"></span>
-            <div class="txt"><strong data-i18n="lyrPvout"></strong><small data-i18n="lyrPvoutSub"></small></div>
-            <label class="switch"><input type="checkbox" data-toggle="pvout" data-i18n-aria="lyrPvout"><span></span></label>
-          </div>
-          <div class="layer-extra">
-            <div class="row"><label data-i18n="opacity"></label><input type="range" min="10" max="100" data-opacity="pvout" data-i18n-aria="opacity"></div>
-            <label class="sub-check"><input type="checkbox" data-toggle="pvLabels"><span data-i18n="pvLabels"></span></label>
-          </div>
-        </div>
-
-        <div class="layer" data-layer="districts">
-          <div class="layer-head">
-            <span class="swatch sw-d"></span>
-            <div class="txt"><strong data-i18n="lyrDistricts"></strong><small data-i18n="lyrDistrictsSub"></small></div>
-            <label class="switch"><input type="checkbox" data-toggle="districts" data-i18n-aria="lyrDistricts"><span></span></label>
-          </div>
-          <div class="layer-extra">
-            <label class="sub-check"><input type="checkbox" data-toggle="dim"><span data-i18n="dimOutside"></span></label>
-          </div>
-        </div>
-
-        <div class="layer" data-layer="mode3d">
-          <div class="layer-head">
-            <span class="swatch sw-3"></span>
-            <div class="txt"><strong data-i18n="lyr3d"></strong><small data-i18n="lyr3dSub"></small></div>
-            <label class="switch"><input type="checkbox" data-toggle="mode3d" data-i18n-aria="lyr3d"><span></span></label>
-          </div>
-        </div>
-        </div>
-      </details>
+      <div class="group">
+        <div class="section-title" id="thTitle" data-i18n="grpThematic"></div>
+        <button type="button" class="menu-trigger" id="thematicBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="thematicMenu">
+          <span class="mt-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+          <span class="mt-txt"><strong data-i18n="thPick"></strong><small id="thematicOn"></small></span><span class="chev" aria-hidden="true"></span>
+        </button>
+      </div>
 
       <div class="group">
-        <div class="section-title" data-i18n="grpBasemap"></div>
-        <div class="basemaps" role="group" data-i18n-aria="grpBasemap">
-          <button type="button" data-basemap="emap"><i class="bm-emap"></i><span data-i18n="bmEmap"></span></button>
-          <button type="button" data-basemap="photo"><i class="bm-photo"></i><span data-i18n="bmPhoto"></span></button>
-        </div>
+        <div class="section-title" id="bmTitle" data-i18n="grpBasemap"></div>
+        <ul class="bm-list" role="radiogroup" aria-labelledby="bmTitle">
+          <li><button type="button" role="radio" data-basemap="emap"><i class="bm-emap"></i><span class="txt"><strong data-i18n="bmEmap"></strong><small data-i18n="bmEmapSub"></small></span><span class="check" aria-hidden="true"></span></button></li>
+          <li><button type="button" role="radio" data-basemap="photo"><i class="bm-photo"></i><span class="txt"><strong data-i18n="bmPhoto"></strong><small data-i18n="bmPhotoSub"></small></span><span class="check" aria-hidden="true"></span></button></li>
+        </ul>
         <p class="note" data-i18n="photoNote"></p>
       </div>
     </section>
 
     <section class="pane" id="pane-building" role="tabpanel" aria-labelledby="tab-building" hidden></section>
     <section class="pane" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview" hidden></section>
+
+    <!-- thematic layers: cascading menu (level 1 = layers, level 2 = that layer's settings) -->
+    <div class="menu" id="thematicMenu" role="menu" aria-labelledby="thTitle" hidden>
+      <button type="button" class="mi" role="menuitem" data-sub="buildings" data-layer="buildings" aria-haspopup="true" aria-expanded="false" aria-controls="sub-buildings"><span class="swatch sw-b"></span><span class="mi-txt"><span data-i18n="lyrBuildings"></span><small class="st"><span class="when-on" data-i18n="stOn"></span><span class="when-off" data-i18n="stOff"></span></small></span><span class="arrow" aria-hidden="true"></span></button>
+      <button type="button" class="mi" role="menuitem" data-sub="pvout" data-layer="pvout" aria-haspopup="true" aria-expanded="false" aria-controls="sub-pvout"><span class="swatch sw-p"></span><span class="mi-txt"><span data-i18n="lyrPvout"></span><small class="st"><span class="when-on" data-i18n="stOn"></span><span class="when-off" data-i18n="stOff"></span></small></span><span class="arrow" aria-hidden="true"></span></button>
+      <button type="button" class="mi" role="menuitem" data-sub="districts" data-layer="districts" aria-haspopup="true" aria-expanded="false" aria-controls="sub-districts"><span class="swatch sw-d"></span><span class="mi-txt"><span data-i18n="lyrDistricts"></span><small class="st"><span class="when-on" data-i18n="stOn"></span><span class="when-off" data-i18n="stOff"></span></small></span><span class="arrow" aria-hidden="true"></span></button>
+    </div>
+
+    <div class="submenu" id="sub-buildings" data-layer="buildings" role="group" data-i18n-aria="lyrBuildings" hidden>
+      <div class="sm-head"><span class="txt"><strong data-i18n="lyrBuildings"></strong><small data-i18n="lyrBuildingsSub"></small></span><label class="switch"><input type="checkbox" data-toggle="buildings" data-i18n-aria="layerShow"><span></span></label></div>
+      <div class="sm-body">
+        <p class="hint" id="metricHint" style="margin:0"></p>
+        <div class="row"><label for="bfilter" data-i18n="filterLabel"></label>
+          <select class="select" id="bfilter"><option value="all" data-i18n="fAll"></option><option value="public" data-i18n="fPublic"></option><option value="large" data-i18n="fLarge"></option></select></div>
+        <div class="row"><label for="bstyle" data-i18n="styleLabel"></label>
+          <select class="select" id="bstyle"><option value="fill" data-i18n="styleFill"></option><option value="outline" data-i18n="styleOutline"></option></select></div>
+        <div class="row"><label data-i18n="opacity"></label><input type="range" min="10" max="100" data-opacity="buildings" data-i18n-aria="opacity"></div>
+        <label class="sub-check"><input type="checkbox" data-toggle="genLabels"><span data-i18n="genLabels"></span></label>
+      </div>
+    </div>
+
+    <div class="submenu" id="sub-pvout" data-layer="pvout" role="group" data-i18n-aria="lyrPvout" hidden>
+      <div class="sm-head"><span class="txt"><strong data-i18n="lyrPvout"></strong><small data-i18n="lyrPvoutSub"></small></span><label class="switch"><input type="checkbox" data-toggle="pvout" data-i18n-aria="layerShow"><span></span></label></div>
+      <div class="sm-body">
+        <div class="row"><label data-i18n="opacity"></label><input type="range" min="10" max="100" data-opacity="pvout" data-i18n-aria="opacity"></div>
+        <label class="sub-check"><input type="checkbox" data-toggle="pvLabels"><span data-i18n="pvLabels"></span></label>
+      </div>
+    </div>
+
+    <div class="submenu" id="sub-districts" data-layer="districts" role="group" data-i18n-aria="lyrDistricts" hidden>
+      <div class="sm-head"><span class="txt"><strong data-i18n="lyrDistricts"></strong><small data-i18n="lyrDistrictsSub"></small></span><label class="switch"><input type="checkbox" data-toggle="districts" data-i18n-aria="layerShow"><span></span></label></div>
+      <div class="sm-body"><p class="hint" style="margin:0" data-i18n="distAutoDim"></p></div>
+    </div>
   </aside>
 
   <main class="map" id="mapWrap">
@@ -361,7 +365,7 @@ const I18N = {
     title:'文山區屋頂太陽能潛力地圖', subtitle:'臺北市文山區 · 建物屋頂光電初步評估', docTitle:'文山區屋頂太陽能潛力地圖',
     searchPh:'搜尋建物名稱、編號或道路', about:'關於本圖',
     tabLayers:'圖層', tabBuilding:'建物資訊', tabOverview:'全區統計',
-    grpThematic:'主題圖層', collapse:'收合', expand:'展開', ddNone:'未開啟任何圖層', grpReference:'參考圖層', grpBasemap:'底圖',
+    grpThematic:'主題圖層', thPick:'選擇主題圖層', stOn:'已開啟', stOff:'未開啟', layerShow:'顯示圖層', distAutoDim:'開啟後會自動淡化文山區以外的範圍。', bmEmapSub:'國土測繪中心，含路名與地標', bmPhotoSub:'航空影像，可目視比對屋頂現況', collapse:'收合', expand:'展開', ddNone:'未開啟任何圖層', grpReference:'參考圖層', grpBasemap:'底圖',
     lyrBuildings:'建物太陽能潛力', lyrBuildingsSub:'10,488 棟建物，依發電潛力分級上色',
     colorBy:'上色依據', metricKwh:'整棟年發電量', metricKwhm2:'每 m² 年發電量（日照）',
     hintKwh:'顏色代表「整棟建物一年可發多少電」。屋頂越大，數值越高，適合找大型案場。',
@@ -423,7 +427,7 @@ const I18N = {
     title:'Wenshan Rooftop Solar Potential', subtitle:'Wenshan District, Taipei · Rooftop PV screening map', docTitle:'Wenshan Rooftop Solar Potential',
     searchPh:'Search building name, ID or road', about:'About',
     tabLayers:'Layers', tabBuilding:'Building', tabOverview:'Overview',
-    grpThematic:'Thematic layers', collapse:'Collapse', expand:'Expand', ddNone:'No layers on', grpReference:'Reference layers', grpBasemap:'Basemap',
+    grpThematic:'Thematic layers', thPick:'Choose thematic layers', stOn:'On', stOff:'Off', layerShow:'Show layer', distAutoDim:'When on, areas outside Wenshan are dimmed automatically.', bmEmapSub:'NLSC map with road names and landmarks', bmPhotoSub:'Aerial imagery for checking rooftops', collapse:'Collapse', expand:'Expand', ddNone:'No layers on', grpReference:'Reference layers', grpBasemap:'Basemap',
     lyrBuildings:'Building solar potential', lyrBuildingsSub:'10,488 buildings, classed by generation potential',
     colorBy:'Color by', metricKwh:'Whole building', metricKwhm2:'Per m² (sunlight)',
     hintKwh:'Colour shows how much the whole building could generate in a year. Bigger roofs score higher, which helps find large sites.',
@@ -521,7 +525,7 @@ const classOf = (v, br) => br.filter(b => v >= b).length;
 /* ---------------- state ---------------- */
 const S = {
   basemap: 'emap', mode3d: false, metric: 'kwh', style: 'fill', filter: 'all',
-  layers: {buildings: true, pvout: false, districts: true, dim: true, genLabels: true, pvLabels: true},
+  layers: {buildings: true, pvout: false, districts: true, genLabels: true, pvLabels: true},
   opacity: {buildings: 85, pvout: 60},
   rate: DEFAULT_RATE, selected: -1, hover: -1, covers: new Map(), legendOpen: innerWidth >= 1100 && innerHeight >= 720
 };
@@ -632,7 +636,7 @@ function draw() {
   }
 
   // Dim outside Wenshan
-  if (S.layers.districts && S.layers.dim && wenshan) {
+  if (S.layers.districts && wenshan) {  // district layer on = dim outside Wenshan automatically
     const p = new Path2D(); p.rect(-10, -10, w + 20, h + 20);
     for (const r of wenshan.rings) r.forEach((q, i) => { const a = xy(q); i ? p.lineTo(a[0], a[1]) : p.moveTo(a[0], a[1]); });
     ctx.fillStyle = photo ? 'rgba(20,28,24,.45)' : 'rgba(244,244,238,.62)'; ctx.fill(p, 'evenodd');
@@ -818,10 +822,10 @@ $('home').onclick = () => { fitBox(wenshan); schedule(); };
 /* ---------------- layer panel ---------------- */
 function syncLayerUI() {
   document.querySelectorAll('[data-toggle]').forEach(el => { const k = el.dataset.toggle; el.checked = k === 'mode3d' ? S.mode3d : !!S.layers[k]; });
-  document.querySelectorAll('.layer').forEach(el => { const k = el.dataset.layer; el.classList.toggle('on', k === 'mode3d' ? S.mode3d : !!S.layers[k]); });
+  document.querySelectorAll('[data-layer]').forEach(el => { const k = el.dataset.layer; el.classList.toggle('on', k === 'mode3d' ? S.mode3d : !!S.layers[k]); });
   document.querySelectorAll('[data-opacity]').forEach(el => el.value = S.opacity[el.dataset.opacity]);
-  document.querySelectorAll('[data-basemap]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.basemap === S.basemap)));
-  const on = [['buildings', 'lyrBuildings'], ['pvout', 'lyrPvout'], ['districts', 'lyrDistricts'], ['mode3d', 'lyr3d']].filter(([k]) => k === 'mode3d' ? S.mode3d : S.layers[k]).map(q => t(q[1]));
+  document.querySelectorAll('[data-basemap]').forEach(el => el.setAttribute('aria-checked', String(el.dataset.basemap === S.basemap)));
+  const on = [['buildings', 'lyrBuildings'], ['pvout', 'lyrPvout'], ['districts', 'lyrDistricts']].filter(([k]) => S.layers[k]).map(q => t(q[1]));
   $('thematicOn').textContent = on.length ? on.join(lang === 'zh' ? '、' : ', ') : t('ddNone');
   $('bstyle').value = S.style; $('bfilter').value = S.filter;
   $('v2').setAttribute('aria-pressed', String(!S.mode3d)); $('v3').setAttribute('aria-pressed', String(S.mode3d));
@@ -863,6 +867,67 @@ function renderLegend() {
   L.innerHTML = `<h3><span>${t('legend')}</span><button type="button" id="lgToggle" aria-expanded="${S.legendOpen}">${t(S.legendOpen ? 'hide' : 'show')}</button></h3>` + parts.join('');
   $('lgToggle').onclick = () => { S.legendOpen = !S.legendOpen; renderLegend(); };
 }
+
+/* ---------------- thematic layer menu (cascading) ---------------- */
+// Level 1 lists the three thematic layers; pointing at / clicking one opens level 2 with its switch and settings.
+const tBtn = $('thematicBtn'), tMenu = $('thematicMenu'), mItems = [...tMenu.querySelectorAll('.mi')];
+const subOf = mi => $('sub-' + mi.dataset.sub);
+// Popups live at <body> level in page coordinates, so they are never clipped by the scrolling side panel and move with the page on phones
+document.body.append(tMenu, ...document.querySelectorAll('.submenu'));
+let openSub = null;
+function placeSub(mi) {
+  const sub = subOf(mi); sub.hidden = false;
+  const m = tMenu.getBoundingClientRect(), r = mi.getBoundingClientRect(), sw = sub.offsetWidth, sh = sub.offsetHeight;
+  let left, top = Math.max(8, Math.min(r.top - 6, innerHeight - sh - 8));
+  if (innerWidth - m.right >= sw + 12) left = m.right + 4;                 // room on the right (desktop)
+  else if (m.left >= sw + 12) left = m.left - sw - 4;                       // else on the left
+  else { left = Math.max(8, Math.min(m.left, innerWidth - sw - 8)); top = m.bottom + 6; } // phone: below the whole menu, items stay tappable
+  sub.style.left = left + scrollX + 'px'; sub.style.top = top + scrollY + 'px';
+}
+function closeSub() { if (!openSub) return; subOf(openSub).hidden = true; openSub.setAttribute('aria-expanded', 'false'); openSub = null; }
+function showSub(mi, focus) {
+  if (openSub !== mi) { closeSub(); openSub = mi; mi.setAttribute('aria-expanded', 'true'); placeSub(mi); }
+  if (focus) subOf(mi).querySelector('input, select')?.focus();
+}
+function openMenu(focusFirst) {
+  tMenu.hidden = false; tBtn.setAttribute('aria-expanded', 'true');
+  tMenu.style.width = Math.max(250, Math.min(tBtn.offsetWidth, innerWidth - 16)) + 'px';  // line up with the button
+  const r = tBtn.getBoundingClientRect(), w = tMenu.offsetWidth, h = tMenu.offsetHeight;
+  let top = r.bottom + 6; if (top + h > innerHeight - 8 && r.top - h - 6 >= 8) top = r.top - h - 6;
+  tMenu.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + scrollX + 'px'; tMenu.style.top = top + scrollY + 'px';
+  if (focusFirst) mItems[0].focus();
+}
+function closeMenu(focusBtn) { closeSub(); tMenu.hidden = true; tBtn.setAttribute('aria-expanded', 'false'); if (focusBtn) tBtn.focus(); }
+tBtn.addEventListener('click', () => tMenu.hidden ? openMenu(false) : closeMenu(false));
+tBtn.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(true); } });
+mItems.forEach((mi, i) => {
+  mi.addEventListener('mouseenter', () => showSub(mi, false));
+  mi.addEventListener('click', e => showSub(mi, e.detail === 0));           // keyboard (Enter/Space) moves focus into the submenu
+  mi.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mItems[(i + (e.key === 'ArrowDown' ? 1 : mItems.length - 1)) % mItems.length].focus(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); showSub(mi, true); }
+    else if (e.key === 'ArrowLeft' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+  });
+});
+document.querySelectorAll('.submenu').forEach(sub => sub.addEventListener('keydown', e => {
+  const tag = e.target.tagName, typ = e.target.type;
+  if (e.key === 'Escape' || (e.key === 'ArrowLeft' && tag !== 'SELECT' && typ !== 'range')) { e.preventDefault(); e.stopPropagation(); const mi = openSub; closeSub(); mi && mi.focus(); }
+}));
+document.addEventListener('pointerdown', e => {
+  if (tMenu.hidden || tBtn.contains(e.target) || tMenu.contains(e.target) || e.target.closest('.submenu')) return;
+  closeMenu(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tMenu.hidden) closeMenu(true); });
+let menuW = innerWidth;  // phones fire resize when the address bar hides; only a width change closes the menu
+addEventListener('resize', () => { if (innerWidth !== menuW) { menuW = innerWidth; if (!tMenu.hidden) closeMenu(false); } });
+$('pane-layers').addEventListener('scroll', () => { if (!tMenu.hidden) closeMenu(false); });
+
+// Basemap list behaves as a radio group: arrow keys move the choice
+const bmBtns = [...document.querySelectorAll('.bm-list [data-basemap]')];
+bmBtns.forEach((b, i) => b.addEventListener('keydown', e => {
+  if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  e.preventDefault(); const n = bmBtns[(i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : bmBtns.length - 1)) % bmBtns.length]; n.focus(); n.click();
+}));
 
 /* ---------------- tabs ---------------- */
 function openTab(name) {
