@@ -202,10 +202,11 @@ details.method summary{cursor:pointer;color:var(--ink);font-weight:600;font-size
 .list .nm small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
 .list .val{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:minmax(0,5.5em) 1fr auto;gap:10px;align-items:center;font-size:12px}
+.bar{display:grid;grid-template-columns:minmax(0,5em) 1fr auto auto;gap:10px;align-items:center;font-size:12px}
 .bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .bar i{display:block;height:8px;border-radius:4px;background:#e3e9e5;overflow:hidden}
 .bar em{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.bar b.pc{min-width:3.2em;color:var(--muted);font-weight:500}
 .bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:4.6em}
 
 /* ---------- map ---------- */
@@ -425,7 +426,7 @@ const I18N = {
     ovPubHint:'依 Overture 建物用途分類推定（學校、大學、幼兒園、政府機關、公共建物、圖書館、醫院、郵局、消防局），並非產權資料。',
     ovPubShow:'在地圖上只看公有建物', ovPubTop:'公有建物前 5 名',
     ovLargeLead:'占地 ≥ 1,000 m² 的大型屋頂共 {n} 棟（{pn}%），貢獻全區 {pg}% 發電潛力。', ovLargeShow:'在地圖上只看大型屋頂',
-    ovTop:'全區發電潛力前 5 名', ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型', ovByTypeSub:'各類建物的年發電潛力合計', ovRankTitle:'發電潛力前 5 名', ovTabAll:'全區', ovTabPub:'公有建物', ovGroups:'重點族群', ovLargeDef:'占地 ≥ 1,000 m²', ovMapShow:'地圖篩選', ovMapClear:'取消篩選', ovInfo:'判定方式', ovMethod:'公有建物的判定方式', ovLargeTitle:'大型屋頂', ovLargeSub:'占地 ≥ 1,000 m²，單一案場規模較大。', ovMiniBld:'棟建物', ovMiniGen:'年發電潛力', ovOfAll:'占全區 {p}%', ovShareGen:'占全區發電潛力',
+    ovTop:'全區發電潛力前 5 名', ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型', ovByTypeSub:'各類建物的年發電潛力合計與占全區比例', ovRankTitle:'發電潛力前 5 名', ovTabAll:'全區', ovTabPub:'公有建物', ovGroups:'重點族群', ovLargeDef:'占地 ≥ 1,000 m²', ovMapShow:'地圖篩選', ovMapClear:'取消篩選', ovInfo:'判定方式', ovMethod:'公有建物的判定方式', ovLargeTitle:'大型屋頂', ovLargeSub:'占地 ≥ 1,000 m²，單一案場規模較大。', ovMiniBld:'棟建物', ovMiniGen:'年發電潛力', ovOfAll:'占全區 {p}%', ovShareGen:'占全區發電潛力',
     typeOther:'其他', typeUnknown:'未分類',
     resBuilding:'建物', resRoad:'道路', resNone:'找不到符合的建物或道路',
     close:'關閉', months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
@@ -453,7 +454,7 @@ const I18N = {
 <li><b>鄉鎮市區界線</b>：內政部國土測繪中心，鄉鎮市區界線（TWD97 經緯度）TOWN_MOI_1120317，政府資料開放授權條款第 1 版。<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">政府資料開放平臺</a></li>
 <li><b>通用電子地圖（中文 EMAP、英文 EMAP8）與正射影像（PHOTO2）</b>：內政部國土測繪中心 WMTS 服務。<a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">國土測繪圖資服務雲</a></li>
 <li><b>裝置密度 0.20 kWp/m²（面板面積）</b>：相當於模組效率 20%。Fraunhofer ISE《Photovoltaics Report》（2026 年 7 月版）指出商用矽晶模組效率已接近 25%，NREL（2016）屋頂潛力評估採 16%，本圖取兩者之間的保守值。<a href="https://www.ise.fraunhofer.de/en/publications/studies/photovoltaics-report.html" target="_blank" rel="noopener">Fraunhofer ISE</a>、<a href="https://docs.nlr.gov/docs/fy16osti/65298.pdf" target="_blank" rel="noopener">NREL TP-6A20-65298</a></li>
-<li><b>面板覆蓋率 50%（占地面積）</b>：屋頂扣除水塔、通道、退縮與遮蔭後的可用比例。國外實證研究多落在 30–45%（例：德國 Giessen 都市地區 43%，Energies 2022），50% 屬潛力上限情境；內政部與經濟部《建築物設置太陽光電發電設備標準》（2026 年 8 月 1 日施行）要求建築面積 ≥ 1,000 m² 的新建物每 20 m² 設置 1 瓩，約為本圖假設的一半，可視為最低設置量。<a href="https://doi.org/10.3390/en15196991" target="_blank" rel="noopener">Energies 15(19):6991</a>、<a href="https://www.moi.gov.tw/News_Content.aspx?n=2&s=336835" target="_blank" rel="noopener">內政部新聞稿</a></li>
+<li><b>面板覆蓋率 50%（占地面積）</b>：屋頂扣除水塔、通道、退縮與遮蔭後的可用比例。國外實證研究多落在 30–45%（例：德國 Giessen 都市地區 43%，Energies 2022），50% 屬潛力上限情境。臺灣在地文獻方面，行政院原子能委員會委託核能研究所之《太陽光電及生質酒精產業之技術經濟及成本效益評估》（2011，計畫編號 1002001INER093）採用 Chen et al. (2011) 的屋頂可使用面積率 50%，並放寬至 60%，以每 kW 需 10 m² 推估全國屋頂潛力；本圖覆蓋率 50% × 裝置密度 0.20 kWp/m²，相當於每 kW 約需 10 m² 占地，與該報告一致；內政部與經濟部《建築物設置太陽光電發電設備標準》（2026 年 8 月 1 日施行）要求建築面積 ≥ 1,000 m² 的新建物每 20 m² 設置 1 瓩，約為本圖假設的一半，可視為最低設置量。<a href="https://doi.org/10.3390/en15196991" target="_blank" rel="noopener">Energies 15(19):6991</a>、<a href="https://www.nusc.gov.tw/share/file/information/x6Ez7FruZMYKlpQMD8rzTQ__.pdf?v=2019101739" target="_blank" rel="noopener">核能研究所報告（p.28、39）</a>、<a href="https://www.moi.gov.tw/News_Content.aspx?n=2&s=336835" target="_blank" rel="noopener">內政部新聞稿</a></li>
 <li><b>每度電價值 NT$5.6279</b>：經濟部 115 年 1 月 2 日公告之 115 年度再生能源電能躉購費率，屋頂型太陽光電 1 瓩以上未達 10 瓩級距（10–20 瓩為 NT$5.3819）。覆蓋率與每度電價值可在建物資訊中調整。<a href="https://www.moeaea.gov.tw/ECW/populace/news/wHandNews_File.ashx?file_id=28962" target="_blank" rel="noopener">能源署公告</a></li>
 </ul>`
   },
@@ -497,7 +498,7 @@ const I18N = {
     ovPubHint:'Inferred from Overture building use (school, university, kindergarten, government, public, library, hospital, post office, fire station), not from ownership records.',
     ovPubShow:'Show only public buildings on the map', ovPubTop:'Top 5 public buildings',
     ovLargeLead:'{n} large roofs with footprint ≥ 1,000 m² ({pn}% of buildings) hold {pg}% of the potential.', ovLargeShow:'Show only large roofs on the map',
-    ovTop:'Top 5 buildings overall', ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type', ovByTypeSub:'Total annual generation potential per type', ovRankTitle:'Top 5 by generation', ovTabAll:'All', ovTabPub:'Public', ovGroups:'Key groups', ovLargeDef:'Footprint ≥ 1,000 m²', ovMapShow:'Show on map', ovMapClear:'Clear filter', ovInfo:'How this is identified', ovMethod:'How public buildings are identified', ovLargeTitle:'Large roofs', ovLargeSub:'Footprint ≥ 1,000 m², larger single sites.', ovMiniBld:'buildings', ovMiniGen:'annual generation', ovOfAll:'{p}% of all', ovShareGen:'Share of district potential',
+    ovTop:'Top 5 buildings overall', ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type', ovByTypeSub:'Annual generation potential per type and share of the district', ovRankTitle:'Top 5 by generation', ovTabAll:'All', ovTabPub:'Public', ovGroups:'Key groups', ovLargeDef:'Footprint ≥ 1,000 m²', ovMapShow:'Show on map', ovMapClear:'Clear filter', ovInfo:'How this is identified', ovMethod:'How public buildings are identified', ovLargeTitle:'Large roofs', ovLargeSub:'Footprint ≥ 1,000 m², larger single sites.', ovMiniBld:'buildings', ovMiniGen:'annual generation', ovOfAll:'{p}% of all', ovShareGen:'Share of district potential',
     typeOther:'Other', typeUnknown:'Unclassified',
     resBuilding:'Building', resRoad:'Road', resNone:'No matching building or road',
     close:'Close', months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -525,7 +526,7 @@ const I18N = {
 <li><b>District boundaries</b>: National Land Surveying and Mapping Center, Ministry of the Interior, township boundaries TOWN_MOI_1120317, Open Government Data License v1.0. <a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">data.gov.tw</a></li>
 <li><b>Taiwan e-map (Chinese EMAP, English EMAP8) and orthophoto (PHOTO2)</b>: NLSC WMTS service. <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">maps.nlsc.gov.tw</a></li>
 <li><b>Panel density 0.20 kWp/m² (module area)</b>: equals 20% module efficiency. Fraunhofer ISE’s Photovoltaics Report (July 2026) puts commercial silicon modules just under 25%; NREL’s 2016 rooftop assessment used 16%. The map uses a conservative value between the two. <a href="https://www.ise.fraunhofer.de/en/publications/studies/photovoltaics-report.html" target="_blank" rel="noopener">Fraunhofer ISE</a>, <a href="https://docs.nlr.gov/docs/fy16osti/65298.pdf" target="_blank" rel="noopener">NREL TP-6A20-65298</a></li>
-<li><b>Panel coverage 50% (of footprint)</b>: the usable share of a roof after water tanks, walkways, setbacks and shade. Empirical studies mostly report 30–45% (e.g. 43% for urban Giessen, Germany, Energies 2022), so 50% is an upper-bound scenario. Taiwan’s Standards for Installing Solar PV on Buildings (in force 1 Aug 2026) require new buildings ≥ 1,000 m² to install 1 kW per 20 m², about half of this map’s assumption, i.e. a minimum. <a href="https://doi.org/10.3390/en15196991" target="_blank" rel="noopener">Energies 15(19):6991</a>, <a href="https://www.moi.gov.tw/News_Content.aspx?n=2&s=336835" target="_blank" rel="noopener">Ministry of the Interior</a></li>
+<li><b>Panel coverage 50% (of footprint)</b>: the usable share of a roof after water tanks, walkways, setbacks and shade. Empirical studies mostly report 30–45% (e.g. 43% for urban Giessen, Germany, Energies 2022), so 50% is an upper-bound scenario. In Taiwan, a 2011 report commissioned by the Atomic Energy Council and carried out by the Institute of Nuclear Energy Research (project 1002001INER093) used Chen et al. (2011)’s 50% usable roof ratio, relaxed to 60%, with 10 m² per kW; this map’s 50% coverage × 0.20 kWp/m² also works out to about 10 m² of footprint per kW. Taiwan’s Standards for Installing Solar PV on Buildings (in force 1 Aug 2026) require new buildings ≥ 1,000 m² to install 1 kW per 20 m², about half of this map’s assumption, i.e. a minimum. <a href="https://doi.org/10.3390/en15196991" target="_blank" rel="noopener">Energies 15(19):6991</a>, <a href="https://www.nusc.gov.tw/share/file/information/x6Ez7FruZMYKlpQMD8rzTQ__.pdf?v=2019101739" target="_blank" rel="noopener">INER report (pp. 28, 39)</a>, <a href="https://www.moi.gov.tw/News_Content.aspx?n=2&s=336835" target="_blank" rel="noopener">Ministry of the Interior</a></li>
 <li><b>Value per kWh NT$5.6279</b>: the 2026 renewable feed-in tariff announced by the Ministry of Economic Affairs on 2 Jan 2026, rooftop PV 1–10 kW tier (10–20 kW: NT$5.3819). Coverage and value per kWh can be changed in the building panel. <a href="https://www.moeaea.gov.tw/ECW/populace/news/wHandNews_File.ashx?file_id=28962" target="_blank" rel="noopener">Energy Administration notice</a></li>
 </ul>`
   }
@@ -1111,7 +1112,7 @@ function renderOverview() {
 
   <section class="ov-card">
     <h3>${t('ovByType')}</h3><p class="ov-sub">${t('ovByTypeSub')}</p>
-    <div class="bars">${byType.map(([k, v]) => `<div class="bar"><span>${k === '__other' ? t('typeOther') : bClass(k)}</span><i><em style="width:${Math.max(2, v / maxT * 100)}%"></em></i><b>${fmt(v / 1e6, 1)} GWh</b></div>`).join('')}</div>
+    <div class="bars">${byType.map(([k, v]) => `<div class="bar"><span>${k === '__other' ? t('typeOther') : bClass(k)}</span><i><em style="width:${Math.max(2, v / maxT * 100)}%"></em></i><b>${fmt(v / 1e6, 1)} GWh</b><b class="pc">${pct(v, totalKwh)}%</b></div>`).join('')}</div>
   </section>`;
   const bindList = () => {
     P.querySelectorAll('[data-nm]').forEach(el => el.textContent = bName(rows[+el.dataset.nm]));
