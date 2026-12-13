@@ -170,7 +170,6 @@ details.method summary{cursor:pointer;color:var(--ink);font-weight:600;font-size
 .ov-kpi strong{display:block;font-size:18px;font-weight:600;line-height:1.35;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ov-sec{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
 .ov-sec h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.4;margin:0}
-.ov-sec h3 .tag{font-size:11px;font-weight:600;line-height:1.6;color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:0 8px}
 .ov-sub{font-size:12px;color:var(--muted);line-height:1.5;margin:2px 0 12px}
 .ov-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .ov-mini > div{background:var(--soft);border-radius:8px;padding:8px 10px;min-width:0}
@@ -189,6 +188,9 @@ details.method summary{cursor:pointer;color:var(--ink);font-weight:600;font-size
 .ov-list > summary::-webkit-details-marker{display:none}
 .ov-sec > .ov-list:first-child{margin-top:0}
 .ov-sec > .ov-list:first-child .ov-lt{font-size:15px}
+.ov-sec > .ov-list:first-child > summary{margin-bottom:0}
+.ov-sec > .ov-list:first-child[open] > summary{margin-bottom:10px}
+.ov-sec > .ov-list:first-child > summary + .ov-sub{margin-top:-6px}
 .ov-lt{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.4}
 .ov-toggle{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--line);border-radius:14px;padding:2px 10px;background:#fff}
 .ov-list > summary:hover .ov-toggle{background:var(--soft)}
@@ -425,7 +427,7 @@ const I18N = {
     ovPubHint:'依 Overture 建物用途分類推定（學校、大學、幼兒園、政府機關、公共建物、圖書館、醫院、郵局、消防局），並非產權資料。',
     ovPubShow:'在地圖上只看公有建物', ovPubTop:'公有建物前 5 名',
     ovLargeLead:'占地 ≥ 1,000 m² 的大型屋頂共 {n} 棟（{pn}%），貢獻全區 {pg}% 發電潛力。', ovLargeShow:'在地圖上只看大型屋頂',
-    ovTop:'全區發電潛力前 5 名', ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型', ovByTypeSub:'各類建物的年發電潛力合計', ovPubSub:'產權清楚、合法性風險低，適合優先評估。', ovMethod:'公有建物的判定方式', ovLargeTitle:'大型屋頂', ovLargeSub:'占地 ≥ 1,000 m²，單一案場規模較大。', ovMiniBld:'棟建物', ovMiniGen:'年發電潛力', ovOfAll:'占全區 {p}%', ovShareGen:'占全區發電潛力', ovRecommend:'優先',
+    ovTop:'全區發電潛力前 5 名', ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型', ovByTypeSub:'各類建物的年發電潛力合計', ovMethod:'公有建物的判定方式', ovLargeTitle:'大型屋頂', ovLargeSub:'占地 ≥ 1,000 m²，單一案場規模較大。', ovMiniBld:'棟建物', ovMiniGen:'年發電潛力', ovOfAll:'占全區 {p}%', ovShareGen:'占全區發電潛力',
     typeOther:'其他', typeUnknown:'未分類',
     resBuilding:'建物', resRoad:'道路', resNone:'找不到符合的建物或道路',
     close:'關閉', months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
@@ -487,7 +489,7 @@ const I18N = {
     ovPubHint:'Inferred from Overture building use (school, university, kindergarten, government, public, library, hospital, post office, fire station), not from ownership records.',
     ovPubShow:'Show only public buildings on the map', ovPubTop:'Top 5 public buildings',
     ovLargeLead:'{n} large roofs with footprint ≥ 1,000 m² ({pn}% of buildings) hold {pg}% of the potential.', ovLargeShow:'Show only large roofs on the map',
-    ovTop:'Top 5 buildings overall', ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type', ovByTypeSub:'Total annual generation potential per type', ovPubSub:'Clear ownership and low legal risk make them good first candidates.', ovMethod:'How public buildings are identified', ovLargeTitle:'Large roofs', ovLargeSub:'Footprint ≥ 1,000 m², larger single sites.', ovMiniBld:'buildings', ovMiniGen:'annual generation', ovOfAll:'{p}% of all', ovShareGen:'Share of district potential', ovRecommend:'Priority',
+    ovTop:'Top 5 buildings overall', ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type', ovByTypeSub:'Total annual generation potential per type', ovMethod:'How public buildings are identified', ovLargeTitle:'Large roofs', ovLargeSub:'Footprint ≥ 1,000 m², larger single sites.', ovMiniBld:'buildings', ovMiniGen:'annual generation', ovOfAll:'{p}% of all', ovShareGen:'Share of district potential',
     typeOther:'Other', typeUnknown:'Unclassified',
     resBuilding:'Building', resRoad:'Road', resNone:'No matching building or road',
     close:'Close', months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -1048,11 +1050,16 @@ const pct = (a, b) => fmt(a / b * 100, 1);
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 const byType = (() => { const m = new Map(); rows.forEach((r, j) => { const k = r[7] || ''; m.set(k, (m.get(k) || 0) + kwhMap[j]); }); const arr = [...m].sort((a, b) => b[1] - a[1]); const top = arr.slice(0, 6); const rest = arr.slice(6).reduce((s, x) => s + x[1], 0); return [...top, ['__other', rest]]; })();
 // Overview lists are collapsible; open state survives re-renders (language / filter changes)
-const listOpen = {pub: true, top: true};
+const listOpen = {pub: true, top: true, pubSec: true, largeSec: true};
 const mwh = v => fmt(v / 1e3) + ' MWh';   // one unit in ranked lists so values compare at a glance
 const topList = (key, title, hint, idx) => `<details class="ov-list" data-list="${key}"${listOpen[key] ? ' open' : ''}>
   <summary><span class="ov-lt">${title}</span><span class="ov-toggle"><span class="when-open">${t('collapse')}</span><span class="when-closed">${t('expand')}</span><i aria-hidden="true"></i></span></summary>
   ${hint ? `<p class="ov-sub" style="margin:0 0 6px">${hint}</p>` : ''}<ol class="list">${idx.map((j, i) => `<li><button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${mwh(kwhMap[j])}</span></button></li>`).join('')}</ol>
+</details>`;
+// Collapsible section: same open/close button as the ranked lists
+const secBlock = (key, title, body) => `<details class="ov-list" data-list="${key}"${listOpen[key] ? ' open' : ''}>
+  <summary><span class="ov-lt">${title}</span><span class="ov-toggle"><span class="when-open">${t('collapse')}</span><span class="when-closed">${t('expand')}</span><i aria-hidden="true"></i></span></summary>
+  ${body}
 </details>`;
 const meter = (label, p) => `<div class="ov-meter"><div class="lab"><span>${label}</span><b>${fmt(p, 1)}%</b></div><div class="track"><i style="width:${Math.max(1, Math.min(100, p))}%"></i></div></div>`;
 const filterBtn = (key, showKey) => { const on = S.filter === key; return `<button type="button" class="btn block${on ? '' : ' primary'}" data-filter="${on ? 'all' : key}" aria-pressed="${on}">${on ? t('fAll') : t(showKey)}</button>`; };
@@ -1067,9 +1074,7 @@ function renderOverview() {
     <div class="ov-kpi"><small>${t('ovCapacity')}</small><strong>${fmt(totalCap / 1000, 1)} MWp</strong></div>
   </div>
 
-  <section class="ov-sec">
-    <h3>${t('ovPubTitle')}<span class="tag">${t('ovRecommend')}</span></h3>
-    <p class="ov-sub">${t('ovPubSub')}</p>
+  <section class="ov-sec">${secBlock('pubSec', t('ovPubTitle'), `
     <div class="ov-mini">
       <div><b>${fmt(pubIdx.length)}</b><span>${t('ovMiniBld')} · ${fill(t('ovOfAll'), {p: pct(pubIdx.length, rows.length)})}</span></div>
       <div><b>${energy(pubKwh)}</b><span>${t('ovMiniGen')}</span></div>
@@ -1077,18 +1082,17 @@ function renderOverview() {
     ${meter(t('ovShareGen'), pubKwh / totalKwh * 100)}
     ${filterBtn('public', 'ovPubShow')}
     <details class="ov-more"><summary>${t('ovMethod')}</summary><p>${t('ovPubHint')}</p></details>
-    ${topList('pub', t('ovPubTop'), '', pubTop)}
+    ${topList('pub', t('ovPubTop'), '', pubTop)}`)}
   </section>
 
-  <section class="ov-sec">
-    <h3>${t('ovLargeTitle')}</h3>
+  <section class="ov-sec">${secBlock('largeSec', t('ovLargeTitle'), `
     <p class="ov-sub">${t('ovLargeSub')}</p>
     <div class="ov-mini">
       <div><b>${fmt(largeIdx.length)}</b><span>${t('ovMiniBld')} · ${fill(t('ovOfAll'), {p: pct(largeIdx.length, rows.length)})}</span></div>
       <div><b>${energy(largeKwh)}</b><span>${t('ovMiniGen')}</span></div>
     </div>
     ${meter(t('ovShareGen'), largeKwh / totalKwh * 100)}
-    ${filterBtn('large', 'ovLargeShow')}
+    ${filterBtn('large', 'ovLargeShow')}`)}
   </section>
 
   <section class="ov-sec">
