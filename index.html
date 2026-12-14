@@ -343,6 +343,7 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
     <div class="submenu" id="sub-pvout" data-layer="pvout" role="group" data-i18n-aria="lyrPvout" hidden>
       <div class="sm-head"><span class="txt"><strong data-i18n="lyrPvout"></strong><small data-i18n="lyrPvoutSub"></small></span><label class="switch"><input type="checkbox" data-toggle="pvout" data-i18n-aria="layerShow"><span></span></label></div>
       <div class="sm-body">
+        <p class="hint" style="margin:0" data-i18n="pvUnitNote"></p>
         <div class="row"><label data-i18n="opacity"></label><input type="range" min="10" max="100" data-opacity="pvout" data-i18n-aria="opacity"></div>
         <label class="sub-check"><input type="checkbox" data-toggle="pvLabels"><span data-i18n="pvLabels"></span></label>
       </div>
@@ -398,7 +399,7 @@ const I18N = {
     styleLabel:'顯示方式', styleFill:'填色', styleOutline:'只畫外框（看得到屋頂）',
     opacity:'不透明度', genLabels:'顯示發電量與金額標籤（放大後）',
     lyrPvout:'PVOUT 太陽能網格', lyrPvoutSub:'Global Solar Atlas · 約 1 km 網格',
-    pvLabels:'顯示網格數值',
+    pvLabels:'顯示網格數值', pvUnitNote:'單位：kWh/kWp/日，即每 1 kWp 面板每天平均發電度數（長期平均）',
     lyrDistricts:'行政區界', lyrDistrictsSub:'臺北市 12 區，橘框為研究區文山區', dimOutside:'淡化研究區以外範圍',
     lyr3d:'3D 立體建物', lyr3dSub:'依建物高度或樓層數拉高顯示',
     lyrRoads:'道路', lyrRoadsSub:'OpenStreetMap 道路網', lyrLabels:'地名與道路標籤', lyrLabelsSub:'行政區、道路、建物名稱',
@@ -470,7 +471,7 @@ const I18N = {
     styleLabel:'Style', styleFill:'Filled', styleOutline:'Outline only (roof visible)',
     opacity:'Opacity', genLabels:'Show generation & value labels (when zoomed in)',
     lyrPvout:'PVOUT solar grid', lyrPvoutSub:'Global Solar Atlas · ~1 km cells',
-    pvLabels:'Show cell values',
+    pvLabels:'Show cell values', pvUnitNote:'Unit: kWh/kWp/day, the average daily output of 1 kWp of panels (long-term average)',
     lyrDistricts:'District boundaries', lyrDistrictsSub:'12 Taipei districts; Wenshan (study area) in orange', dimOutside:'Dim areas outside the study area',
     lyr3d:'3D buildings', lyr3dSub:'Extruded by recorded height or floor count',
     lyrRoads:'Roads', lyrRoadsSub:'OpenStreetMap road network', lyrLabels:'Place & road labels', lyrLabelsSub:'Districts, roads, building names',
