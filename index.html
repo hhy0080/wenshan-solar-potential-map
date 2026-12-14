@@ -386,7 +386,7 @@ const dataset={"rows":[["OV_004110",121.54611037,24.98402026,109.111,0,353.5,"�
 /* Wenshan rooftop solar map — v2 (bilingual, layer panel). `dataset` is injected by build.py. */
 const $ = id => document.getElementById(id);
 const DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
-const KWP_PER_M2 = 0.20, MAP_COVER = 0.5, DEFAULT_RATE = 5.6279;
+const KWP_PER_M2 = 0.20, MAP_COVER = 0.25, DEFAULT_RATE = 5.6279;
 // 115 年度屋頂型太陽光電躉購費率（經濟部 115.1.2 公告附表 1，第一期＝第二期）。
 // 依案場總裝置容量（kWp）適用單一級距（非累進）；未達 1 kWp 不適用躉購。
 const FIT_TIERS = [[1, 10, 5.6279], [10, 20, 5.3819], [20, 50, 4.2505], [50, 100, 4.0459], [100, 500, 3.7152], [500, Infinity, 3.6236]];
@@ -415,7 +415,7 @@ const I18N = {
     photoNote:'切換「正射影像」可目視比對屋頂現況（鐵皮加蓋、水塔與設備、既有光電板、遮蔭），評估實際可裝設面積；3D 模式下屋頂也會顯示影像。影像與電子地圖來自國土測繪中心，需連網。',
     zoomIn:'放大', zoomOut:'縮小', home:'回到文山區全區',
     legend:'圖例', hide:'收合', show:'展開',
-    lgBuildingsKwh:'建物年發電量', lgBuildingsKwhm2:'單位面積年發電量', lgUnitKwh:'kWh/年 · 以占地 50% 鋪設面板估算', lgUnitKwhm2:'kWh/m² 占地/年 · 50% 覆蓋',
+    lgBuildingsKwh:'建物年發電量', lgBuildingsKwhm2:'單位面積年發電量', lgUnitKwh:'kWh/年 · 以占地 25% 鋪設面板估算', lgUnitKwhm2:'kWh/m² 占地/年 · 25% 覆蓋',
     lgPvout:'PVOUT 太陽能潛力', lgPvoutUnit:'kWh/kWp/日（長期平均）', lgWenshan:'文山區界（研究區）', lgDistrict:'其他行政區界',
     loading:'正在載入圖磚…', tileFail:'無法載入線上底圖，請確認網路連線。',
     emptyTitle:'尚未選取建物', emptyBody:'點選地圖上的建物，或用上方搜尋框輸入建物名稱、編號或道路。',
@@ -423,7 +423,7 @@ const I18N = {
     outline:'有建物輪廓', pointOnly:'僅有點位',
     annualGen:'預估年發電量', annualValue:'年經濟價值', capacity:'裝置容量', perKwp:'每 kWp 年發電',
     coverage:'面板覆蓋率', coverageHint:'占地面積中可鋪設面板的比例（需扣除水塔、通道、遮蔭處）',
-    panelArea:'面板面積', rate:'每度電價值', rateHint:'「依級距自動」依本棟裝置容量套用 115 年度屋頂型太陽光電躉購費率（經濟部公告；整個案場適用單一級距，非累進）。若要估算自發自用省下的電費，請切換「自訂」並輸入自用電價。',
+    panelArea:'面板面積', rate:'每度電價值', rateHint:'依級距自動：依本棟裝置容量套用 115 年度屋頂型躉購費率。估算自用省下的電費請選「自訂」並輸入電價。',
     rateAuto:'依級距自動', rateCustom:'自訂', rateTierNow:'適用級距：{tier} · NT${rate}/kWh',
     rateBelowMin:'裝置容量未達 1 瓩，不適用躉購費率，不估算經濟價值。', rateBelowMinShort:'未達 1 瓩（不適用躉購）',
     rateCustomNote:'使用自訂每度電價值，套用於所有建物（含全區統計）。',
@@ -431,7 +431,7 @@ const I18N = {
     monthly:'逐月發電量（kWh）', zoomTo:'定位到地圖', openGmaps:'Google 地圖', exportCsv:'下載 CSV',
     methodTitle:'計算方式',
     methodBody:'裝置容量 = 占地面積 × 覆蓋率 × 0.20 kWp/m²；年發電量 = 裝置容量 × Σ(月平均每日 PVOUT × 當月天數)；年經濟價值 = 年發電量 × 每度電價值（預設依裝置容量套用 115 年度屋頂型躉購費率級距）。PVOUT 為 Global Solar Atlas 2.0（2007–2018 長期平均、約 1 km 網格），以最佳傾角估算，未計算個別屋頂的朝向與遮蔭。',
-    ovTitle:'文山區總覽', ovNote:'以每棟占地 50% 鋪設面板估算；經濟價值逐棟計算後加總，每度電價值依各棟裝置容量套用躉購費率級距（未達 1 瓩者不計），切換「自訂」時改用自訂值。',
+    ovTitle:'文山區總覽', ovNote:'以每棟占地 25% 鋪設面板估算；經濟價值逐棟計算後加總，每度電價值依各棟裝置容量套用躉購費率級距（未達 1 瓩者不計），切換「自訂」時改用自訂值。',
     ovBuildings:'建物數', ovTotalGen:'年發電潛力', ovTotalVal:'年經濟價值', ovCapacity:'裝置容量潛力',
     filterLabel:'篩選', fAll:'全部建物', fPublic:'公有建物（學校、機關等）', fLarge:'大型屋頂（≥ 1,000 m²）',
     lgDimmed:'灰色：不符合目前篩選',
@@ -458,7 +458,8 @@ const I18N = {
 <p>每度電價值預設依各棟裝置容量，套用 115 年度屋頂型太陽光電躉購費率級距；整個案場適用單一級距（非累進），未達 1 瓩不適用躉購、不估算經濟價值。全區經濟價值為逐棟計算後加總。</p>
 <table class="tier-tbl"><thead><tr><th>屋頂型裝置容量</th><th>元/度</th></tr></thead><tbody><tr><td>1 以上未達 10 瓩</td><td>5.6279</td></tr><tr><td>10 以上未達 20 瓩</td><td>5.3819</td></tr><tr><td>20 以上未達 50 瓩</td><td>4.2505</td></tr><tr><td>50 以上未達 100 瓩</td><td>4.0459</td></tr><tr><td>100 以上未達 500 瓩</td><td>3.7152</td></tr><tr><td>500 瓩以上</td><td>3.6236</td></tr></tbody></table>
 <h3>限制</h3>
-<ul><li>PVOUT 解析度約 1 km，無法反映個別屋頂的遮蔭、朝向與傾角；數值為潛力上限。</li>
+<ul><li>建物資料受限於免費開放圖資（Overture Maps／OpenStreetMap），本圖收錄的 10,488 棟為圖資中現有的建物，實際上可能仍有建物未被收錄，或輪廓、用途與高度有誤。</li>
+<li>未考慮太陽能板的實際傾角與朝向、周邊建物與樹木等遮蔽物，以及文山區山坡地形造成的遮蔭；PVOUT 以最佳傾角、無遮蔭估算，解析度約 1 km，數值為潛力上限。</li>
 <li>占地面積不等於可施工屋頂面積；屋頂加蓋是否合法、結構安全與產權，須依建管資料與現勘確認。</li>
 <li>未計入建置、維護成本與補助，非投資報酬分析。</li>
 <li>經濟價值預設以躉購費率（全額售電）估算；自發自用的價值應以自身電價計算，可在建物資訊切換「自訂」。</li>
@@ -470,8 +471,8 @@ const I18N = {
 <li><b>鄉鎮市區界線</b>：內政部國土測繪中心，鄉鎮市區界線（TWD97 經緯度）TOWN_MOI_1120317，政府資料開放授權條款第 1 版。<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">政府資料開放平臺</a></li>
 <li><b>通用電子地圖（中文 EMAP、英文 EMAP8）與正射影像（PHOTO2）</b>：內政部國土測繪中心 WMTS 服務。<a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">國土測繪圖資服務雲</a></li>
 <li><b>面板功率密度 0.20 kWp/m²（面板面積）</b>：每 1 m² 太陽能板的最大輸出功率，相當於模組效率 20%，與標準檢驗局 115 年度高效能模組門檻相當。<a href="https://www.bsmi.gov.tw/wSite/public/Data/f1789464031277.pdf" target="_blank" rel="noopener">標準檢驗局公告</a></li>
-<li><b>面板覆蓋率 50%（占地面積）</b>：屋頂扣除水塔、樓梯間、通道與遮蔭後可鋪設面板的比例。50% 為本圖預設值，可在建物資訊中依實際屋頂狀況調整。</li>
-<li><b>每度電價值（躉購費率級距）</b>：經濟部 115 年 1 月 2 日公告之 115 年度再生能源電能躉購費率附表 1，屋頂型太陽光電依裝置容量分 6 級（第一期與第二期上限費率相同，見上方計算方式）。覆蓋率可在建物資訊中調整，每度電價值也可切換為「自訂」。<a href="https://www.moeaea.gov.tw/ECW/populace/news/News.aspx?kind=1&amp;menu_id=41&amp;news_id=34329" target="_blank" rel="noopener">能源署公告</a></li>
+<li><b>面板覆蓋率 25%（占地面積）</b>：占地面積中實際鋪設面板的比例，已扣除水塔、樓梯間、通道、遮蔭與前後排間距。25% × 0.20 kWp/m² 相當於每 20 m² 占地 1 kWp，與內政部、經濟部「建築物設置太陽光電發電設備標準」第 3 條（每 20 平方公尺設置 1 瓩）及能源資訊平台 2014 年潛力推估（建築面積 50%、每 kW 10 m²）一致；樂觀情境可調至 50%。可在建物資訊中依實際屋頂狀況調整。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070319" target="_blank" rel="noopener">全國法規資料庫</a>、<a href="https://www.nari.org.tw/fileshare/dl/2085.pdf" target="_blank" rel="noopener">能源資訊平台</a></li>
+<li><b>每度電價值（躉購費率級距）</b>：經濟部 115 年 1 月 2 日公告之 115 年度再生能源電能躉購費率附表 1，屋頂型太陽光電依裝置容量分 6 級（第一期與第二期上限費率相同，見上方計算方式）。本圖以躉購費率（全額賣電給台電）估算經濟價值，而不是自發自用省下的電費：躉購費率有官方公告、全區一致，便於比較各建物；自用省下的電費則依各戶的電價方案與用電量而不同。覆蓋率可在建物資訊中調整，每度電價值也可切換為「自訂」。<a href="https://www.moeaea.gov.tw/ECW/populace/news/News.aspx?kind=1&amp;menu_id=41&amp;news_id=34329" target="_blank" rel="noopener">能源署公告</a></li>
 </ul>`
   },
   en: {
@@ -494,7 +495,7 @@ const I18N = {
     photoNote:'Switch to “Orthophoto” to visually check rooftop conditions (sheet-metal additions, water tanks and equipment, existing PV panels, shade) and judge the usable area; in 3D the roofs show the imagery too. Imagery and e-map are from Taiwan’s National Land Surveying and Mapping Center (NLSC) and need an internet connection.',
     zoomIn:'Zoom in', zoomOut:'Zoom out', home:'Back to all of Wenshan',
     legend:'Legend', hide:'Hide', show:'Show',
-    lgBuildingsKwh:'Building annual generation', lgBuildingsKwhm2:'Generation per footprint area', lgUnitKwh:'kWh/yr · panels on 50% of footprint', lgUnitKwhm2:'kWh per m² footprint/yr · 50% coverage',
+    lgBuildingsKwh:'Building annual generation', lgBuildingsKwhm2:'Generation per footprint area', lgUnitKwh:'kWh/yr · panels on 25% of footprint', lgUnitKwhm2:'kWh per m² footprint/yr · 25% coverage',
     lgPvout:'PVOUT solar potential', lgPvoutUnit:'kWh/kWp/day (long-term average)', lgWenshan:'Wenshan boundary (study area)', lgDistrict:'Other district boundaries',
     loading:'Loading map tiles…', tileFail:'Online basemap could not be loaded. Check your internet connection.',
     emptyTitle:'No building selected', emptyBody:'Click a building on the map, or search by building name, ID or road above.',
@@ -502,7 +503,7 @@ const I18N = {
     outline:'Outline available', pointOnly:'Point location only',
     annualGen:'Estimated annual generation', annualValue:'Annual value', capacity:'Installed capacity', perKwp:'Yield per kWp',
     coverage:'Panel coverage', coverageHint:'Share of the footprint that panels can cover (exclude water tanks, walkways and shaded areas)',
-    panelArea:'Panel area', rate:'Value per kWh', rateHint:'“By tier” applies the 2026 rooftop PV feed-in tariff (Ministry of Economic Affairs) for this building’s capacity; one tier applies to the whole system (not stepped). To estimate savings from self-consumption, switch to “Custom” and enter your own electricity price.',
+    panelArea:'Panel area', rate:'Value per kWh', rateHint:'By tier: the 2026 rooftop feed-in tariff for this building’s capacity. For self-consumption savings, choose “Custom” and enter your electricity price.',
     rateAuto:'By tier (auto)', rateCustom:'Custom', rateTierNow:'Tier: {tier} · NT${rate}/kWh',
     rateBelowMin:'Capacity below 1 kW: not eligible for the feed-in tariff, so no value is estimated.', rateBelowMinShort:'Below 1 kW (not eligible)',
     rateCustomNote:'Using your custom value per kWh for every building (overview included).',
@@ -510,7 +511,7 @@ const I18N = {
     monthly:'Monthly generation (kWh)', zoomTo:'Zoom to', openGmaps:'Google Maps', exportCsv:'Download CSV',
     methodTitle:'How it is calculated',
     methodBody:'Capacity = footprint × coverage × 0.20 kWp/m². Annual generation = capacity × Σ(monthly average daily PVOUT × days in month). Annual value = generation × value per kWh (by default, the 2026 rooftop feed-in tariff tier for the building’s capacity). PVOUT is from Global Solar Atlas 2.0 (2007–2018 long-term average, ~1 km cells) for optimally tilted modules; roof orientation and shading are not modelled per building.',
-    ovTitle:'Wenshan at a glance', ovNote:'Assumes panels on 50% of each footprint. Value is summed building by building, each at the feed-in tariff tier for its capacity (buildings under 1 kW excluded), or at your custom value if set.',
+    ovTitle:'Wenshan at a glance', ovNote:'Assumes panels on 25% of each footprint. Value is summed building by building, each at the feed-in tariff tier for its capacity (buildings under 1 kW excluded), or at your custom value if set.',
     ovBuildings:'Buildings', ovTotalGen:'Annual generation', ovTotalVal:'Annual value', ovCapacity:'Capacity potential',
     filterLabel:'Filter', fAll:'All buildings', fPublic:'Public buildings', fLarge:'Large roofs (≥ 1,000 m²)',
     lgDimmed:'Grey: not in the current filter',
@@ -537,7 +538,8 @@ const I18N = {
 <p>By default, value per kWh is the 2026 rooftop PV feed-in tariff tier for each building’s capacity. One tier applies to the whole system (not stepped); systems under 1 kW are not eligible and get no value. The district total is summed building by building.</p>
 <table class="tier-tbl"><thead><tr><th>Rooftop capacity</th><th>NT$/kWh</th></tr></thead><tbody><tr><td>1 to &lt;10 kW</td><td>5.6279</td></tr><tr><td>10 to &lt;20 kW</td><td>5.3819</td></tr><tr><td>20 to &lt;50 kW</td><td>4.2505</td></tr><tr><td>50 to &lt;100 kW</td><td>4.0459</td></tr><tr><td>100 to &lt;500 kW</td><td>3.7152</td></tr><tr><td>≥ 500 kW</td><td>3.6236</td></tr></tbody></table>
 <h3>Limitations</h3>
-<ul><li>PVOUT has ~1 km resolution and does not capture roof shading, orientation or tilt; figures are an upper bound.</li>
+<ul><li>Building data are limited to free open map data (Overture Maps / OpenStreetMap). The 10,488 buildings shown are those in the data; some real buildings may be missing, and footprints, use or height may be wrong.</li>
+<li>Actual panel tilt and orientation, shading from nearby buildings and trees, and shading from Wenshan’s hillside terrain are not considered. PVOUT assumes optimally tilted, unshaded modules at ~1 km resolution, so figures are an upper bound.</li>
 <li>Footprint area is not the buildable roof area; the legality of rooftop additions, structural safety and ownership need building records and on-site checks.</li>
 <li>Installation and maintenance costs and subsidies are not included; this is not a return-on-investment analysis.</li>
 <li>Value assumes all power is sold at the feed-in tariff; for self-consumption use your own electricity price via “Custom” in the building panel.</li>
@@ -549,8 +551,8 @@ const I18N = {
 <li><b>District boundaries</b>: National Land Surveying and Mapping Center, Ministry of the Interior, township boundaries TOWN_MOI_1120317, Open Government Data License v1.0. <a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">data.gov.tw</a></li>
 <li><b>Taiwan e-map (Chinese EMAP, English EMAP8) and orthophoto (PHOTO2)</b>: NLSC WMTS service. <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">maps.nlsc.gov.tw</a></li>
 <li><b>Panel power density 0.20 kWp/m² (module area)</b>: peak output per m² of panel, i.e. 20% module efficiency, in line with Taiwan’s 2026 high-efficiency module threshold set by BSMI. <a href="https://www.bsmi.gov.tw/wSite/public/Data/f1789464031277.pdf" target="_blank" rel="noopener">BSMI notice</a></li>
-<li><b>Panel coverage 50% (of footprint)</b>: the share of a roof left for panels after water tanks, stair housings, walkways and shade. 50% is this map’s default and can be adjusted in the building panel to suit the actual roof.</li>
-<li><b>Value per kWh (feed-in tariff tiers)</b>: the 2026 renewable feed-in tariffs announced by the Ministry of Economic Affairs on 2 Jan 2026 (Table 1); rooftop PV has 6 capacity tiers, with the same cap for both periods (see Method above). Coverage can be changed in the building panel, and value per kWh can be switched to “Custom”. <a href="https://www.moeaea.gov.tw/ECW/populace/news/News.aspx?kind=1&amp;menu_id=41&amp;news_id=34329" target="_blank" rel="noopener">Energy Administration notice</a></li>
+<li><b>Panel coverage 25% (of footprint)</b>: the share of the footprint actually covered by panels, after water tanks, stair housings, walkways, shade and row spacing. 25% × 0.20 kWp/m² equals 1 kWp per 20 m² of footprint, matching Article 3 of Taiwan’s Standards for Installing Solar PV on Buildings (1 kW per 20 m²) and the 2014 Energy Information Platform potential estimate (50% of building area, 10 m² per kW); 50% can be used as an optimistic case. Adjustable in the building panel. <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070319" target="_blank" rel="noopener">Laws &amp; Regulations Database</a>, <a href="https://www.nari.org.tw/fileshare/dl/2085.pdf" target="_blank" rel="noopener">Energy Information Platform</a></li>
+<li><b>Value per kWh (feed-in tariff tiers)</b>: the 2026 renewable feed-in tariffs announced by the Ministry of Economic Affairs on 2 Jan 2026 (Table 1); rooftop PV has 6 capacity tiers, with the same cap for both periods (see Method above). The map values generation at the feed-in tariff (all power sold to Taipower), not at the electricity bill saved by self-consumption: the tariff is officially published and uniform, so buildings can be compared, whereas self-consumption savings depend on each user’s rate plan and usage. Coverage can be changed in the building panel, and value per kWh can be switched to “Custom”. <a href="https://www.moeaea.gov.tw/ECW/populace/news/News.aspx?kind=1&amp;menu_id=41&amp;news_id=34329" target="_blank" rel="noopener">Energy Administration notice</a></li>
 </ul>`
   }
 };
@@ -587,7 +589,9 @@ function model(j, cover) {
 function niceRound(v) { const p = 10 ** Math.floor(Math.log10(v)); return Math.round(v / p * 2) / 2 * p; }
 const sortedKwh = kwhMap.slice().sort((a, b) => a - b);
 const kwhBreaks = [0.2, 0.4, 0.6, 0.8].map(q => niceRound(sortedKwh[Math.floor(q * (sortedKwh.length - 1))]));
-const kwhm2Breaks = dataset.cuts;
+// dataset rows[j][3] and cuts were built at 50% coverage; rescale to MAP_COVER
+const CUT_SCALE = MAP_COVER / 0.5;
+const kwhm2Breaks = dataset.cuts.map(c => c * CUT_SCALE);
 const B_PAL = ['#3b2f7a', '#2f6aa3', '#1d8a85', '#6cb45c', '#e2c93a'];
 const pvVals = dataset.pvout.cells.map(c => c[2]);
 const pvMin = Math.min(...pvVals), pvMax = Math.max(...pvVals);
@@ -678,7 +682,7 @@ const isLarge = j => rows[j][5] >= 1000;
 const passes = j => S.filter === 'public' ? isPublic(j) : S.filter === 'large' ? isLarge(j) : true;
 function colorFor(j) {
   if (!passes(j)) return S.basemap === 'photo' ? 'rgba(255,255,255,.28)' : 'rgba(178,186,180,.45)';
-  return S.metric === 'kwh' ? B_PAL[classOf(kwhMap[j], kwhBreaks)] : B_PAL[classOf(rows[j][3], kwhm2Breaks)];
+  return S.metric === 'kwh' ? B_PAL[classOf(kwhMap[j], kwhBreaks)] : B_PAL[classOf(rows[j][3] * CUT_SCALE, kwhm2Breaks)];
 }
 function draw() {
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
@@ -1009,7 +1013,7 @@ function openTab(name) {
 for (const n of ['layers', 'building', 'overview']) $('tab-' + n).onclick = () => openTab(n);
 
 /* ---------------- building pane ---------------- */
-const coverOf = j => S.covers.get(j) ?? 50;
+const coverOf = j => S.covers.get(j) ?? 25;
 function select(j, fly = true) {
   S.selected = j; openTab('building'); renderBuilding();
   if (fly) { center = points[j].slice(); zoom = Math.max(zoom, 18); }
@@ -1040,13 +1044,12 @@ function renderBuilding() {
   <div class="control">
     <div class="lab"><label for="cover">${t('coverage')}</label><output id="coverOut"></output></div>
     <input type="range" id="cover" min="5" max="90" step="5" value="${cover}" style="width:100%">
-    <div class="presets">${[30, 50, 70].map(v => `<button type="button" data-preset="${v}">${v}%</button>`).join('')}</div>
     <p class="hint">${t('coverageHint')}</p>
   </div>
   <div class="control">
     <div class="lab"><label for="rate">${t('rate')}</label></div>
-    <div class="presets" role="group" aria-label="${t('rate')}" style="margin:0 0 6px">${['auto', 'custom'].map(k => `<button type="button" data-rmode="${k}">${t(k === 'auto' ? 'rateAuto' : 'rateCustom')}</button>`).join('')}</div>
     <div class="num"><span>NT$</span><input id="rate" type="number" min="0" step="any" value="${S.rate}"><span>/kWh</span></div>
+    <div class="presets" role="group" aria-label="${t('rate')}">${['auto', 'custom'].map(k => `<button type="button" data-rmode="${k}">${t(k === 'auto' ? 'rateAuto' : 'rateCustom')}</button>`).join('')}</div>
     <p class="hint" id="rateTier" style="color:var(--accent);font-weight:600"></p>
     <p class="hint">${t('rateHint')}</p>
   </div>
@@ -1067,7 +1070,6 @@ function renderBuilding() {
     $('kArea').textContent = `${t('panelArea')} ${fmt(mm.area, 0)} m²`;
     $('coverOut').textContent = c + '%';
     $('chart').innerHTML = monthlyChart(mm);
-    P.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.preset === c)));
     const auto = S.rateMode === 'auto', ri = $('rate');
     P.querySelectorAll('[data-rmode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rmode === S.rateMode)));
     ri.disabled = auto;
@@ -1076,7 +1078,6 @@ function renderBuilding() {
     schedule();
   };
   $('cover').oninput = () => { S.covers.set(j, +$('cover').value); update(); };
-  P.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { S.covers.set(j, +b.dataset.preset); $('cover').value = b.dataset.preset; update(); });
   P.querySelectorAll('[data-rmode]').forEach(b => b.onclick = () => { S.rateMode = b.dataset.rmode; update(); renderOverview(); });
   $('rate').oninput = () => { const v = $('rate').valueAsNumber; if (Number.isFinite(v) && v >= 0) { S.rate = v; update(); renderOverview(); } };
   $('bZoom').onclick = () => { center = points[j].slice(); zoom = Math.max(zoom, 18.5); schedule(); };
@@ -1095,7 +1096,7 @@ function exportCsv(j) {
 /* ---------------- overview pane ---------------- */
 const totalKwh = kwhMap.reduce((a, b) => a + b, 0);
 const totalCap = rows.reduce((s, r) => s + r[5] * MAP_COVER * KWP_PER_M2, 0);
-// 全區經濟價值：逐棟依其裝置容量的費率計算後加總（50% 覆蓋率）
+// 全區經濟價值：逐棟依其裝置容量的費率計算後加總（25% 覆蓋率）
 function totalValue() { let v = 0; rows.forEach((r, j) => { const rt = rateFor(r[5] * MAP_COVER * KWP_PER_M2); if (rt != null) v += kwhMap[j] * rt; }); return v; }
 const topN = rows.map((r, j) => j).sort((a, b) => kwhMap[b] - kwhMap[a]).slice(0, 5);
 const pubIdx = rows.map((r, j) => j).filter(isPublic);
