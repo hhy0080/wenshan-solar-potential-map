@@ -162,6 +162,10 @@ input[type=range]{flex:1;min-width:0;width:100%;margin:0;accent-color:var(--acce
 .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
 .btn:hover{background:var(--soft)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+details.adv{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+details.adv summary{cursor:pointer;font-weight:600;font-size:13px}
+details.adv[open] summary{margin-bottom:2px}
+details.adv .control:first-of-type{margin-top:10px}
 details.method{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}
 details.method summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:13px}
 
@@ -339,7 +343,7 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
     <div class="submenu" id="sub-buildings" data-layer="buildings" role="group" data-i18n-aria="lyrBuildings" hidden>
       <div class="sm-head"><span class="txt"><strong data-i18n="lyrBuildings"></strong><small data-i18n="lyrBuildingsSub"></small></span><label class="switch"><input type="checkbox" data-toggle="buildings" data-i18n-aria="layerShow"><span></span></label></div>
       <div class="sm-body">
-        <p class="hint" id="metricHint" style="margin:0"></p>
+        <p class="hint" data-i18n="hintKwh" style="margin:0"></p>
         <div class="row"><label for="bfilter" data-i18n="filterLabel"></label>
           <select class="select" id="bfilter"><option value="all" data-i18n="fAll"></option><option value="public" data-i18n="fPublic"></option><option value="large" data-i18n="fLarge"></option></select></div>
         <div class="row"><label for="bstyle" data-i18n="styleLabel"></label>
@@ -406,9 +410,7 @@ const I18N = {
     tabLayers:'圖層', tabBuilding:'建物資訊', tabOverview:'全區統計',
     grpThematic:'主題圖層', thPick:'選擇主題圖層', stOn:'已開啟', stOff:'未開啟', layerShow:'顯示圖層', bmEmapSub:'國土測繪中心，含路名與地標', bmPhotoSub:'航空影像，可目視比對屋頂現況', collapse:'收合', expand:'展開', ddNone:'未開啟任何圖層', grpReference:'參考圖層', grpBasemap:'底圖',
     lyrBuildings:'建物太陽能潛力', lyrBuildingsSub:'10,488 棟建物，依發電潛力分級上色',
-    colorBy:'上色依據', metricKwh:'整棟年發電量', metricKwhm2:'每 m² 年發電量（日照）',
     hintKwh:'顏色代表「整棟建物一年可發多少電」。屋頂越大，數值越高，適合找大型案場。',
-    hintKwhm2:'顏色代表「每 1 m² 屋頂一年可發多少電」，只反映各地日照差異。全區差距約 4%，所以顏色差別不大。',
     styleLabel:'顯示方式', styleFill:'填色', styleOutline:'只畫外框（看得到屋頂）',
     opacity:'不透明度', genLabels:'顯示發電量與金額標籤（放大後）',
     lyrPvout:'PVOUT 太陽能網格', lyrPvoutSub:'Global Solar Atlas · 約 1 km 網格',
@@ -420,7 +422,7 @@ const I18N = {
     photoNote:'切換「正射影像」可目視比對屋頂現況（鐵皮加蓋、水塔與設備、既有光電板、遮蔭），評估實際可裝設面積；3D 模式下屋頂也會顯示影像。影像與電子地圖來自國土測繪中心，需連網。',
     zoomIn:'放大', zoomOut:'縮小', home:'回到文山區全區',
     legend:'圖例', hide:'收合', show:'展開',
-    lgBuildingsKwh:'建物年發電量', lgBuildingsKwhm2:'單位面積年發電量', lgUnitKwh:'kWh/年 · 以占地 25% 鋪設面板估算', lgUnitKwhm2:'kWh/m² 占地/年 · 25% 覆蓋',
+    lgBuildingsKwh:'建物年發電量', lgUnitKwh:'kWh/年 · 以占地 25% 鋪設面板估算',
     lgPvout:'PVOUT 太陽能潛力', lgPvoutUnit:'kWh/kWp/日（長期平均）', lgWenshan:'文山區界（研究區）', lgDistrict:'其他行政區界',
     loading:'正在載入圖磚…', tileFail:'無法載入線上底圖，請確認網路連線。',
     emptyTitle:'尚未選取建物', emptyBody:'點選地圖上的建物，或用上方搜尋框輸入建物名稱、編號或道路。',
@@ -433,6 +435,7 @@ const I18N = {
     rateBelowMin:'裝置容量未達 1 瓩，不適用躉購費率，不估算經濟價值。', rateBelowMinShort:'未達 1 瓩（不適用躉購）',
     rateCustomNote:'使用自訂每度電價值，套用於所有建物（含全區統計）。',
     tierRange:'{lo} 以上未達 {hi} 瓩', tierAbove:'{lo} 瓩以上',
+    bType:'類型', advTitle:'進階調整（覆蓋率、每度電價值）', pvoutHere:'本棟 PVOUT', valNote:'躉購・首年・未扣成本', valNoteCustom:'自訂電價・首年・未扣成本',
     monthly:'逐月發電量（kWh）', zoomTo:'定位到地圖', openGmaps:'Google 地圖', exportCsv:'下載 CSV',
     methodTitle:'計算方式',
     methodBody:'<b>① 裝置容量</b><br>裝置容量 = 占地面積 × 覆蓋率 × 0.20 kWp/m²<br><span style="color:var(--muted)">0.20 kWp/m² 為每 1 m² 面板的發電功率。</span><br><b>② 年發電量</b><br>年發電量 = 裝置容量 × Σ（各月平均每日 PVOUT × 當月天數）<br><span style="color:var(--muted)">PVOUT 為 Global Solar Atlas 各月的每 kWp 平均每日發電量，12 個月加總後文山區約 1,050–1,100 kWh/kWp。</span><br><b>③ 年經濟價值</b><br>年經濟價值 = 年發電量 × 每度電價值<br><span style="color:var(--muted)">每度電價值依裝置容量套用躉購費率級距，未達 1 kWp 不計算。</span><br>* 本圖未考慮實際屋頂的傾角與遮蔽，實際發電量可能較低。',
@@ -488,9 +491,7 @@ const I18N = {
     tabLayers:'Layers', tabBuilding:'Building', tabOverview:'Overview',
     grpThematic:'Thematic layers', thPick:'Choose thematic layers', stOn:'On', stOff:'Off', layerShow:'Show layer', bmEmapSub:'NLSC map with road names and landmarks', bmPhotoSub:'Aerial imagery for checking rooftops', collapse:'Collapse', expand:'Expand', ddNone:'No layers on', grpReference:'Reference layers', grpBasemap:'Basemap',
     lyrBuildings:'Building solar potential', lyrBuildingsSub:'10,488 buildings, classed by generation potential',
-    colorBy:'Color by', metricKwh:'Whole building', metricKwhm2:'Per m² (sunlight)',
     hintKwh:'Colour shows how much the whole building could generate in a year. Bigger roofs score higher, which helps find large sites.',
-    hintKwhm2:'Colour shows generation per 1 m² of roof per year, which reflects sunlight only. It varies by about 4% across Wenshan, so colours differ little.',
     styleLabel:'Style', styleFill:'Filled', styleOutline:'Outline only (roof visible)',
     opacity:'Opacity', genLabels:'Show generation & value labels (when zoomed in)',
     lyrPvout:'PVOUT solar grid', lyrPvoutSub:'Global Solar Atlas · ~1 km cells',
@@ -502,7 +503,7 @@ const I18N = {
     photoNote:'Switch to “Orthophoto” to visually check rooftop conditions (sheet-metal additions, water tanks and equipment, existing PV panels, shade) and judge the usable area; in 3D the roofs show the imagery too. Imagery and e-map are from Taiwan’s National Land Surveying and Mapping Center (NLSC) and need an internet connection.',
     zoomIn:'Zoom in', zoomOut:'Zoom out', home:'Back to all of Wenshan',
     legend:'Legend', hide:'Hide', show:'Show',
-    lgBuildingsKwh:'Building annual generation', lgBuildingsKwhm2:'Generation per footprint area', lgUnitKwh:'kWh/yr · panels on 25% of footprint', lgUnitKwhm2:'kWh per m² footprint/yr · 25% coverage',
+    lgBuildingsKwh:'Building annual generation', lgUnitKwh:'kWh/yr · panels on 25% of footprint',
     lgPvout:'PVOUT solar potential', lgPvoutUnit:'kWh/kWp/day (long-term average)', lgWenshan:'Wenshan boundary (study area)', lgDistrict:'Other district boundaries',
     loading:'Loading map tiles…', tileFail:'Online basemap could not be loaded. Check your internet connection.',
     emptyTitle:'No building selected', emptyBody:'Click a building on the map, or search by building name, ID or road above.',
@@ -515,6 +516,7 @@ const I18N = {
     rateBelowMin:'Capacity below 1 kW: not eligible for the feed-in tariff, so no value is estimated.', rateBelowMinShort:'Below 1 kW (not eligible)',
     rateCustomNote:'Using your custom value per kWh for every building (overview included).',
     tierRange:'{lo} to <{hi} kW', tierAbove:'≥ {lo} kW',
+    bType:'Type', advTitle:'Advanced (coverage, value per kWh)', pvoutHere:'PVOUT here', valNote:'Feed-in · first year · before costs', valNoteCustom:'Custom rate · first year · before costs',
     monthly:'Monthly generation (kWh)', zoomTo:'Zoom to', openGmaps:'Google Maps', exportCsv:'Download CSV',
     methodTitle:'How it is calculated',
     methodBody:'<b>① Capacity</b><br>Capacity = footprint × coverage × 0.20 kWp/m²<br><span style="color:var(--muted)">0.20 kWp/m² is the power of 1 m² of panel.</span><br><b>② Annual generation</b><br>Annual generation = capacity × Σ(monthly average daily PVOUT × days in month)<br><span style="color:var(--muted)">PVOUT is Global Solar Atlas average daily output per kWp for each month; summed over 12 months it is about 1,050–1,100 kWh/kWp in Wenshan.</span><br><b>③ Annual value</b><br>Annual value = annual generation × value per kWh<br><span style="color:var(--muted)">Value per kWh is the feed-in tariff tier for the capacity; systems under 1 kWp get no value.</span><br>* This map does not account for actual roof tilt or shading, so real output may be lower.',
@@ -573,12 +575,11 @@ try { const s = new URLSearchParams(location.search).get('lang') || localStorage
 const t = k => (I18N[lang][k] ?? I18N.zh[k] ?? k);
 const locale = () => lang === 'zh' ? 'zh-TW' : 'en-US';
 const fmt = (n, d = 0) => Number(n).toLocaleString(locale(), {maximumFractionDigits: d, minimumFractionDigits: d});
-const energy = n => n >= 1e6 ? fmt(n / 1e6, 2) + ' GWh' : n >= 1e4 ? fmt(n / 1e3, 1) + ' MWh' : fmt(n) + ' kWh';
-const money = n => {
-  if (n == null) return '—';
-  if (lang === 'zh') { if (n >= 1e8) return 'NT$ ' + fmt(n / 1e8, 2) + ' 億'; if (n >= 1e5) return 'NT$ ' + fmt(n / 1e4, 1) + ' 萬'; return 'NT$ ' + fmt(n); }
-  if (n >= 1e9) return 'NT$ ' + fmt(n / 1e9, 2) + ' bn'; if (n >= 1e6) return 'NT$ ' + fmt(n / 1e6, 2) + ' m'; return 'NT$ ' + fmt(n);
-};
+// 單位統一：發電量一律 kWh、容量一律 kWp、金額一律 NT$；中文大數一律用「萬／億」（與金額同一規則）
+const big = (n, d = 0) => lang === 'zh' ? (n >= 1e8 ? fmt(n / 1e8, 2) + ' 億' : n >= 1e4 ? fmt(n / 1e4, 1) + ' 萬' : fmt(n, d)) : (n >= 1e6 ? fmt(n / 1e6, 2) + ' million' : fmt(n, d));
+const energy = n => big(n) + ' kWh';
+const capacity = n => big(n, n >= 1e4 ? 0 : 1) + ' kWp';
+const money = n => n == null ? '—' : 'NT$ ' + big(n);
 const tierLabel = tr => tr[1] === Infinity ? fill(t('tierAbove'), {lo: tr[0]}) : fill(t('tierRange'), {lo: tr[0], hi: tr[1]});
 const bName = r => { const n = r[6]; if (!n) return t('unnamed'); return lang === 'en' && NAME_EN[n] ? NAME_EN[n] + ' · ' + n : n; };
 const bClass = c => !c ? t('typeUnknown') : lang === 'zh' ? (CLASS_ZH[c] || c) : c.replace(/_/g, ' ').replace(/^./, s => s.toUpperCase());
@@ -598,9 +599,6 @@ function model(j, cover) {
 function niceRound(v) { const p = 10 ** Math.floor(Math.log10(v)); return Math.round(v / p * 2) / 2 * p; }
 const sortedKwh = kwhMap.slice().sort((a, b) => a - b);
 const kwhBreaks = [0.2, 0.4, 0.6, 0.8].map(q => niceRound(sortedKwh[Math.floor(q * (sortedKwh.length - 1))]));
-// dataset rows[j][3] and cuts were built at 50% coverage; rescale to MAP_COVER
-const CUT_SCALE = MAP_COVER / 0.5;
-const kwhm2Breaks = dataset.cuts.map(c => c * CUT_SCALE);
 const B_PAL = ['#3b2f7a', '#2f6aa3', '#1d8a85', '#6cb45c', '#e2c93a'];
 const pvVals = dataset.pvout.cells.map(c => c[2]);
 const pvMin = Math.min(...pvVals), pvMax = Math.max(...pvVals);
@@ -610,7 +608,7 @@ const classOf = (v, br) => br.filter(b => v >= b).length;
 
 /* ---------------- state ---------------- */
 const S = {
-  basemap: 'emap', mode3d: false, metric: 'kwh', style: 'fill', filter: 'all',
+  basemap: 'emap', mode3d: false, style: 'fill', filter: 'all',
   layers: {buildings: true, pvout: false, districts: true, genLabels: true, pvLabels: true},
   opacity: {buildings: 85, pvout: 60},
   rateMode: 'auto', rate: DEFAULT_RATE, selected: -1, hover: -1, covers: new Map(), legendOpen: innerWidth >= 1100 && innerHeight >= 720
@@ -691,7 +689,7 @@ const isLarge = j => rows[j][5] >= 1000;
 const passes = j => S.filter === 'public' ? isPublic(j) : S.filter === 'large' ? isLarge(j) : true;
 function colorFor(j) {
   if (!passes(j)) return S.basemap === 'photo' ? 'rgba(255,255,255,.28)' : 'rgba(178,186,180,.45)';
-  return S.metric === 'kwh' ? B_PAL[classOf(kwhMap[j], kwhBreaks)] : B_PAL[classOf(rows[j][3] * CUT_SCALE, kwhm2Breaks)];
+  return B_PAL[classOf(kwhMap[j], kwhBreaks)];
 }
 function draw() {
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
@@ -938,13 +936,11 @@ $('bstyle').onchange = () => { S.style = $('bstyle').value; syncLayerUI(); sched
 $('v2').onclick = () => set3D(false); $('v3').onclick = () => set3D(true);
 
 function renderLegend() {
-  $('metricHint').textContent = t(S.metric === 'kwh' ? 'hintKwh' : 'hintKwhm2');
   const L = $('legend'); const parts = [];
   const item = (c, txt) => `<div class="item"><i style="background:${c}"></i><span>${txt}</span></div>`;
   const ranges = (br, pal, f) => pal.map((c, i) => item(c, i === 0 ? '< ' + f(br[0]) : i === pal.length - 1 ? '≥ ' + f(br[i - 1]) : f(br[i - 1]) + ' – ' + f(br[i]))).join('');
   if (S.layers.buildings) {
-    const isK = S.metric === 'kwh';
-    parts.push(`<div class="blk"><b>${t(isK ? 'lgBuildingsKwh' : 'lgBuildingsKwhm2')}</b>${ranges(isK ? kwhBreaks : kwhm2Breaks, B_PAL, v => fmt(v, isK ? 0 : 1))}<div class="unit">${t(isK ? 'lgUnitKwh' : 'lgUnitKwhm2')}</div>${S.filter !== 'all' ? `<div class="item"><i style="background:rgba(178,186,180,.6)"></i><span>${t('lgDimmed')}</span></div>` : ''}</div>`);
+    parts.push(`<div class="blk"><b>${t('lgBuildingsKwh')}</b>${ranges(kwhBreaks, B_PAL, v => fmt(v))}<div class="unit">${t('lgUnitKwh')}</div>${S.filter !== 'all' ? `<div class="item"><i style="background:rgba(178,186,180,.6)"></i><span>${t('lgDimmed')}</span></div>` : ''}</div>`);
   }
   if (S.layers.pvout) parts.push(`<div class="blk"><b>${t('lgPvout')}</b>${ranges(pvBreaks, P_PAL, v => v.toFixed(2))}<div class="unit">${t('lgPvoutUnit')}</div></div>`);
   if (S.layers.districts) parts.push(`<div class="blk"><div class="item"><i style="border:2.5px solid #c2410c;background:transparent"></i><span>${t('lgWenshan')}</span></div><div class="item"><i style="border:1.5px dashed #7d8c86;background:transparent"></i><span>${t('lgDistrict')}</span></div></div>`);
@@ -1029,11 +1025,16 @@ function select(j, fly = true) {
   schedule();
 }
 function monthlyChart(m) {
-  const W = 320, H = 110, pad = 18, max = Math.max(...m.monthly) || 1, bw = (W - 8) / 12;
+  // Y axis: 0 and 3 nice ticks up to a rounded maximum
+  const peak = Math.max(...m.monthly) || 1, step0 = peak / 3, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(v => v >= step0), max = step * 3;
+  const W = 320, H = 118, pad = 18, top = 6, L = 38, bw = (W - L - 4) / 12, ph = H - pad - top;
+  const tickTxt = v => v >= 1e4 && lang === 'zh' ? fmt(v / 1e4, v % 1e4 ? 1 : 0) + '萬' : fmt(v);
+  const axis = [0, 1, 2, 3].map(k => { const v = step * k, y = H - pad - ph * k / 3; return `<line x1="${L}" x2="${W - 2}" y1="${y}" y2="${y}" stroke="#dfe6e2" stroke-width="1"/><text x="${L - 4}" y="${y + 3}" text-anchor="end" font-size="9" fill="#5b6f68">${tickTxt(v)}</text>`; }).join('');
   // each month: invisible full-height hit area + bar + value label shown only on hover/focus
-  const bars = m.monthly.map((v, i) => { const bh = (H - pad - 14) * v / max, x = 4 + i * bw; return `<g class="mb" tabindex="0" aria-label="${t('months')[i]}: ${fmt(v)} kWh"><rect class="hit" x="${x}" y="0" width="${bw}" height="${H - pad}" fill="transparent"/><rect class="bar" x="${x + 2}" y="${H - pad - bh}" width="${bw - 4}" height="${bh}" rx="2" fill="${i >= 5 && i <= 8 ? '#e0a21a' : '#f0c55a'}"/><text class="v" x="${x + bw / 2}" y="${Math.max(9, H - pad - bh - 3)}" text-anchor="middle" font-size="9" fill="#7a5a06">${fmt(v)}</text></g>`; }).join('');
-  const labels = t('months').map((s, i) => `<text x="${4 + i * bw + bw / 2}" y="${H - 4}" text-anchor="middle" font-size="9" fill="#5b6f68">${lang === 'zh' ? i + 1 : s[0]}</text>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" aria-label="${t('monthly')}">${bars}${labels}</svg>`;
+  const bars = m.monthly.map((v, i) => { const bh = ph * v / max, x = L + i * bw; return `<g class="mb" tabindex="0" aria-label="${t('months')[i]}: ${fmt(v)} kWh"><rect class="hit" x="${x}" y="0" width="${bw}" height="${H - pad}" fill="transparent"/><rect class="bar" x="${x + 2}" y="${H - pad - bh}" width="${bw - 4}" height="${bh}" rx="2" fill="${i >= 5 && i <= 8 ? '#e0a21a' : '#f0c55a'}"/><text class="v" x="${x + bw / 2}" y="${Math.max(9, H - pad - bh - 3)}" text-anchor="middle" font-size="9" fill="#7a5a06">${fmt(v)}</text></g>`; }).join('');
+  const labels = t('months').map((s, i) => `<text x="${L + i * bw + bw / 2}" y="${H - 4}" text-anchor="middle" font-size="9" fill="#5b6f68">${lang === 'zh' ? i + 1 : s[0]}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" aria-label="${t('monthly')}">${axis}${bars}${labels}</svg>`;
 }
 function renderBuilding() {
   const P = $('pane-building'); const j = S.selected;
@@ -1043,13 +1044,14 @@ function renderBuilding() {
   const hTxtEn = r[8] > 0 ? fmt(r[8], 1) + ' m' + (r[9] === 2 ? ' (' + t('heightEst') + ')' : '') : t('heightNone');
   const pv = pvAt(r[1], r[2]);
   P.innerHTML = `
-  <div class="bhead"><h2 id="bName"></h2><div class="meta">${t('id')} ${r[0]} · ${bClass(r[7])}</div></div>
-  <div class="chips"><span class="chip">${t('footprint')}${t('sep')}${fmt(r[5], 1)} m²</span><span class="chip">${t('height')}${t('sep')}${lang === 'zh' ? hTxt : hTxtEn}</span><span class="chip">${t('pvoutCell')}${t('sep')}${pv ? pv.toFixed(2) : '—'} kWh/kWp/${lang === 'zh' ? '日' : 'day'}</span><span class="chip">${hasOutline.has(j) ? t('outline') : t('pointOnly')}</span></div>
+  <div class="bhead"><h2 id="bName"></h2><div class="meta">${t('id')} ${r[0]}</div></div>
+  <div class="chips"><span class="chip">${t('bType')}${t('sep')}${bClass(r[7])}</span><span class="chip">${t('footprint')}${t('sep')}${fmt(r[5], 1)} m²</span><span class="chip">${t('height')}${t('sep')}${lang === 'zh' ? hTxt : hTxtEn}</span></div>
   <div class="kpis">
     <div class="kpi hero"><small>${t('annualGen')}</small><strong id="kGen"></strong><span id="kGenSub"></span></div>
-    <div class="kpi"><small>${t('annualValue')}</small><strong id="kVal"></strong></div>
+    <div class="kpi"><small>${t('annualValue')}</small><strong id="kVal"></strong><span id="kValSub" style="font-size:11px"></span></div>
     <div class="kpi"><small>${t('capacity')}</small><strong id="kCap"></strong><span id="kArea"></span></div>
   </div>
+  <details class="adv" id="adv"${S.advOpen ? ' open' : ''}><summary>${t('advTitle')}</summary>
   <div class="control">
     <div class="lab"><label for="cover">${t('coverage')}</label><output id="coverOut"></output></div>
     <input type="range" id="cover" min="5" max="90" step="5" value="${cover}" style="width:100%">
@@ -1062,20 +1064,22 @@ function renderBuilding() {
     <p class="hint" id="rateTier" style="color:var(--accent);font-weight:600"></p>
     <p class="hint">${t('rateHint')}</p>
   </div>
-  <div class="chart"><div class="section-title">${t('monthly')}</div><div id="chart"></div></div>
+  </details>
+  <div class="chart"><div class="section-title" style="text-transform:none;letter-spacing:.02em">${t('monthly')}</div><div id="chart"></div></div>
   <div class="actions">
     <button class="btn" type="button" id="bZoom">${t('zoomTo')}</button>
     <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${r[2]},${r[1]}">${t('openGmaps')} ↗</a>
     <button class="btn primary" type="button" id="bCsv">${t('exportCsv')}</button>
   </div>
-  <details class="method"><summary>${t('methodTitle')}</summary><p>${t('methodBody')}</p></details>`;
+  <details class="method"><summary>${t('methodTitle')}</summary><p>${t('methodBody')}</p><p>${t('pvoutHere')}${t('sep')}${pv ? pv.toFixed(2) : '—'} kWh/kWp/${lang === 'zh' ? '日' : 'day'}（${t('perKwp')} ${fmt(m.yieldKwp)} kWh/kWp）</p></details>`;
   $('bName').textContent = bName(r);
   const update = () => {
     const c = coverOf(j), mm = model(j, c);
-    $('kGen').textContent = fmt(mm.gen) + ' kWh';
+    $('kGen').textContent = energy(mm.gen);
     $('kGenSub').textContent = `${t('perKwp')} ${fmt(mm.yieldKwp)} kWh/kWp`;
     $('kVal').textContent = money(mm.value);
-    $('kCap').textContent = fmt(mm.cap, 1) + ' kWp';
+    $('kValSub').textContent = t(S.rateMode === 'custom' ? 'valNoteCustom' : 'valNote');
+    $('kCap').textContent = capacity(mm.cap);
     $('kArea').textContent = `${t('panelArea')} ${fmt(mm.area, 0)} m²`;
     $('coverOut').textContent = c + '%';
     $('chart').innerHTML = monthlyChart(mm);
@@ -1086,6 +1090,7 @@ function renderBuilding() {
     $('rateTier').textContent = !auto ? t('rateCustomNote') : mm.tier ? fill(t('rateTierNow'), {tier: tierLabel(mm.tier), rate: mm.tier[2]}) : t('rateBelowMin');
     schedule();
   };
+  $('adv').ontoggle = () => { S.advOpen = $('adv').open; };
   $('cover').oninput = () => { S.covers.set(j, +$('cover').value); update(); };
   P.querySelectorAll('[data-rmode]').forEach(b => b.onclick = () => { S.rateMode = b.dataset.rmode; update(); renderOverview(); });
   $('rate').oninput = () => { const v = $('rate').valueAsNumber; if (Number.isFinite(v) && v >= 0) { S.rate = v; update(); renderOverview(); } };
@@ -1119,8 +1124,7 @@ const byType = (() => { const m = new Map(); rows.forEach((r, j) => { const k = 
 // Overview: four cards, no collapsing. One ranked list at a time, switched by tabs.
 const RANKS = [['top', 'ovTabAll', topN], ['pub', 'ovTabPub', pubTop]];
 let ovRank = 'top';
-const mwh = v => fmt(v / 1e3) + ' MWh';   // one unit in ranked lists so values compare at a glance
-const rankList = idx => `<ol class="list">${idx.map((j, i) => `<li><button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${mwh(kwhMap[j])}${t('perYear')}</span></button></li>`).join('')}</ol>`;
+const rankList = idx => `<ol class="list">${idx.map((j, i) => `<li><button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${energy(kwhMap[j])}${t('perYear')}</span></button></li>`).join('')}</ol>`;
 const groupRow = (key, title, extra, idx, kwh) => {
   const on = S.filter === key, p = kwh / totalKwh * 100;
   return `<div class="ov-grp">
@@ -1142,7 +1146,7 @@ function renderOverview() {
       <div class="ov-kpi accent"><small>${t('ovTotalGen')}</small><strong>${energy(totalKwh)}</strong></div>
       <div class="ov-kpi accent"><small>${t('ovTotalVal')}</small><strong>${money(totalValue())}</strong></div>
       <div class="ov-kpi"><small>${t('ovBuildings')}</small><strong>${fmt(rows.length)}</strong></div>
-      <div class="ov-kpi"><small>${t('ovCapacity')}</small><strong>${fmt(totalCap / 1000, 1)} MWp</strong></div>
+      <div class="ov-kpi"><small>${t('ovCapacity')}</small><strong>${capacity(totalCap)}</strong></div>
     </div>
   </section>
 
@@ -1160,7 +1164,7 @@ function renderOverview() {
 
   <section class="ov-card">
     <h3>${t('ovByType')}</h3><p class="ov-sub">${t('ovByTypeSub')}</p>
-    <div class="bars">${byType.map(([k, v]) => `<div class="bar"><span>${k === '__other' ? t('typeOther') : bClass(k)}</span><i><em style="width:${Math.max(2, v / maxT * 100)}%"></em></i><b>${fmt(v / 1e6, 1)} GWh</b><b class="pc">${pct(v, totalKwh)}%</b></div>`).join('')}</div>
+    <div class="bars">${byType.map(([k, v]) => `<div class="bar"><span>${k === '__other' ? t('typeOther') : bClass(k)}</span><i><em style="width:${Math.max(2, v / maxT * 100)}%"></em></i><b>${energy(v)}</b><b class="pc">${pct(v, totalKwh)}%</b></div>`).join('')}</div>
   </section>`;
   const bindList = () => {
     P.querySelectorAll('[data-nm]').forEach(el => el.textContent = bName(rows[+el.dataset.nm]));
