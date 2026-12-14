@@ -430,7 +430,7 @@ const I18N = {
     tierRange:'{lo} 以上未達 {hi} 瓩', tierAbove:'{lo} 瓩以上',
     monthly:'逐月發電量（kWh）', zoomTo:'定位到地圖', openGmaps:'Google 地圖', exportCsv:'下載 CSV',
     methodTitle:'計算方式',
-    methodBody:'裝置容量 = 占地面積 × 覆蓋率 × 0.20 kWp/m²；年發電量 = 裝置容量 × Σ(月平均每日 PVOUT × 當月天數)；年經濟價值 = 年發電量 × 每度電價值（預設依裝置容量套用 115 年度屋頂型躉購費率級距）。PVOUT 為 Global Solar Atlas 2.0（2007–2018 長期平均、約 1 km 網格），以最佳傾角估算，未計算個別屋頂的朝向與遮蔭。',
+    methodBody:'<b>① 裝置容量</b><br>占地面積 × 覆蓋率 = 面板面積；每 1 m² 面板約 0.20 kWp，所以裝置容量 = 面板面積 × 0.20。<br><b>② 年發電量</b><br>裝置容量 × 當地每 1 kWp 一年的發電量（依 Global Solar Atlas 日照資料，文山區約 1,050–1,100 kWh）。<br><b>③ 年經濟價值</b><br>年發電量 × 每度電價值；每度電價值依裝置容量套用躉購費率級距，未達 1 kWp 不計算。<br>以最佳傾角、無遮蔭估算，實際發電量可能較低。',
     ovTitle:'文山區總覽', ovNote:'以每棟占地 25% 鋪設面板估算；經濟價值逐棟計算後加總，每度電價值依各棟裝置容量套用躉購費率級距（未達 1 瓩者不計），切換「自訂」時改用自訂值。',
     ovBuildings:'建物數', ovTotalGen:'年發電潛力', ovTotalVal:'年經濟價值', ovCapacity:'裝置容量潛力',
     filterLabel:'篩選', fAll:'全部建物', fPublic:'公有建物（學校、機關等）', fLarge:'大型屋頂（≥ 1,000 m²）',
@@ -439,7 +439,7 @@ const I18N = {
     ovPubHint:'依 Overture 建物用途分類推定（學校、大學、幼兒園、政府機關、公共建物、圖書館、醫院、郵局、消防局），並非產權資料。',
     ovPubShow:'在地圖上只看公有建物', ovPubTop:'公有建物前 5 名',
     ovLargeLead:'占地 ≥ 1,000 m² 的大型屋頂共 {n} 棟（{pn}%），貢獻全區 {pg}% 發電潛力。', ovLargeShow:'在地圖上只看大型屋頂',
-    ovTop:'全區發電潛力前 5 名', ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型', ovByTypeSub:'各類建物的年發電潛力合計與占全區比例', ovRankTitle:'發電潛力前 5 名', ovTabAll:'全區', ovTabPub:'公有建物', ovGroups:'重點族群', ovLargeDef:'占地 ≥ 1,000 m²', ovMapShow:'地圖篩選', ovMapClear:'取消篩選', ovInfo:'判定方式', ovMethod:'公有建物的判定方式', ovLargeTitle:'大型屋頂', ovLargeSub:'占地 ≥ 1,000 m²，單一案場規模較大。', ovMiniBld:'棟建物', ovMiniGen:'年發電潛力', ovOfAll:'占全區 {p}%', ovShareGen:'占全區發電潛力',
+    ovTop:'全區發電潛力前 5 名', ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型', ovByTypeSub:'各類建物的年發電潛力合計與占全區比例', ovRankTitle:'年發電量前 5 名', perYear:'/年', ovTabAll:'全區', ovTabPub:'公有建物', ovGroups:'重點族群', ovLargeDef:'占地 ≥ 1,000 m²', ovMapShow:'地圖篩選', ovMapClear:'取消篩選', ovInfo:'判定方式', ovMethod:'公有建物的判定方式', ovLargeTitle:'大型屋頂', ovLargeSub:'占地 ≥ 1,000 m²，單一案場規模較大。', ovMiniBld:'棟建物', ovMiniGen:'年發電潛力', ovOfAll:'占全區 {p}%', ovShareGen:'占全區發電潛力',
     typeOther:'其他', typeUnknown:'未分類',
     resBuilding:'建物', resRoad:'道路', resNone:'找不到符合的建物或道路',
     close:'關閉', months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
@@ -510,7 +510,7 @@ const I18N = {
     tierRange:'{lo} to <{hi} kW', tierAbove:'≥ {lo} kW',
     monthly:'Monthly generation (kWh)', zoomTo:'Zoom to', openGmaps:'Google Maps', exportCsv:'Download CSV',
     methodTitle:'How it is calculated',
-    methodBody:'Capacity = footprint × coverage × 0.20 kWp/m². Annual generation = capacity × Σ(monthly average daily PVOUT × days in month). Annual value = generation × value per kWh (by default, the 2026 rooftop feed-in tariff tier for the building’s capacity). PVOUT is from Global Solar Atlas 2.0 (2007–2018 long-term average, ~1 km cells) for optimally tilted modules; roof orientation and shading are not modelled per building.',
+    methodBody:'<b>① Capacity</b><br>Footprint × coverage = panel area; each m² of panel holds about 0.20 kWp, so capacity = panel area × 0.20.<br><b>② Annual generation</b><br>Capacity × local yearly output per kWp (from Global Solar Atlas solar data, about 1,050–1,100 kWh in Wenshan).<br><b>③ Annual value</b><br>Annual generation × value per kWh; the value per kWh is the feed-in tariff tier for the capacity, and systems under 1 kWp get no value.<br>Assumes optimally tilted, unshaded panels, so actual output may be lower.',
     ovTitle:'Wenshan at a glance', ovNote:'Assumes panels on 25% of each footprint. Value is summed building by building, each at the feed-in tariff tier for its capacity (buildings under 1 kW excluded), or at your custom value if set.',
     ovBuildings:'Buildings', ovTotalGen:'Annual generation', ovTotalVal:'Annual value', ovCapacity:'Capacity potential',
     filterLabel:'Filter', fAll:'All buildings', fPublic:'Public buildings', fLarge:'Large roofs (≥ 1,000 m²)',
@@ -519,7 +519,7 @@ const I18N = {
     ovPubHint:'Inferred from Overture building use (school, university, kindergarten, government, public, library, hospital, post office, fire station), not from ownership records.',
     ovPubShow:'Show only public buildings on the map', ovPubTop:'Top 5 public buildings',
     ovLargeLead:'{n} large roofs with footprint ≥ 1,000 m² ({pn}% of buildings) hold {pg}% of the potential.', ovLargeShow:'Show only large roofs on the map',
-    ovTop:'Top 5 buildings overall', ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type', ovByTypeSub:'Annual generation potential per type and share of the district', ovRankTitle:'Top 5 by generation', ovTabAll:'All', ovTabPub:'Public', ovGroups:'Key groups', ovLargeDef:'Footprint ≥ 1,000 m²', ovMapShow:'Show on map', ovMapClear:'Clear filter', ovInfo:'How this is identified', ovMethod:'How public buildings are identified', ovLargeTitle:'Large roofs', ovLargeSub:'Footprint ≥ 1,000 m², larger single sites.', ovMiniBld:'buildings', ovMiniGen:'annual generation', ovOfAll:'{p}% of all', ovShareGen:'Share of district potential',
+    ovTop:'Top 5 buildings overall', ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type', ovByTypeSub:'Annual generation potential per type and share of the district', ovRankTitle:'Top 5 by annual generation', perYear:'/yr', ovTabAll:'All', ovTabPub:'Public', ovGroups:'Key groups', ovLargeDef:'Footprint ≥ 1,000 m²', ovMapShow:'Show on map', ovMapClear:'Clear filter', ovInfo:'How this is identified', ovMethod:'How public buildings are identified', ovLargeTitle:'Large roofs', ovLargeSub:'Footprint ≥ 1,000 m², larger single sites.', ovMiniBld:'buildings', ovMiniGen:'annual generation', ovOfAll:'{p}% of all', ovShareGen:'Share of district potential',
     typeOther:'Other', typeUnknown:'Unclassified',
     resBuilding:'Building', resRoad:'Road', resNone:'No matching building or road',
     close:'Close', months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -1111,7 +1111,7 @@ const byType = (() => { const m = new Map(); rows.forEach((r, j) => { const k = 
 const RANKS = [['top', 'ovTabAll', topN], ['pub', 'ovTabPub', pubTop]];
 let ovRank = 'top';
 const mwh = v => fmt(v / 1e3) + ' MWh';   // one unit in ranked lists so values compare at a glance
-const rankList = idx => `<ol class="list">${idx.map((j, i) => `<li><button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${mwh(kwhMap[j])}</span></button></li>`).join('')}</ol>`;
+const rankList = idx => `<ol class="list">${idx.map((j, i) => `<li><button type="button" data-go="${j}"><span class="rank">${i + 1}</span><span class="nm"><span data-nm="${j}"></span><small>${rows[j][0]} · ${bClass(rows[j][7])} · ${fmt(rows[j][5])} m²</small></span><span class="val">${mwh(kwhMap[j])}${t('perYear')}</span></button></li>`).join('')}</ol>`;
 const groupRow = (key, title, extra, idx, kwh) => {
   const on = S.filter === key, p = kwh / totalKwh * 100;
   return `<div class="ov-grp">
