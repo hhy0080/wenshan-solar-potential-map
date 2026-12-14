@@ -367,7 +367,7 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
     </div>
   </aside>
 
-  <main class="map" id="mapWrap">
+  <main class="map">
     <canvas id="map" tabindex="0"></canvas>
     <div class="float view" role="group">
       <button type="button" id="v2" aria-pressed="true">2D</button>
@@ -420,13 +420,13 @@ const I18N = {
     photoNote:'切換「正射影像」可目視比對屋頂現況（鐵皮加蓋、水塔與設備、既有光電板、遮蔭），評估實際可裝設面積；3D 模式下屋頂也會顯示影像。影像與電子地圖來自國土測繪中心，需連網。',
     zoomIn:'放大', zoomOut:'縮小', home:'回到文山區全區',
     legend:'圖例', hide:'收合', show:'展開',
-    lgBuildingsKwh:'建物發電量', lgUnitKwh:'kWh/年 · 以占地 25% 鋪設面板估算',
+    lgBuildingsKwh:'建物發電量', lgUnitKwh:'萬 kWh/年 · 以占地 25% 鋪設面板估算',
     lgPvout:'PVOUT 太陽能潛力', lgPvoutUnit:'kWh/kWp/日（長期平均）', lgWenshan:'文山區界（研究區）', lgDistrict:'其他行政區界',
     loading:'正在載入圖磚…', tileFail:'無法載入線上底圖，請確認網路連線。',
     emptyTitle:'尚未選取建物', emptyBody:'點選地圖上的建物，或用上方搜尋框輸入建物名稱、編號或道路。',
     unnamed:'未命名建物', id:'編號', footprint:'占地面積', height:'高度', heightNone:'無資料', sep:'：', heightEst:'依樓層推估',
     annualGen:'預估發電量', annualValue:'經濟價值', capacity:'裝置容量', perKwp:'單位容量發電量',
-    coverage:'面板覆蓋率', coverageHint:'占地面積中可鋪設面板的比例（需扣除水塔、通道、遮蔭處）',
+    coverage:'面板覆蓋率', coverageHint:'占地面積中可鋪設面板的比例（需扣除水塔、通道、遮蔭處）。只套用於本棟，全區統計仍以 25% 計算。',
     panelArea:'面板面積', rate:'每 kWh 電價', rateHint:'依級距自動：依本棟裝置容量套用 115 年度屋頂型躉購費率。估算自用省下的電費請選「自訂」並輸入電價。',
     rateAuto:'依級距自動', rateCustom:'自訂', rateTierNow:'適用級距：{tier} · NT$ {rate}/kWh',
     rateBelowMin:'裝置容量未達 1 kWp，不適用躉購費率，不估算經濟價值。', rateBelowMinShort:'未達 1 kWp，不適用躉購',
@@ -436,7 +436,7 @@ const I18N = {
     monthly:'逐月發電量（kWh/月）', zoomTo:'定位到地圖', openGmaps:'Google 地圖', exportCsv:'下載 CSV',
     methodTitle:'計算方式',
     methodBody:'<b>① 裝置容量</b><br>裝置容量 = 占地面積 × 覆蓋率 × 0.20 kWp/m²<br><span style="color:var(--muted)">0.20 kWp/m² 為每 1 m² 面板的發電功率。</span><br><b>② 發電量（kWh/年）</b><br>發電量 = 裝置容量 × Σ（各月平均每日 PVOUT × 當月天數）<br><span style="color:var(--muted)">PVOUT 為 Global Solar Atlas 各月的每 kWp 平均每日發電量，12 個月加總後文山區約 1,050–1,100 kWh/kWp/年。</span><br><b>③ 經濟價值（NT$/年）</b><br>經濟價值 = 發電量 × 每 kWh 電價<br><span style="color:var(--muted)">每 kWh 電價依裝置容量套用躉購費率級距，未達 1 kWp 不計算。</span><br>* 本圖未考慮實際屋頂的傾角與遮蔽，實際發電量可能較低。',
-    ovTitle:'文山區總覽', ovNote:'以每棟占地 25% 鋪設面板估算；經濟價值逐棟計算後加總，每 kWh 電價依各棟裝置容量套用躉購費率級距（未達 1 kWp 者不計），切換「自訂」時改用自訂值。',
+    ovTitle:'文山區總覽', ovNote:'以每棟占地 25% 鋪設面板估算；經濟價值逐棟計算後加總。預設依各棟裝置容量套用躉購費率級距（未達 1 kWp 者不計）；切換「自訂」時，所有建物（含未達 1 kWp）一律改用自訂電價。',
     ovBuildings:'建物數', ovTotalGen:'發電潛力', ovTotalVal:'經濟價值', ovCapacity:'裝置容量潛力',
     filterLabel:'篩選', fAll:'全部建物', fPublic:'公有建物（學校、機關等）', fLarge:'大型屋頂（≥ 1,000 m²）',
     lgDimmed:'灰色：不符合目前篩選',
@@ -447,13 +447,14 @@ const I18N = {
     resBuilding:'建物', resRoad:'道路', resNone:'找不到符合的建物或道路',
     close:'關閉', months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
     csvHead:['欄位','數值'], csvRows:['建物編號','建物名稱','經度','緯度','占地面積_m2','面板覆蓋率_%','面板面積_m2','裝置容量_kWp','發電量_kWh/年','每 kWh 電價_NT$/kWh','適用費率級距','經濟價值_NT$/年','單位容量發電量_kWh/kWp/年','估算日期'],
-    attr:'底圖 © 國土測繪中心 · 道路與輪廓 © OpenStreetMap contributors (ODbL) · 太陽能資料 © Solargis / Global Solar Atlas',
+    attr:'底圖 © 國土測繪中心 · 建物 © Overture Maps Foundation · 建物與道路 © OpenStreetMap contributors (ODbL) · 太陽能資料 © Solargis / Global Solar Atlas',
     aboutHtml:`<h2>關於本圖</h2>
 <p>本地圖為「環境科學」期末專案（Team 1）提案成果，目標是提供臺北市文山區屋頂太陽能發電潛力的簡易查詢介面，服務三類使用者：</p>
 <ul><li><b>政府</b>：政策規劃與選址（參考「全區統計」中的前 5 名與建物類型）。</li><li><b>民眾</b>：查詢自家建物的發電量與經濟價值。</li><li><b>光電廠商</b>：尋找潛在安裝案場。</li></ul>
 <h3>圖層</h3>
-<ul><li><b>行政區界</b>：內政部鄉鎮市區界線（TOWN_MOI_1120317）。</li>
-<li><b>3D 建物</b>：Overture Maps / OpenStreetMap 建物輪廓；高度缺漏時以樓層數 × 3.2 m 推估。</li>
+<ul><li><b>建物太陽能潛力</b>：10,488 棟建物，依估算發電量（kWh/年）分 5 級上色；可篩選公有建物或大型屋頂。</li>
+<li><b>行政區界</b>：內政部鄉鎮市區界線（TOWN_MOI_1120317）。</li>
+<li><b>3D 檢視</b>（右上角 2D/3D 按鈕）：依建物高度拉高顯示，輪廓來自 Overture Maps / OpenStreetMap；高度缺漏時以樓層數 × 3.2 m 推估。</li>
 <li><b>正射影像、通用電子地圖</b>：國土測繪中心 WMTS，用於目視比對屋頂現況（加蓋、設備、既有光電、遮蔭）。</li>
 <li><b>PVOUT</b>：Global Solar Atlas 2.0 光電潛力（kWh/kWp/日）。</li></ul>
 <h3>計算方式</h3>
@@ -502,7 +503,7 @@ const I18N = {
     emptyTitle:'No building selected', emptyBody:'Click a building on the map, or search by building name, ID or road above.',
     unnamed:'Unnamed building', id:'ID', footprint:'Footprint', height:'Height', heightNone:'No data', sep:': ', heightEst:'estimated from floors',
     annualGen:'Estimated generation', annualValue:'Value', capacity:'Installed capacity', perKwp:'Specific yield',
-    coverage:'Panel coverage', coverageHint:'Share of the footprint that panels can cover (exclude water tanks, walkways and shaded areas)',
+    coverage:'Panel coverage', coverageHint:'Share of the footprint that panels can cover (exclude water tanks, walkways and shaded areas). Applies to this building only; the overview still uses 25%.',
     panelArea:'Panel area', rate:'Value per kWh', rateHint:'By tier: the 2026 rooftop feed-in tariff for this building’s capacity. For self-consumption savings, choose “Custom” and enter your electricity price.',
     rateAuto:'By tier (auto)', rateCustom:'Custom', rateTierNow:'Tier: {tier} · NT$ {rate}/kWh',
     rateBelowMin:'Capacity below 1 kWp: not eligible for the feed-in tariff, so no value is estimated.', rateBelowMinShort:'Below 1 kWp, not eligible for feed-in',
@@ -512,9 +513,9 @@ const I18N = {
     monthly:'Monthly generation (kWh/month)', zoomTo:'Zoom to', openGmaps:'Google Maps', exportCsv:'Download CSV',
     methodTitle:'How it is calculated',
     methodBody:'<b>① Capacity</b><br>Capacity = footprint × coverage × 0.20 kWp/m²<br><span style="color:var(--muted)">0.20 kWp/m² is the power of 1 m² of panel.</span><br><b>② Generation (kWh/yr)</b><br>Generation = capacity × Σ(monthly average daily PVOUT × days in month)<br><span style="color:var(--muted)">PVOUT is Global Solar Atlas average daily output per kWp for each month; summed over 12 months it is about 1,050–1,100 kWh/kWp/yr in Wenshan.</span><br><b>③ Value (NT$/yr)</b><br>Value = generation × value per kWh<br><span style="color:var(--muted)">Value per kWh is the feed-in tariff tier for the capacity; systems under 1 kWp get no value.</span><br>* This map does not account for actual roof tilt or shading, so real output may be lower.',
-    ovTitle:'Wenshan at a glance', ovNote:'Assumes panels on 25% of each footprint. Value is summed building by building, each at the feed-in tariff tier for its capacity (buildings under 1 kWp excluded), or at your custom value if set.',
+    ovTitle:'Wenshan at a glance', ovNote:'Assumes panels on 25% of each footprint. Value is summed building by building: by default at the feed-in tariff tier for each building’s capacity (buildings under 1 kWp excluded); with “Custom”, every building, including those under 1 kWp, uses your custom value.',
     ovBuildings:'Buildings', ovTotalGen:'Generation potential', ovTotalVal:'Value', ovCapacity:'Capacity potential',
-    filterLabel:'Filter', fAll:'All buildings', fPublic:'Public buildings', fLarge:'Large roofs (≥ 1,000 m²)',
+    filterLabel:'Filter', fAll:'All buildings', fPublic:'Public buildings (schools, agencies, etc.)', fLarge:'Large roofs (≥ 1,000 m²)',
     lgDimmed:'Grey: not in the current filter',
     ovPubTitle:'Public buildings',
     ovPubHint:'Inferred from Overture building use (school, university, kindergarten, government, public, library, hospital, post office, fire station), not from ownership records.',
@@ -523,13 +524,14 @@ const I18N = {
     resBuilding:'Building', resRoad:'Road', resNone:'No matching building or road',
     close:'Close', months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     csvHead:['Field','Value'], csvRows:['Building ID','Building name','Longitude','Latitude','Footprint_m2','Panel coverage_%','Panel area_m2','Capacity_kWp','Generation_kWh/yr','Value per kWh_NT$/kWh','Tariff tier','Value_NT$/yr','Specific yield_kWh/kWp/yr','Estimate date'],
-    attr:'Basemap © NLSC Taiwan · Roads & outlines © OpenStreetMap contributors (ODbL) · Solar data © Solargis / Global Solar Atlas',
+    attr:'Basemap © NLSC Taiwan · Buildings © Overture Maps Foundation · Buildings & roads © OpenStreetMap contributors (ODbL) · Solar data © Solargis / Global Solar Atlas',
     aboutHtml:`<h2>About this map</h2>
 <p>This map is the proposal outcome of Team 1’s Environmental Science final project. It offers a simple way to explore rooftop solar potential in Wenshan District, Taipei, for three user groups:</p>
 <ul><li><b>Government</b>: policy planning and site selection (see the top-5 lists and building types under “Overview”).</li><li><b>Residents</b>: estimate generation and value for their own building.</li><li><b>PV suppliers</b>: find installation leads.</li></ul>
 <h3>Layers</h3>
-<ul><li><b>District boundaries</b>: Ministry of the Interior township boundaries (TOWN_MOI_1120317).</li>
-<li><b>3D buildings</b>: Overture Maps / OpenStreetMap footprints; missing heights are estimated as floors × 3.2 m.</li>
+<ul><li><b>Building solar potential</b>: 10,488 buildings in 5 classes of estimated generation (kWh/yr); can be filtered to public buildings or large roofs.</li>
+<li><b>District boundaries</b>: Ministry of the Interior township boundaries (TOWN_MOI_1120317).</li>
+<li><b>3D view</b> (2D/3D buttons, top right): buildings raised by height, footprints from Overture Maps / OpenStreetMap; missing heights are estimated as floors × 3.2 m.</li>
 <li><b>Orthophoto & e-map</b>: NLSC WMTS, used to visually check rooftop conditions (additions, equipment, existing PV, shade).</li>
 <li><b>PVOUT</b>: Global Solar Atlas 2.0 PV output (kWh/kWp/day).</li></ul>
 <h3>Method</h3>
@@ -557,7 +559,7 @@ const I18N = {
 </ul>`
   }
 };
-const CLASS_ZH = {apartments:'公寓',residential:'住宅',house:'獨棟住宅',school:'學校',university:'大學',roof:'棚頂',shelter:'遮蔽棚',outbuilding:'附屬建物',temple:'寺廟',office:'辦公',dormitory:'宿舍',industrial:'工業',shed:'棚屋',service:'服務設施',public:'公共建物',commercial:'商業',warehouse:'倉庫',toilets:'廁所',terrace:'露臺',government:'政府機關',transportation:'交通設施',retail:'零售',kindergarten:'幼兒園',church:'教堂',storage_tank:'儲槽',library:'圖書館',post_office:'郵局',guardhouse:'警衛室',semidetached_house:'雙併住宅',detached:'獨立住宅',fire_station:'消防局',hotel:'旅館',hospital:'醫院',train_station:'車站',hut:'小屋',college:'學院',wayside_shrine:'路旁神龕',kiosk:'亭',chapel:'禮拜堂'};
+const CLASS_ZH = {farm_auxiliary:'農業附屬建物',garage:'車庫',garages:'車庫',greenhouse:'溫室',carport:'車棚',apartments:'公寓',residential:'住宅',house:'獨棟住宅',school:'學校',university:'大學',roof:'棚頂',shelter:'遮蔽棚',outbuilding:'附屬建物',temple:'寺廟',office:'辦公',dormitory:'宿舍',industrial:'工業',shed:'棚屋',service:'服務設施',public:'公共建物',commercial:'商業',warehouse:'倉庫',toilets:'廁所',terrace:'露臺',government:'政府機關',transportation:'交通設施',retail:'零售',kindergarten:'幼兒園',church:'教堂',storage_tank:'儲槽',library:'圖書館',post_office:'郵局',guardhouse:'警衛室',semidetached_house:'雙併住宅',detached:'獨立住宅',fire_station:'消防局',hotel:'旅館',hospital:'醫院',train_station:'車站',hut:'小屋',college:'學院',wayside_shrine:'路旁神龕',kiosk:'亭',chapel:'禮拜堂'};
 const NAME_EN = {'台北市立動物園教育中心':'Taipei Zoo Education Center','萬芳醫院':'Taipei Municipal Wanfang Hospital','木柵高工':'Taipei Municipal Muzha Vocational High School','景美國中':'Taipei Municipal Jingmei Junior High School','圖書館暨計算機中心大樓':'Library & Computing Center','數學館':'Mathematics Building','理學院大樓B':'Science Building B','應用科學大樓':'Applied Science Building','科教大樓':'Science Education Building','綜合館':'General Building','風雨球場':'Covered sports court'};
 
 let lang = 'zh';
@@ -615,7 +617,6 @@ const points = rows.map(r => project(r[1], r[2]));
 // roads: name + bounding box only (used by search to zoom to a road)
 const roads = dataset.roads.map(([zh, name, w, so, e, n]) => ({zh, name, ...bbox([project(w, n), project(e, so)])}));
 const buildings = dataset.buildings.map(([index, p]) => ({...shape(p), index, height: index < 0 ? 0 : rows[index][7]})).sort((a, b) => ((b.index < 0) - (a.index < 0)) || (a.maxY - b.maxY));
-const hasOutline = new Set(buildings.filter(b => b.index >= 0).map(b => b.index));
 const districts = dataset.districts.map(d => { const rings = d.rings.map(r => r.map(q => project(q[0], q[1]))); return {...d, rings, ...bbox(rings.flat()), lp: project(d.label[0], d.label[1])}; });
 const wenshan = districts.find(d => d.zh === '文山區');
 const pvCells = dataset.pvout.cells.map(([l, tp, v]) => { const a = project(l, tp), b = project(l + dataset.pvout.size[0], tp - dataset.pvout.size[1]); return {minX: a[0], minY: a[1], maxX: b[0], maxY: b[1], v}; });
@@ -678,7 +679,7 @@ const isLarge = j => rows[j][4] >= 1000;
 const passes = j => S.filter === 'public' ? isPublic(j) : S.filter === 'large' ? isLarge(j) : true;
 function colorFor(j) {
   if (!passes(j)) return S.basemap === 'photo' ? 'rgba(255,255,255,.28)' : 'rgba(178,186,180,.45)';
-  return B_PAL[classOf(kwhMap[j], kwhBreaks)];
+  return B_PAL[classOf(S.covers.has(j) ? model(j, coverOf(j)).gen : kwhMap[j], kwhBreaks)];
 }
 function draw() {
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
@@ -775,7 +776,7 @@ function draw() {
     const rad = zoom < 13 ? 1.4 : zoom < 15 ? 2.2 : zoom < 17 ? 3 : 4;
     ctx.globalAlpha = S.opacity.buildings / 100;
     for (let j = 0; j < rows.length; j++) {
-      const a = xy(points[j]); a[1] -= riseOf(rows[j][7], sc) * (hasOutline.has(j) ? 1 : 0);
+      const a = xy(points[j]); a[1] -= riseOf(rows[j][7], sc);
       if (a[0] < -5 || a[0] > w + 5 || a[1] < -5 || a[1] > h + 5) continue;
       shown.push([a[0], a[1], j]);
       if (painted.has(j)) continue;
@@ -830,7 +831,7 @@ function zoomAt(z, px, py) {
 }
 function hitTest(px, py) {
   for (let k = clickable.length - 1; k >= 0; k--) { const [j, faces] = clickable[k]; if (faces.some(p => ctx.isPointInPath(p, px * pixelRatio, py * pixelRatio))) return j; }
-  let best = 9, hit = -1; for (const [x, y, j] of shown) { if (hasOutline.has(j) && zoom >= 14) continue; const d = Math.hypot(px - x, py - y); if (d < best) { best = d; hit = j; } }
+  let best = 9, hit = -1; for (const [x, y, j] of shown) { if (zoom >= 14) continue; const d = Math.hypot(px - x, py - y); if (d < best) { best = d; hit = j; } }
   return hit;
 }
 const pointers = new Map(); let drag = null, pinch = null, moved = false;
@@ -927,7 +928,7 @@ function renderLegend() {
   const item = (c, txt) => `<div class="item"><i style="background:${c}"></i><span>${txt}</span></div>`;
   const ranges = (br, pal, f) => pal.map((c, i) => item(c, i === 0 ? '< ' + f(br[0]) : i === pal.length - 1 ? '≥ ' + f(br[i - 1]) : f(br[i - 1]) + ' – ' + f(br[i]))).join('');
   if (S.layers.buildings) {
-    parts.push(`<div class="blk"><b>${t('lgBuildingsKwh')}</b>${ranges(kwhBreaks, B_PAL, v => big(v))}<div class="unit">${t('lgUnitKwh')}</div>${S.filter !== 'all' ? `<div class="item"><i style="background:rgba(178,186,180,.6)"></i><span>${t('lgDimmed')}</span></div>` : ''}</div>`);
+    parts.push(`<div class="blk"><b>${t('lgBuildingsKwh')}</b>${ranges(kwhBreaks, B_PAL, v => lang === 'zh' ? (v / 1e4).toLocaleString('zh-TW', {maximumFractionDigits: 2}) : fmt(v))}<div class="unit">${t('lgUnitKwh')}</div>${S.filter !== 'all' ? `<div class="item"><i style="background:rgba(178,186,180,.6)"></i><span>${t('lgDimmed')}</span></div>` : ''}</div>`);
   }
   if (S.layers.pvout) parts.push(`<div class="blk"><b>${t('lgPvout')}</b>${ranges(pvBreaks, P_PAL, v => v.toFixed(2))}<div class="unit">${t('lgPvoutUnit')}</div></div>`);
   if (S.layers.districts) parts.push(`<div class="blk"><div class="item"><i style="border:2.5px solid #c2410c;background:transparent"></i><span>${t('lgWenshan')}</span></div><div class="item"><i style="border:1.5px dashed #7d8c86;background:transparent"></i><span>${t('lgDistrict')}</span></div></div>`);
@@ -1088,7 +1089,7 @@ function renderBuilding() {
 }
 function exportCsv(j) {
   const r = rows[j], c = coverOf(j), m = model(j, c), L = t('csvRows');
-  const vals = [r[0], r[5] || '', r[1], r[2], r[4].toFixed(1), c, m.area.toFixed(1), m.cap.toFixed(2), m.gen.toFixed(0), m.rate ?? '', S.rateMode === 'custom' ? t('rateCustom') : m.tier ? tierLabel(m.tier) : t('rateBelowMinShort'), m.value == null ? '' : m.value.toFixed(0), m.yieldKwp.toFixed(1), new Date().toLocaleDateString('sv-SE', {timeZone: 'Asia/Taipei'})];
+  const vals = [r[0], r[5] || '', r[1], r[2], r[4].toFixed(1), c, m.area.toFixed(1), m.cap.toFixed(1), m.gen.toFixed(0), m.rate ?? '', S.rateMode === 'custom' ? t('rateCustom') : m.tier ? tierLabel(m.tier) : t('rateBelowMinShort'), m.value == null ? '' : m.value.toFixed(0), m.yieldKwp.toFixed(0), new Date().toLocaleDateString('sv-SE', {timeZone: 'Asia/Taipei'})];
   const cell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const body = [t('csvHead'), ...L.map((k, i) => [k, vals[i]])].map(row => row.map(cell).join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob(['﻿' + body], {type: 'text/csv;charset=utf-8'}));
