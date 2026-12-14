@@ -154,6 +154,10 @@ input[type=range]{flex:1;min-width:0;width:100%;margin:0;accent-color:var(--acce
 .tier-tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .chart{margin-top:16px}
 .chart svg{width:100%;height:auto;display:block}
+.chart .mb{cursor:default;outline:none}
+.chart .mb .v{opacity:0;pointer-events:none}
+.chart .mb:hover .v,.chart .mb:focus .v{opacity:1}
+.chart .mb:hover .bar,.chart .mb:focus .bar{filter:brightness(.88)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
 .btn:hover{background:var(--soft)}
@@ -1026,10 +1030,10 @@ function select(j, fly = true) {
 }
 function monthlyChart(m) {
   const W = 320, H = 110, pad = 18, max = Math.max(...m.monthly) || 1, bw = (W - 8) / 12;
-  const bars = m.monthly.map((v, i) => { const bh = (H - pad - 14) * v / max; return `<rect x="${4 + i * bw + 2}" y="${H - pad - bh}" width="${bw - 4}" height="${bh}" rx="2" fill="${i >= 5 && i <= 8 ? '#e0a21a' : '#f0c55a'}"><title>${t('months')[i]}: ${fmt(v)} kWh</title></rect>`; }).join('');
+  // each month: invisible full-height hit area + bar + value label shown only on hover/focus
+  const bars = m.monthly.map((v, i) => { const bh = (H - pad - 14) * v / max, x = 4 + i * bw; return `<g class="mb" tabindex="0" aria-label="${t('months')[i]}: ${fmt(v)} kWh"><rect class="hit" x="${x}" y="0" width="${bw}" height="${H - pad}" fill="transparent"/><rect class="bar" x="${x + 2}" y="${H - pad - bh}" width="${bw - 4}" height="${bh}" rx="2" fill="${i >= 5 && i <= 8 ? '#e0a21a' : '#f0c55a'}"/><text class="v" x="${x + bw / 2}" y="${Math.max(9, H - pad - bh - 3)}" text-anchor="middle" font-size="9" fill="#7a5a06">${fmt(v)}</text></g>`; }).join('');
   const labels = t('months').map((s, i) => `<text x="${4 + i * bw + bw / 2}" y="${H - 4}" text-anchor="middle" font-size="9" fill="#5b6f68">${lang === 'zh' ? i + 1 : s[0]}</text>`).join('');
-  const peak = m.monthly.indexOf(max);
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('monthly')}">${bars}${labels}<text x="${4 + peak * bw + bw / 2}" y="${H - pad - (H - pad - 14) - 3}" text-anchor="middle" font-size="9" fill="#7a5a06">${fmt(max)}</text></svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" aria-label="${t('monthly')}">${bars}${labels}</svg>`;
 }
 function renderBuilding() {
   const P = $('pane-building'); const j = S.selected;
