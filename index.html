@@ -238,6 +238,7 @@ canvas.dragging{cursor:grabbing}
 .tip{position:absolute;pointer-events:none;background:#14302a;color:#fff;border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.4;box-shadow:var(--shadow);transform:translate(12px,12px);white-space:nowrap;z-index:4}
 .tip b{display:block;font-size:13px}
 
+dialog:focus,dialog:focus-visible{outline:none}
 dialog{border:0;border-radius:14px;padding:0;max-width:640px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25);color:var(--ink)}
 dialog::backdrop{background:rgba(20,40,35,.45)}
 .dlg{padding:20px 24px;max-height:80vh;overflow:auto}
@@ -376,7 +377,7 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
   </main>
 </div>
 
-<dialog id="about">
+<dialog id="about" tabindex="-1">
   <div class="dlg" id="aboutBody"></div>
   <div class="dlg-foot"><button class="btn primary" type="button" id="aboutClose" data-i18n="close"></button></div>
 </dialog>
@@ -468,7 +469,7 @@ const I18N = {
 <li>正射影像僅供目視比對屋頂現況，拍攝時間與現況可能不同。</li></ul>
 <h3>資料來源</h3>
 <ul class="src">
-<li><b>建物輪廓、名稱、用途與高度</b>：Overture Maps Foundation（Buildings、Places 主題），部分源自 OpenStreetMap contributors（ODbL）。<a href="https://overturemaps.org/" target="_blank" rel="noopener">overturemaps.org</a></li>
+<li><b>建物輪廓、名稱、用途與高度</b>：Overture Maps Foundation（Buildings、Places 主題），部分源自 OpenStreetMap contributors（ODbL）。<a href="https://explore.overturemaps.org/" target="_blank" rel="noopener">Overture Explorer</a></li>
 <li><b>太陽能光電潛力 PVOUT</b>：Global Solar Atlas 2.0（2019 年發布，2007–2018 長期平均，約 1 km 網格），© Solargis／World Bank Group（ESMAP），CC BY 4.0。<a href="https://globalsolaratlas.info/" target="_blank" rel="noopener">globalsolaratlas.info</a></li>
 <li><b>鄉鎮市區界線</b>：內政部國土測繪中心，鄉鎮市區界線（TWD97 經緯度）TOWN_MOI_1120317，政府資料開放授權條款第 1 版。<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">政府資料開放平臺</a></li>
 <li><b>通用電子地圖（中文 EMAP、英文 EMAP8）與正射影像（PHOTO2）</b>：內政部國土測繪中心 WMTS 服務。<a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">國土測繪圖資服務雲</a></li>
@@ -550,7 +551,7 @@ const I18N = {
 <li>The orthophoto is for visual comparison only and may not reflect current conditions.</li></ul>
 <h3>Data sources</h3>
 <ul class="src">
-<li><b>Building footprints, names, use and height</b>: Overture Maps Foundation (Buildings and Places themes), partly derived from OpenStreetMap contributors (ODbL). <a href="https://overturemaps.org/" target="_blank" rel="noopener">overturemaps.org</a></li>
+<li><b>Building footprints, names, use and height</b>: Overture Maps Foundation (Buildings and Places themes), partly derived from OpenStreetMap contributors (ODbL). <a href="https://explore.overturemaps.org/" target="_blank" rel="noopener">Overture Explorer</a></li>
 <li><b>Solar PV potential (PVOUT)</b>: Global Solar Atlas 2.0 (released 2019; 2007–2018 long-term average, ~1 km grid), © Solargis / World Bank Group (ESMAP), CC BY 4.0. <a href="https://globalsolaratlas.info/" target="_blank" rel="noopener">globalsolaratlas.info</a></li>
 <li><b>District boundaries</b>: National Land Surveying and Mapping Center, Ministry of the Interior, township boundaries TOWN_MOI_1120317, Open Government Data License v1.0. <a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">data.gov.tw</a></li>
 <li><b>Taiwan e-map (Chinese EMAP, English EMAP8) and orthophoto (PHOTO2)</b>: NLSC WMTS service. <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">maps.nlsc.gov.tw</a></li>
@@ -1236,7 +1237,8 @@ function applyLang() {
   syncLayerUI(); renderBuilding(); renderOverview(); if (!$('results').hidden) runSearch(); schedule();
 }
 $('lang').onchange = () => { lang = $('lang').value; try { localStorage.setItem('wsLang', lang); } catch (e) {} applyLang(); };
-$('aboutBtn').onclick = () => $('about').showModal(); $('aboutClose').onclick = () => $('about').close();
+// focus the dialog itself so the first link does not get an auto focus ring
+$('aboutBtn').onclick = () => { $('about').showModal(); $('about').focus(); }; $('aboutClose').onclick = () => $('about').close();
 // Click on the dimmed backdrop (outside the box) closes the dialog. The dialog has no padding, so only
 // backdrop clicks target the <dialog> itself; requiring press and release there ignores text-selection drags.
 { const dlg = $('about'); let downOut = false;
