@@ -21,7 +21,7 @@ button{cursor:pointer}
 a{color:var(--accent)}
 
 /* ---------- app shell ---------- */
-.app{display:grid;grid-template-columns:372px 1fr;grid-template-rows:60px 1fr;height:100vh;height:100dvh}
+.app{--side-w:372px;display:grid;grid-template-columns:var(--side-w) 1fr;grid-template-rows:60px 1fr;height:100vh;height:100dvh}
 .topbar{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:5}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#f6c445,#e07b24);display:grid;place-items:center;flex:none}
@@ -46,7 +46,13 @@ a{color:var(--accent)}
 .icon-btn:hover{background:var(--soft)}
 
 /* ---------- sidebar ---------- */
-.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.side{position:relative;z-index:4;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0}
+/* drag handle on the panel's right edge: drag, arrow keys, double-click to reset */
+.side-resize{position:absolute;top:0;right:-5px;width:10px;height:100%;cursor:col-resize;touch-action:none;z-index:6}
+.side-resize::after{content:'';position:absolute;top:0;bottom:0;left:4px;width:2px;background:transparent;transition:background .15s}
+.side-resize:hover::after,.side-resize.dragging::after{background:var(--accent)}
+.side-resize:focus-visible{outline:none}.side-resize:focus-visible::after{background:#e0a21a;width:3px}
+body.side-dragging{cursor:col-resize;user-select:none}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);padding:0 8px}
 .tabs button{border:0;background:none;padding:12px 4px 10px;color:var(--muted);font-weight:600;border-bottom:2px solid transparent}
 .tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
@@ -268,6 +274,7 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
   .search{order:3;flex-basis:100%;max-width:none;margin:0}
   .map{grid-row:2}
   .side{grid-row:3;border-right:0;border-top:1px solid var(--line)}
+  .side-resize{display:none}
   .pane{overflow:visible}
   .legend{max-width:200px;bottom:22px}
   .about-label{display:none}
@@ -365,6 +372,7 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
     <div class="submenu" id="sub-districts" data-layer="districts" role="group" data-i18n-aria="lyrDistricts" hidden>
       <div class="sm-head"><span class="txt"><strong data-i18n="lyrDistricts"></strong><small data-i18n="lyrDistrictsSub"></small></span><label class="switch"><input type="checkbox" data-toggle="districts" data-i18n-aria="layerShow"><span></span></label></div>
     </div>
+    <div class="side-resize" id="sideResize" role="separator" aria-orientation="vertical" tabindex="0" data-i18n-aria="resizeSide" data-i18n-title="resizeSideTip"></div>
   </aside>
 
   <main class="map">
@@ -417,6 +425,7 @@ const I18N = {
     lyrDistricts:'行政區界', lyrDistrictsSub:'臺北市 12 區，橘框為研究區文山區',
     bmEmap:'通用電子地圖', bmPhoto:'正射影像',
     photoNote:'切換「正射影像」可目視比對屋頂現況（鐵皮加蓋、水塔與設備、既有光電板、遮蔭），評估實際可裝設面積；3D 模式下屋頂也會顯示影像。影像與電子地圖來自國土測繪中心，需連網。',
+    resizeSide:'調整左側面板寬度', resizeSideTip:'拖曳調整寬度，雙擊還原',
     zoomIn:'放大', zoomOut:'縮小', home:'回到文山區全區',
     legend:'圖例', hide:'收合', show:'展開',
     lgBuildingsKwh:'建物發電量', lgUnitKwh:'萬 kWh/年 · 以占地 25% 鋪設面板估算',
@@ -494,6 +503,7 @@ const I18N = {
     lyrDistricts:'District boundaries', lyrDistrictsSub:'12 Taipei districts; Wenshan (study area) in orange',
     bmEmap:'NLSC e-map', bmPhoto:'Orthophoto',
     photoNote:'Switch to “Orthophoto” to visually check rooftop conditions (sheet-metal additions, water tanks and equipment, existing PV panels, shade) and judge the usable area; in 3D the roofs show the imagery too. Imagery and e-map are from Taiwan’s National Land Surveying and Mapping Center (NLSC) and need an internet connection.',
+    resizeSide:'Resize side panel', resizeSideTip:'Drag to resize, double-click to reset',
     zoomIn:'Zoom in', zoomOut:'Zoom out', home:'Back to all of Wenshan',
     legend:'Legend', hide:'Hide', show:'Show',
     lgBuildingsKwh:'Building generation', lgUnitKwh:'kWh/yr · panels on 25% of footprint',
@@ -1244,6 +1254,32 @@ $('aboutBtn').onclick = () => { $('about').showModal(); $('about').focus(); }; $
 { const dlg = $('about'); let downOut = false;
   dlg.addEventListener('pointerdown', e => { downOut = e.target === dlg; });
   dlg.addEventListener('click', e => { if (downOut && e.target === dlg) dlg.close(); downOut = false; }); }
+
+/* ---------------- resizable side panel ---------------- */
+// 左側面板可拖曳調整寬度（300 px 到視窗寬減 320 px，上限 720 px），寬度記在 localStorage
+{ const app = document.querySelector('.app'), h = $('sideResize'), DEF = 372, MIN = 300;
+  const max = () => Math.max(MIN, Math.min(720, innerWidth - 320));
+  const cur = () => document.querySelector('.side').getBoundingClientRect().width;
+  const setW = (w, save) => { w = Math.round(Math.min(max(), Math.max(MIN, w)));
+    app.style.setProperty('--side-w', w + 'px'); h.setAttribute('aria-valuenow', w);
+    h.setAttribute('aria-valuemin', MIN); h.setAttribute('aria-valuemax', max());
+    if (save) try { localStorage.setItem('wsSideW', w); } catch (e) {} };
+  let saved = DEF; try { saved = +localStorage.getItem('wsSideW') || DEF; } catch (e) {}
+  setW(saved, false);
+  h.addEventListener('pointerdown', e => { if (e.button !== 0) return; e.preventDefault();
+    h.setPointerCapture(e.pointerId); const x0 = e.clientX, w0 = cur();
+    h.classList.add('dragging'); document.body.classList.add('side-dragging');
+    const move = ev => setW(w0 + ev.clientX - x0, false);
+    const up = () => { h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up);
+      h.classList.remove('dragging'); document.body.classList.remove('side-dragging'); setW(cur(), true); };
+    h.addEventListener('pointermove', move); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up); });
+  h.addEventListener('dblclick', () => setW(DEF, true));
+  h.addEventListener('keydown', e => { const step = e.shiftKey ? 64 : 16;
+    if (e.key === 'ArrowLeft') setW(cur() - step, true); else if (e.key === 'ArrowRight') setW(cur() + step, true);
+    else if (e.key === 'Home') setW(MIN, true); else if (e.key === 'End') setW(max(), true); else return;
+    e.preventDefault(); });
+  // 視窗變窄時把面板寬度夾回允許範圍（不寫回 localStorage，放大視窗後會恢復）
+  addEventListener('resize', () => { let w = DEF; try { w = +localStorage.getItem('wsSideW') || DEF; } catch (e) {} setW(w, false); }); }
 
 /* ---------------- init ---------------- */
 new ResizeObserver(() => schedule()).observe(canvas);
