@@ -172,7 +172,7 @@ details.method summary{cursor:pointer;color:var(--ink);font-weight:600;font-size
 /* overview pane */
 /* ---------- overview pane: one type scale — 16 title · 15 section · 13 body · 12 caption; figures 18 / 15 ---------- */
 #pane-overview{padding:12px 12px 24px;background:var(--soft);display:grid;gap:12px;align-content:start}
-/* overview: four cards · 16 title · 15 card heading · 13 body · 12 caption · figures 18 */
+/* overview: four cards · 16 title · 15 card heading · 13 body · 12 caption · figures 16 */
 .ov-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
 .ov-card h2{font-size:16px;font-weight:700;line-height:1.4;margin:0}
 .ov-card h3{font-size:15px;font-weight:600;line-height:1.4;margin:0}
@@ -181,7 +181,7 @@ details.method summary{cursor:pointer;color:var(--ink);font-weight:600;font-size
 .ov-kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-width:0}
 .ov-kpi.accent{background:var(--accent-soft);border-color:#c9e1d5}
 .ov-kpi small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
-.ov-kpi strong{display:block;font-size:18px;font-weight:600;line-height:1.35;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-kpi strong{display:block;font-size:16px;font-weight:600;line-height:1.35;margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ov-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;padding:3px;background:var(--soft);border-radius:9px;margin-bottom:8px}
 .ov-tabs button{border:0;background:none;border-radius:7px;padding:6px 4px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ov-tabs button:hover{color:var(--ink)}
@@ -210,11 +210,11 @@ details.method summary{cursor:pointer;color:var(--ink);font-weight:600;font-size
 .list button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 6px;border-radius:8px;color:var(--ink)}
 .list button:hover{background:var(--soft)}
 .list .rank{width:22px;height:22px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
-.list .nm{min-width:0;font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.list .nm small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.list .nm{min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.list .nm small{display:block;color:var(--muted);font-size:11px;white-space:normal;overflow-wrap:anywhere}
 .list .val{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:minmax(0,5em) 1fr auto auto;gap:10px;align-items:center;font-size:12px}
+.bar{display:grid;grid-template-columns:minmax(0,6em) 1fr auto auto;gap:10px;align-items:center;font-size:12px}
 .bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .bar i{display:block;height:8px;border-radius:4px;background:#e3e9e5;overflow:hidden}
 .bar em{display:block;height:100%;border-radius:4px;background:var(--accent)}
