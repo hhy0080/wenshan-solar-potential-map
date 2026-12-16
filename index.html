@@ -8,7 +8,7 @@
 <style>
 :root{
   --bg:#eef1ec;--panel:#ffffff;--ink:#14302a;--muted:#5b6f68;--faint:#8a9b95;--line:#dfe6e1;--soft:#f4f7f3;
-  --accent:#0f6b55;--accent-soft:#e3f1ea;--sun:#d99a12;--wen:#c2410c;--danger:#a3261d;
+  --accent:#0f6b55;--accent-soft:#e3f1ea;--sun:#d99a12;--sun-soft:#fdf4dc;--sun-line:#f1dfa6;--wen:#c2410c;--danger:#a3261d;
   --radius:12px;--shadow:0 1px 2px rgba(20,48,42,.08),0 6px 18px rgba(20,48,42,.10);
   --font:system-ui,-apple-system,"Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
 }
@@ -131,8 +131,10 @@ input[type=range]{flex:1;min-width:0;width:100%;margin:0;accent-color:var(--acce
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 .chip{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:2px 9px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kpi{background:var(--soft);border-radius:10px;padding:10px 12px}
-.kpi.hero{grid-column:1/-1;background:linear-gradient(135deg,#fff7df,#fdeec4)}
+/* 卡片配色規則：綠色用於可操作與已選取的元素；琥珀色只用於發電量與經濟價值等重點結果 */
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-width:0}
+.kpi.hero{grid-column:1/-1}
+.kpi.sun,.ov-kpi.sun{background:var(--sun-soft);border-color:var(--sun-line)}
 .kpi small{display:block;color:var(--muted);font-size:12px}
 .kpi strong{display:block;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}
 .kpi.hero strong{font-size:28px}
@@ -189,7 +191,6 @@ details.method summary{cursor:pointer;color:var(--ink);font-weight:600;font-size
 .ov-sub{font-size:12px;color:var(--muted);line-height:1.5;margin:2px 0 12px}
 .ov-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ov-kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-width:0}
-.ov-kpi.accent{background:var(--accent-soft);border-color:#c9e1d5}
 .ov-kpi small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
 .ov-kpi strong{display:block;font-size:16px;font-weight:600;line-height:1.35;margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ov-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;padding:3px;background:var(--soft);border-radius:9px;margin-bottom:8px}
@@ -1051,8 +1052,8 @@ function renderBuilding() {
   <div class="bhead"><h2 id="bName"></h2><div class="meta">${t('id')} ${r[0]}</div></div>
   <div class="chips"><span class="chip">${t('bType')}${t('sep')}${bClass(r[6])}</span><span class="chip">${t('footprint')}${t('sep')}${fmt(r[4], 1)} m²</span><span class="chip">${t('height')}${t('sep')}${lang === 'zh' ? hTxt : hTxtEn}</span></div>
   <div class="kpis">
-    <div class="kpi hero"><small>${t('annualGen')}</small><strong id="kGen"></strong><span id="kGenSub"></span></div>
-    <div class="kpi"><small>${t('annualValue')}</small><strong id="kVal"></strong><span id="kValSub" style="font-size:11px"></span></div>
+    <div class="kpi hero sun"><small>${t('annualGen')}</small><strong id="kGen"></strong><span id="kGenSub"></span></div>
+    <div class="kpi sun"><small>${t('annualValue')}</small><strong id="kVal"></strong><span id="kValSub" style="font-size:11px"></span></div>
     <div class="kpi"><small>${t('capacity')}</small><strong id="kCap"></strong><span id="kArea"></span></div>
   </div>
   <details class="adv" id="adv"${S.advOpen ? ' open' : ''}><summary>${t('advTitle')}</summary>
@@ -1192,8 +1193,8 @@ function renderOverview() {
   <section class="ov-card">
     <h2>${t('ovTitle')}</h2><p class="ov-sub">${t('ovNote')}</p>
     <div class="ov-kpis">
-      <div class="ov-kpi accent"><small>${t('ovTotalGen')}</small><strong>${energy(totalKwh)}</strong></div>
-      <div class="ov-kpi accent"><small>${t('ovTotalVal')}</small><strong>${money(totalValue())}</strong></div>
+      <div class="ov-kpi sun"><small>${t('ovTotalGen')}</small><strong>${energy(totalKwh)}</strong></div>
+      <div class="ov-kpi sun"><small>${t('ovTotalVal')}</small><strong>${money(totalValue())}</strong></div>
       <div class="ov-kpi"><small>${t('ovBuildings')}</small><strong>${fmt(rows.length)}</strong></div>
       <div class="ov-kpi"><small>${t('ovCapacity')}</small><strong>${capacity(totalCap)}</strong></div>
     </div>
