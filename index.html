@@ -133,11 +133,12 @@ input[type=range]{flex:1;min-width:0;width:100%;margin:0;accent-color:var(--acce
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* 卡片配色規則：綠色用於可操作與已選取的元素；琥珀色只用於發電量與經濟價值等重點結果 */
 .kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-width:0}
-.kpi.hero{grid-column:1/-1}
+.kpi.wide{grid-column:1/-1}
 .kpi.sun,.ov-kpi.sun{background:var(--sun-soft);border-color:var(--sun-line)}
 .kpi small{display:block;color:var(--muted);font-size:12px}
 .kpi strong{display:block;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}
-.kpi.hero strong{font-size:28px}
+.kpi.sun strong{font-size:24px}
+.kpi.sun strong span{display:block;font-weight:400;line-height:1.3}
 .kpi span{font-size:12px;color:var(--muted)}
 .control{margin-top:14px}
 .control .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px}
@@ -1052,9 +1053,9 @@ function renderBuilding() {
   <div class="bhead"><h2 id="bName"></h2><div class="meta">${t('id')} ${r[0]}</div></div>
   <div class="chips"><span class="chip">${t('bType')}${t('sep')}${bClass(r[6])}</span><span class="chip">${t('footprint')}${t('sep')}${fmt(r[4], 1)} m²</span><span class="chip">${t('height')}${t('sep')}${lang === 'zh' ? hTxt : hTxtEn}</span></div>
   <div class="kpis">
-    <div class="kpi hero sun"><small>${t('annualGen')}</small><strong id="kGen"></strong><span id="kGenSub"></span></div>
+    <div class="kpi sun"><small>${t('annualGen')}</small><strong id="kGen"></strong><span id="kGenSub"></span></div>
     <div class="kpi sun"><small>${t('annualValue')}</small><strong id="kVal"></strong><span id="kValSub" style="font-size:11px"></span></div>
-    <div class="kpi"><small>${t('capacity')}</small><strong id="kCap"></strong><span id="kArea"></span></div>
+    <div class="kpi wide"><small>${t('capacity')}</small><strong id="kCap"></strong><span id="kArea"></span></div>
   </div>
   <details class="adv" id="adv"${S.advOpen ? ' open' : ''}><summary>${t('advTitle')}</summary>
   <div class="control">
@@ -1091,8 +1092,8 @@ function renderBuilding() {
   $('bName').textContent = bName(r);
   const update = () => {
     const c = coverOf(j), mm = model(j, c);
-    // the per-year unit is shown smaller so the figure stays on one line
-    const unitSmall = (el, txt) => { el.textContent = ''; const m = txt.match(/^(.*?)((?: million)?\/yr|\/年)$/); el.append(m ? m[1] : txt); if (m) { const u = document.createElement('span'); u.textContent = m[2]; el.append(u); } };
+    // 發電量與經濟價值並排：數字大字一行，單位（萬 kWh/年、萬/年、million/yr）小字放在下一行
+    const unitSmall = (el, txt) => { el.textContent = ''; const m = txt.match(/^((?:NT\$ )?[\d.,]+)\s*(.+)$/); el.append(m ? m[1] : txt); if (m) { const u = document.createElement('span'); u.textContent = m[2]; el.append(u); } };
     unitSmall($('kGen'), energy(mm.gen));
     $('kGenSub').textContent = `${t('perKwp')} ${fmt(mm.yieldKwp)} kWh/kWp${t('perYear')}`;
     const self = S.rateMode === 'self', su = self ? selfUse(j, mm) : null;
