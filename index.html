@@ -159,7 +159,10 @@ input[type=range]{flex:1;min-width:0;width:100%;margin:0;accent-color:var(--acce
 .num.sm span{padding:0 8px;font-size:12px}.num.sm input{height:32px;padding:0 8px;width:0}
 .selfres{margin-top:8px;background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
 .selfres div{display:flex;justify-content:space-between;gap:8px}
-.selfres div + div{margin-top:2px}.selfres .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:600}
+.selfres div + div{margin-top:2px}
+.selfbill{margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums;background:#fff}
+.selfbill div{display:flex;justify-content:space-between;gap:8px}.selfbill .f{font-size:11px;color:var(--muted);margin-top:2px}.selfres .f{font-size:11px;color:var(--muted);margin-top:0}
+.selfres p{margin:0 0 6px;font-size:12px;color:var(--muted)}.selfres .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:600}
 .num input:disabled{background:#f6f6f2;color:inherit;-webkit-text-fill-color:currentColor}
 .tier-tbl{border-collapse:collapse;font-size:13px;margin:6px 0 10px}
 .tier-tbl th,.tier-tbl td{border:1px solid var(--line);padding:3px 10px;text-align:left}
@@ -339,7 +342,6 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
           <li><button type="button" role="radio" data-basemap="emap"><i class="bm-emap"></i><span class="txt"><strong data-i18n="bmEmap"></strong><small data-i18n="bmEmapSub"></small></span><span class="check" aria-hidden="true"></span></button></li>
           <li><button type="button" role="radio" data-basemap="photo"><i class="bm-photo"></i><span class="txt"><strong data-i18n="bmPhoto"></strong><small data-i18n="bmPhotoSub"></small></span><span class="check" aria-hidden="true"></span></button></li>
         </ul>
-        <p class="note" data-i18n="photoNote"></p>
       </div>
     </section>
 
@@ -430,7 +432,7 @@ const I18N = {
     pvLabels:'顯示網格數值', pvUnitNote:'單位：kWh/kWp/日，即每 1 kWp 面板每天平均發電量 kWh（長期平均）',
     lyrDistricts:'行政區界', lyrDistrictsSub:'臺北市 12 區，橘框為研究區文山區',
     bmEmap:'通用電子地圖', bmPhoto:'正射影像',
-    photoNote:'切換「正射影像」可目視比對屋頂現況（鐵皮加蓋、水塔與設備、既有光電板、遮蔭），評估實際可裝設面積；3D 模式下屋頂也會顯示影像。影像與電子地圖來自國土測繪中心，需連網。',
+   
     resizeSide:'調整左側面板寬度', resizeSideTip:'拖曳調整寬度，雙擊還原',
     zoomIn:'放大', zoomOut:'縮小', home:'回到文山區全區',
     legend:'圖例', hide:'收合', show:'展開',
@@ -440,26 +442,28 @@ const I18N = {
     emptyTitle:'尚未選取建物', emptyBody:'點選地圖上的建物，或用上方搜尋框輸入建物名稱、編號或道路。',
     unnamed:'未命名建物', id:'編號', footprint:'占地面積', height:'高度', heightNone:'無資料', sep:'：', heightEst:'依樓層推估',
     annualGen:'預估發電量', annualValue:'經濟價值', capacity:'裝置容量', perKwp:'單位容量發電量',
-    coverage:'面板覆蓋率', coverageHint:'占地面積中可鋪設面板的比例（需扣除水塔、通道、遮蔭處）；也可以直接填入實際可鋪設面積。只套用於本棟，全區統計仍以 25% 計算。',
+    coverage:'面板覆蓋率', coverageHint:'占地面積中可鋪設面板的比例（需扣除水塔、通道、遮蔭處）；也可以直接填入實際可鋪設面積。',
     areaIn:'實際可鋪設面積', areaCapped:'超過占地面積，已改為 {a} m²（100%）。',
-    panelArea:'面板面積', rate:'經濟價值計算', rateFit:'躉購電價', rateHint:'依級距躉購：全部售電，依本棟裝置容量套用 115 年度屋頂型躉購費率。自用省電：發的電先抵自家用電，多的再躉售；只套用於本棟，全區統計仍以躉購計算。',
+    panelArea:'面板面積', rate:'經濟價值計算', rateHint:'依級距躉購：全部售電，依本棟裝置容量套用 115 年度屋頂型躉購費率。自用省電：發的電先抵自家用電，多的再躉售。',
     rateAuto:'依級距躉購', rateSelf:'自用省電',
-    selfPrice:'電價', selfUseLab:'年用電量', selfHowTo:'年用電量可加總電費單各期度數；平均電價約為電費 ÷ 度數。',
-    selfSave:'自用省下電費', selfSurplus:'多餘電量售電', selfTotal:'合計', selfSurplusNoTier:'未達 1 kWp，不計',
+    selfPrice:'電價', selfUseLab:'年用電量',
+    selfSave:'自用省下電費', selfSurplus:'多餘電量售電', selfTotal:'合計',
+    selfIntro:'裝設太陽能後，每年少付的電費與售電收入：', selfSaveU:'太陽能自用 = 用電 {u} 度（全部由太陽能供應）× NT$ {p}', selfSaveG:'太陽能自用 = 發電 {g} 度 × NT$ {p}', selfSurplusF:'多餘電量：發電 {g} − 用電 {u} = {k} 度 × NT$ {p}（躉購）', selfTotalF:'{a} + {b}',
+    selfBill:'每年電費', selfBillF:'仍向台電購電 {u} − {g} = {k} 度', selfSurplusNoTier:'未達 1 kWp，不計',
     selfNeed:'請在進階調整填入電價與年用電量', rateTierNow:'適用級距：{tier} · NT$ {rate}/kWh',
     rateBelowMin:'裝置容量未達 1 kWp，不適用躉購費率，不估算經濟價值。', rateBelowMinShort:'未達 1 kWp，不適用躉購',
     tierRange:'{lo} 以上未達 {hi} kWp', tierAbove:'{lo} kWp 以上',
     bType:'類型', advTitle:'進階調整（覆蓋率、經濟價值計算）', pvoutHere:'本棟 PVOUT', valNote:'躉購・首年・未扣成本', valNoteSelf:'自用省電・首年・未扣成本',
     monthly:'逐月發電量（kWh/月）', zoomTo:'定位到地圖', openGmaps:'Google 地圖', exportCsv:'下載 CSV',
     methodTitle:'計算方式',
-    methodBody:'<b>① 裝置容量</b><br>裝置容量 = 占地面積 × 覆蓋率 × 0.20 kWp/m²<br><span style="color:var(--muted)">0.20 kWp/m² 為每 1 m² 面板的發電功率。</span><br><b>② 發電量（kWh/年）</b><br>發電量 = 裝置容量 × Σ（各月平均每日 PVOUT × 當月天數）<br><span style="color:var(--muted)">PVOUT 為 Global Solar Atlas 各月的每 kWp 平均每日發電量，12 個月加總後文山區約 1,065–1,125 kWh/kWp/年。</span><br><b>③ 經濟價值（NT$/年）</b><br>經濟價值 = 發電量 × 每 kWh 電價<br><span style="color:var(--muted)">每 kWh 電價依裝置容量套用躉購費率級距，未達 1 kWp 不計算。</span><br>* 本圖未考慮實際屋頂的傾角與遮蔽，實際發電量可能較低。',
+    methodBody:'<b>① 裝置容量</b><br>裝置容量 = 占地面積 × 覆蓋率 × 0.20 kWp/m²<br><span style="color:var(--muted)">0.20 kWp/m² 為每 1 m² 面板的發電功率。</span><br><b>② 發電量（kWh/年）</b><br>發電量 = 裝置容量 × Σ（各月平均每日 PVOUT × 當月天數）<br><span style="color:var(--muted)">PVOUT 為 Global Solar Atlas 各月的每 kWp 平均每日發電量，12 個月加總後文山區約 1,065–1,125 kWh/kWp/年。</span><br><b>③ 經濟價值（NT$/年）</b><br>經濟價值 = 發電量 × 每 kWh 電價<br><span style="color:var(--muted)">每 kWh 電價依裝置容量套用躉購費率級距，未達 1 kWp 不計算。</span><br><b>④ 自用省電（選用）</b><br>自用電量：發電量比用電量多時 = 用電量（全部由太陽能供應）；用電量比發電量多時 = 發電量<br>自用省下電費 = 自用電量 × 自家電價<br>多餘電量售電 = （發電量 − 自用電量）× 躉購電價<br>經濟價值 = 自用省下電費 + 多餘電量售電<br>* 本圖未考慮實際屋頂的傾角與遮蔽，實際發電量可能較低。',
     ovTitle:'文山區總覽', ovNote:'以每棟占地 25% 鋪設面板估算；經濟價值逐棟計算後加總。依各棟裝置容量套用躉購費率級距（未達 1 kWp 者不計）；建物資訊中的「自用省電」只套用於單棟，不影響全區統計。',
     ovBuildings:'建物數', ovTotalGen:'發電潛力', ovTotalVal:'經濟價值', ovCapacity:'裝置容量潛力',
     filterLabel:'篩選', fAll:'全部建物', fPublic:'公有建物（學校、機關等）', fLarge:'大型屋頂（≥ 1,000 m²）',
     lgDimmed:'灰色：不符合目前篩選',
     ovPubTitle:'公有建物',
     ovPubHint:'依 Overture 建物用途分類推定（學校、大學、幼兒園、政府機關、公共建物、圖書館、醫院、郵局、消防局），並非產權資料。',
-    ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型', ovByTypeSub:'各類建物的發電潛力合計與占全區比例', ovRankTitle:'發電量前 5 名', perYear:'/年', ovTabAll:'全區', ovTabPub:'公有建物', ovGroups:'重點族群', ovLargeDef:'占地 ≥ 1,000 m²', ovMapShow:'地圖篩選', ovMapClear:'取消篩選', ovInfo:'判定方式', ovLargeTitle:'大型屋頂', ovMiniBld:'棟建物', ovOfAll:'占全區 {p}%', ovShareGen:'占全區發電潛力',
+    ovTopHint:'適合政府選址或廠商優先洽談', ovByType:'依建物類型', ovByTypeSub:'各類建物的發電潛力合計與占全區比例', ovRankTitle:'發電量前 5 名', perYear:'/年', ovTabAll:'全區', ovTabPub:'公有建物', ovGroups:'重點族群', ovLargeDef:'占地 ≥ 1,000 m²', ovMapShow:'地圖篩選', ovMapClear:'取消篩選', ovInfo:'判定方式', ovLargeTitle:'大型屋頂', ovMiniBld:'棟建物', ovOfAll:'占全區建物 {p}%', ovShareGen:'占全區發電潛力',
     typeOther:'其他', typeUnknown:'未分類',
     resBuilding:'建物', resRoad:'道路', resNone:'找不到符合的建物或道路',
     close:'關閉', months:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
@@ -478,7 +482,8 @@ const I18N = {
 <h3>計算方式</h3>
 <ol><li>裝置容量 = 占地面積 × 覆蓋率 × 0.20 kWp/m²</li>
 <li>發電量（kWh/年）= 裝置容量 × Σ（各月平均每日 PVOUT × 當月天數）</li>
-<li>經濟價值（NT$/年）= 發電量 × 每 kWh 電價</li></ol>
+<li>經濟價值（NT$/年）= 發電量 × 每 kWh 電價</li>
+<li>自用省電（選用）：經濟價值 = 自用電量 × 自家電價 +（發電量 − 自用電量）× 躉購電價；自用電量在發電比用電多時為用電量，用電比發電多時為發電量</li></ol>
 <p>每 kWh 電價預設依各棟裝置容量，套用 115 年度屋頂型太陽光電躉購費率級距；整個案場適用單一級距（非累進），未達 1 kWp 不適用躉購、不估算經濟價值。全區經濟價值為逐棟計算後加總。</p>
 <table class="tier-tbl"><thead><tr><th>屋頂型裝置容量（kWp，公告稱「瓩」）</th><th>NT$/kWh</th></tr></thead><tbody><tr><td>1 以上未達 10 kWp</td><td>5.6279</td></tr><tr><td>10 以上未達 20 kWp</td><td>5.3819</td></tr><tr><td>20 以上未達 50 kWp</td><td>4.2505</td></tr><tr><td>50 以上未達 100 kWp</td><td>4.0459</td></tr><tr><td>100 以上未達 500 kWp</td><td>3.7152</td></tr><tr><td>500 kWp 以上</td><td>3.6236</td></tr></tbody></table>
 <h3>限制</h3>
@@ -486,7 +491,6 @@ const I18N = {
 <li>未考慮太陽能板的實際傾角與朝向、周邊建物與樹木等遮蔽物，以及文山區山坡地形造成的遮蔭；PVOUT 以最佳傾角、無遮蔭估算，解析度約 1 km，數值為潛力上限。</li>
 <li>占地面積不等於可施工屋頂面積；屋頂加蓋是否合法、結構安全與產權，須依建管資料與現勘確認。</li>
 <li>未計入建置、維護成本與補助，非投資報酬分析。</li>
-<li>經濟價值預設以躉購費率（全額售電）估算；自發自用的價值應以自身電價與用電量計算，可在建物資訊切換「自用省電」。</li>
 <li>正射影像僅供目視比對屋頂現況，拍攝時間與現況可能不同。</li></ul>
 <h3>資料來源</h3>
 <ul class="src">
@@ -512,7 +516,7 @@ const I18N = {
     pvLabels:'Show cell values', pvUnitNote:'Unit: kWh/kWp/day, the average daily output of 1 kWp of panels (long-term average)',
     lyrDistricts:'District boundaries', lyrDistrictsSub:'12 Taipei districts; Wenshan (study area) in orange',
     bmEmap:'NLSC e-map', bmPhoto:'Orthophoto',
-    photoNote:'Switch to “Orthophoto” to visually check rooftop conditions (sheet-metal additions, water tanks and equipment, existing PV panels, shade) and judge the usable area; in 3D the roofs show the imagery too. Imagery and e-map are from Taiwan’s National Land Surveying and Mapping Center (NLSC) and need an internet connection.',
+   
     resizeSide:'Resize side panel', resizeSideTip:'Drag to resize, double-click to reset',
     zoomIn:'Zoom in', zoomOut:'Zoom out', home:'Back to all of Wenshan',
     legend:'Legend', hide:'Hide', show:'Show',
@@ -522,26 +526,28 @@ const I18N = {
     emptyTitle:'No building selected', emptyBody:'Click a building on the map, or search by building name, ID or road above.',
     unnamed:'Unnamed building', id:'ID', footprint:'Footprint', height:'Height', heightNone:'No data', sep:': ', heightEst:'estimated from floors',
     annualGen:'Estimated generation', annualValue:'Value', capacity:'Installed capacity', perKwp:'Specific yield',
-    coverage:'Panel coverage', coverageHint:'Share of the footprint that panels can cover (exclude water tanks, walkways and shaded areas). You can also type the actual panel area. Applies to this building only; the overview still uses 25%.',
+    coverage:'Panel coverage', coverageHint:'Share of the footprint that panels can cover (exclude water tanks, walkways and shaded areas). You can also type the actual panel area.',
     areaIn:'Actual panel area', areaCapped:'More than the footprint; set to {a} m² (100%).',
-    panelArea:'Panel area', rate:'How value is estimated', rateFit:'Feed-in tariff', rateHint:'Feed-in tariff: all power sold at the 2026 rooftop feed-in tariff for this building’s capacity. Self-consumption: power first offsets your own use and the surplus is sold; applies to this building only, the overview still uses the feed-in tariff.',
+    panelArea:'Panel area', rate:'How value is estimated', rateHint:'Feed-in tariff: all power sold at the 2026 rooftop feed-in tariff for this building’s capacity. Self-consumption: power first offsets your own use and the surplus is sold.',
     rateAuto:'Feed-in tariff', rateSelf:'Self-consumption',
-    selfPrice:'Electricity price', selfUseLab:'Annual use', selfHowTo:'Annual use: add up the kWh on your bills. Average price ≈ bill amount ÷ kWh.',
-    selfSave:'Bill savings', selfSurplus:'Surplus sold', selfTotal:'Total', selfSurplusNoTier:'Under 1 kWp, not counted',
+    selfPrice:'Electricity price', selfUseLab:'Annual use',
+    selfSave:'Bill savings', selfSurplus:'Surplus sold', selfTotal:'Total',
+    selfIntro:'What solar saves and earns each year:', selfSaveU:'Solar used yourself = use {u} kWh (all supplied by solar) × NT$ {p}', selfSaveG:'Solar used yourself = generation {g} kWh × NT$ {p}', selfSurplusF:'Surplus: generation {g} − use {u} = {k} kWh × NT$ {p} (feed-in)', selfTotalF:'{a} + {b}',
+    selfBill:'Yearly bill', selfBillF:'Still bought from Taipower: {u} − {g} = {k} kWh', selfSurplusNoTier:'Under 1 kWp, not counted',
     selfNeed:'Enter price and annual use under Advanced', rateTierNow:'Tier: {tier} · NT$ {rate}/kWh',
     rateBelowMin:'Capacity below 1 kWp: not eligible for the feed-in tariff, so no value is estimated.', rateBelowMinShort:'Below 1 kWp, not eligible for feed-in',
     tierRange:'{lo} to <{hi} kWp', tierAbove:'≥ {lo} kWp',
     bType:'Type', advTitle:'Advanced (coverage, value)', pvoutHere:'PVOUT here', valNote:'Feed-in · first year · before costs', valNoteSelf:'Self-use · first year · before costs',
     monthly:'Monthly generation (kWh/month)', zoomTo:'Zoom to', openGmaps:'Google Maps', exportCsv:'Download CSV',
     methodTitle:'How it is calculated',
-    methodBody:'<b>① Capacity</b><br>Capacity = footprint × coverage × 0.20 kWp/m²<br><span style="color:var(--muted)">0.20 kWp/m² is the power of 1 m² of panel.</span><br><b>② Generation (kWh/yr)</b><br>Generation = capacity × Σ(monthly average daily PVOUT × days in month)<br><span style="color:var(--muted)">PVOUT is Global Solar Atlas average daily output per kWp for each month; summed over 12 months it is about 1,065–1,125 kWh/kWp/yr in Wenshan.</span><br><b>③ Value (NT$/yr)</b><br>Value = generation × value per kWh<br><span style="color:var(--muted)">Value per kWh is the feed-in tariff tier for the capacity; systems under 1 kWp get no value.</span><br>* This map does not account for actual roof tilt or shading, so real output may be lower.',
+    methodBody:'<b>① Capacity</b><br>Capacity = footprint × coverage × 0.20 kWp/m²<br><span style="color:var(--muted)">0.20 kWp/m² is the power of 1 m² of panel.</span><br><b>② Generation (kWh/yr)</b><br>Generation = capacity × Σ(monthly average daily PVOUT × days in month)<br><span style="color:var(--muted)">PVOUT is Global Solar Atlas average daily output per kWp for each month; summed over 12 months it is about 1,065–1,125 kWh/kWp/yr in Wenshan.</span><br><b>③ Value (NT$/yr)</b><br>Value = generation × value per kWh<br><span style="color:var(--muted)">Value per kWh is the feed-in tariff tier for the capacity; systems under 1 kWp get no value.</span><br><b>④ Self-consumption (optional)</b><br>Self-consumed: if generation exceeds use, = annual use (all supplied by solar); otherwise = generation<br>Bill savings = self-consumed × your electricity price<br>Surplus sold = (generation − self-consumed) × feed-in tariff<br>Value = bill savings + surplus sold<br>* This map does not account for actual roof tilt or shading, so real output may be lower.',
     ovTitle:'Wenshan at a glance', ovNote:'Assumes panels on 25% of each footprint. Value is summed building by building: at the feed-in tariff tier for each building’s capacity (buildings under 1 kWp excluded). “Self-consumption” in the building panel applies to one building only and does not change the overview.',
     ovBuildings:'Buildings', ovTotalGen:'Generation potential', ovTotalVal:'Value', ovCapacity:'Capacity potential',
     filterLabel:'Filter', fAll:'All buildings', fPublic:'Public buildings (schools, agencies, etc.)', fLarge:'Large roofs (≥ 1,000 m²)',
     lgDimmed:'Grey: not in the current filter',
     ovPubTitle:'Public buildings',
     ovPubHint:'Inferred from Overture building use (school, university, kindergarten, government, public, library, hospital, post office, fire station), not from ownership records.',
-    ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type', ovByTypeSub:'Generation potential per type and share of the district', ovRankTitle:'Top 5 by generation', perYear:'/yr', ovTabAll:'All', ovTabPub:'Public', ovGroups:'Key groups', ovLargeDef:'Footprint ≥ 1,000 m²', ovMapShow:'Show on map', ovMapClear:'Clear filter', ovInfo:'How this is identified', ovLargeTitle:'Large roofs', ovMiniBld:'buildings', ovOfAll:'{p}% of all', ovShareGen:'Share of district potential',
+    ovTopHint:'Candidate sites for government planning or installer outreach', ovByType:'By building type', ovByTypeSub:'Generation potential per type and share of the district', ovRankTitle:'Top 5 by generation', perYear:'/yr', ovTabAll:'All', ovTabPub:'Public', ovGroups:'Key groups', ovLargeDef:'Footprint ≥ 1,000 m²', ovMapShow:'Show on map', ovMapClear:'Clear filter', ovInfo:'How this is identified', ovLargeTitle:'Large roofs', ovMiniBld:'buildings', ovOfAll:'{p}% of all buildings', ovShareGen:'Share of district potential',
     typeOther:'Other', typeUnknown:'Unclassified',
     resBuilding:'Building', resRoad:'Road', resNone:'No matching building or road',
     close:'Close', months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -560,7 +566,8 @@ const I18N = {
 <h3>Method</h3>
 <ol><li>Capacity = footprint × coverage × 0.20 kWp/m²</li>
 <li>Generation (kWh/yr) = capacity × Σ(monthly average daily PVOUT × days in month)</li>
-<li>Value (NT$/yr) = generation × value per kWh</li></ol>
+<li>Value (NT$/yr) = generation × value per kWh</li>
+<li>Self-consumption (optional): value = self-consumed × your price + (generation − self-consumed) × feed-in tariff; self-consumed is annual use if generation exceeds use, otherwise generation</li></ol>
 <p>By default, value per kWh is the 2026 rooftop PV feed-in tariff tier for each building’s capacity. One tier applies to the whole system (not stepped); systems under 1 kWp are not eligible and get no value. The district total is summed building by building.</p>
 <table class="tier-tbl"><thead><tr><th>Rooftop capacity</th><th>NT$/kWh</th></tr></thead><tbody><tr><td>1 to &lt;10 kWp</td><td>5.6279</td></tr><tr><td>10 to &lt;20 kWp</td><td>5.3819</td></tr><tr><td>20 to &lt;50 kWp</td><td>4.2505</td></tr><tr><td>50 to &lt;100 kWp</td><td>4.0459</td></tr><tr><td>100 to &lt;500 kWp</td><td>3.7152</td></tr><tr><td>≥ 500 kWp</td><td>3.6236</td></tr></tbody></table>
 <h3>Limitations</h3>
@@ -568,7 +575,6 @@ const I18N = {
 <li>Actual panel tilt and orientation, shading from nearby buildings and trees, and shading from Wenshan’s hillside terrain are not considered. PVOUT assumes optimally tilted, unshaded modules at ~1 km resolution, so figures are an upper bound.</li>
 <li>Footprint area is not the buildable roof area; the legality of rooftop additions, structural safety and ownership need building records and on-site checks.</li>
 <li>Installation and maintenance costs and subsidies are not included; this is not a return-on-investment analysis.</li>
-<li>Value assumes all power is sold at the feed-in tariff; for self-consumption, switch to “Self-consumption” in the building panel and enter your price and annual use.</li>
 <li>The orthophoto is for visual comparison only and may not reflect current conditions.</li></ul>
 <h3>Data sources</h3>
 <ul class="src">
@@ -1086,16 +1092,15 @@ function renderBuilding() {
     <div class="lab"><span id="rateLab">${t('rate')}</span></div>
     <div class="presets" role="group" aria-labelledby="rateLab" style="margin:0 0 8px">${['auto', 'self'].map(k => `<button type="button" data-rmode="${k}">${t(k === 'auto' ? 'rateAuto' : 'rateSelf')}</button>`).join('')}</div>
     <div id="fitBox">
-      <div class="num"><span>NT$</span><input id="rate" type="number" disabled aria-label="${t('rateFit')}"><span>/kWh</span></div>
-      <p class="hint" id="rateTier" style="color:var(--accent);font-weight:600"></p>
+      <p class="hint" id="rateTier" style="color:var(--accent);font-weight:600;margin:0"></p>
     </div>
     <div id="selfBox">
       <div class="two" style="margin-top:0">
         <label class="fld"><small>${t('selfPrice')}</small><span class="num sm"><span>NT$</span><input id="selfPrice" type="number" min="0" step="any" inputmode="decimal"><span>/kWh</span></span></label>
         <label class="fld"><small>${t('selfUseLab')}</small><span class="num sm"><input id="selfUse" type="number" min="0" step="any" inputmode="decimal"><span>kWh/${lang === 'zh' ? '年' : 'yr'}</span></span></label>
       </div>
-      <p class="hint">${t('selfHowTo')}</p>
       <div class="selfres" id="selfRes"></div>
+      <div class="selfbill" id="selfBill" hidden></div>
     </div>
     <p class="hint">${t('rateHint')}</p>
   </div>
@@ -1106,7 +1111,7 @@ function renderBuilding() {
     <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${r[2]},${r[1]}">${t('openGmaps')} ↗</a>
     <button class="btn primary" type="button" id="bCsv">${t('exportCsv')}</button>
   </div>
-  <details class="method"><summary>${t('methodTitle')}</summary><p>${t('methodBody')}</p><p>${t('pvoutHere')}${t('sep')}${pv ? pv.toFixed(2) : '—'} kWh/kWp/${lang === 'zh' ? '日' : 'day'}${lang === 'zh' ? '（' : ' ('}${t('perKwp')} ${fmt(m.yieldKwp)} kWh/kWp${t('perYear')}${lang === 'zh' ? '）' : ')'}</p></details>`;
+  <details class="method"><summary>${t('methodTitle')}</summary><p>${t('methodBody')}</p><p>${t('pvoutHere')}${t('sep')}${pv ? pv.toFixed(2) : '—'} kWh/kWp/${lang === 'zh' ? '日' : 'day'}</p></details>`;
   $('bName').textContent = bName(r);
   const update = () => {
     const c = coverOf(j), mm = model(j, c);
@@ -1124,14 +1129,26 @@ function renderBuilding() {
     $('chart').innerHTML = monthlyChart(mm);
     P.querySelectorAll('[data-rmode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rmode === S.rateMode)));
     $('fitBox').hidden = self; $('selfBox').hidden = !self;
-    $('rate').value = mm.rate == null ? '' : mm.rate;
     $('rateTier').textContent = mm.tier ? fill(t('rateTierNow'), {tier: tierLabel(mm.tier), rate: mm.tier[2]}) : t('rateBelowMin');
     if (self) {
+      // 每一行附上算式，並註明「仍需購電」不計入效益，避免被誤讀成剩下的電費帳單
       const row = (k, v, cls) => `<div${cls ? ` class="${cls}"` : ''}><span>${t(k)}</span><span>${v}</span></div>`;
-      $('selfRes').hidden = !su;
-      if (su) $('selfRes').innerHTML = row('selfSave', money(su.savings)) +
-        (su.surplus > 0 ? row('selfSurplus', su.surplusNoTier ? t('selfSurplusNoTier') : money(su.surplusValue)) : '') +
-        row('selfTotal', money(su.total), 'tot');
+      // 試算區用完整金額（不換算成萬），並以四捨五入後的度數列出每一步，讓使用者能自己驗算
+      const f = (k, o) => `<div class="f"><span>${fill(t(k), o)}</span></div>`;
+      const nt = v => 'NT$ ' + fmt(v) + t('perYear');
+      $('selfRes').hidden = !su; $('selfBill').hidden = true;
+      if (su) {
+        const G = Math.round(mm.gen), U = Math.round(su.use), K = Math.min(G, U), X = Math.max(0, G - U), B = Math.max(0, U - G);
+        const sv = Math.round(K * su.price), sp = X > 0 && !su.surplusNoTier ? Math.round(X * mm.rate) : 0;
+        const o = {g: fmt(G), u: fmt(U), p: su.price};
+        $('selfRes').innerHTML = `<p>${t('selfIntro')}</p>` +
+        row('selfSave', nt(sv)) + f(G > U ? 'selfSaveU' : 'selfSaveG', o) +
+        (X > 0 ? row('selfSurplus', su.surplusNoTier ? t('selfSurplusNoTier') : nt(sp)) + (su.surplusNoTier ? '' : f('selfSurplusF', {...o, k: fmt(X), p: mm.rate})) : '') +
+        row('selfTotal', nt(sv + sp), 'tot') + (sp > 0 ? f('selfTotalF', {a: fmt(sv), b: fmt(sp)}) : '');
+        // 用電比發電多時，在結果框下方另立一張卡片，以「裝設前 → 裝設後」電費對比呈現仍需購電的部分；兩者差額即為自用省下電費
+        if (B > 0) { const before = Math.round(U * su.price), after = before - sv;
+          $('selfBill').hidden = false;
+          $('selfBill').innerHTML = row('selfBill', `NT$ ${fmt(before)} → NT$ ${fmt(after)}`) + f('selfBillF', {...o, k: fmt(B)}); } }
     }
     schedule();
   };
