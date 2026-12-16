@@ -84,20 +84,14 @@ input[type=range]{flex:1;min-width:0;width:100%;margin:0;accent-color:var(--acce
 .sub-check input{accent-color:var(--accent);width:16px;height:16px}
 
 /* thematic layers: cascading menu */
-.menu-trigger{width:100%;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;text-align:left;color:var(--ink)}
-.menu-trigger:hover{background:var(--soft)}
-.menu-trigger[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.mt-ico{width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
-.mt-txt{flex:1;min-width:0}
-.mt-txt strong{display:block;font-size:14px}
-.mt-txt small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chev{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);flex:none;transition:transform .15s}
-.menu-trigger[aria-expanded=true] .chev{transform:rotate(-135deg) translateY(-1px)}
-.menu,.submenu{position:absolute;z-index:40;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.16)}
-.menu[hidden],.submenu[hidden]{display:none}
-.menu{width:250px;padding:6px 0}
+/* 主題圖層直接列在面板中；每個圖層的設定仍以浮動選單開啟 */
+.layer-list{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.layer-list .mi + .mi{border-top:1px solid var(--line)}
+.mi:focus-visible{outline:3px solid #e0a21a;outline-offset:-3px}
+.submenu{position:absolute;z-index:40;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.16)}
+.submenu[hidden]{display:none}
 .mi{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;border:0;background:none;padding:8px 14px 8px 16px;text-align:left;color:var(--ink);font-size:14px}
-.mi:hover,.mi:focus-visible,.mi[aria-expanded=true]{background:#f0f2f1;outline:none}
+.mi:hover,.mi[aria-expanded=true]{background:var(--soft)}
 .mi .swatch{width:20px;height:20px;border-radius:5px}
 .mi-txt{flex:1;min-width:0}
 .mi-txt .st{display:block;font-size:11px;font-weight:600;color:var(--faint)}
@@ -331,10 +325,11 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
     <section class="pane" id="pane-layers" role="tabpanel" aria-labelledby="tab-layers">
       <div class="group">
         <div class="section-title" id="thTitle" data-i18n="grpThematic"></div>
-        <button type="button" class="menu-trigger" id="thematicBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="thematicMenu">
-          <span class="mt-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
-          <span class="mt-txt"><strong data-i18n="thPick"></strong><small id="thematicOn"></small></span><span class="chev" aria-hidden="true"></span>
-        </button>
+        <div class="layer-list" id="thematicMenu" role="group" aria-labelledby="thTitle">
+          <button type="button" class="mi" data-sub="buildings" data-layer="buildings" aria-haspopup="true" aria-expanded="false" aria-controls="sub-buildings"><span class="swatch sw-b"></span><span class="mi-txt"><span data-i18n="lyrBuildings"></span><small class="st"><span class="when-on" data-i18n="stOn"></span><span class="when-off" data-i18n="stOff"></span></small></span><span class="arrow" aria-hidden="true"></span></button>
+          <button type="button" class="mi" data-sub="pvout" data-layer="pvout" aria-haspopup="true" aria-expanded="false" aria-controls="sub-pvout"><span class="swatch sw-p"></span><span class="mi-txt"><span data-i18n="lyrPvout"></span><small class="st"><span class="when-on" data-i18n="stOn"></span><span class="when-off" data-i18n="stOff"></span></small></span><span class="arrow" aria-hidden="true"></span></button>
+          <button type="button" class="mi" data-sub="districts" data-layer="districts" aria-haspopup="true" aria-expanded="false" aria-controls="sub-districts"><span class="swatch sw-d"></span><span class="mi-txt"><span data-i18n="lyrDistricts"></span><small class="st"><span class="when-on" data-i18n="stOn"></span><span class="when-off" data-i18n="stOff"></span></small></span><span class="arrow" aria-hidden="true"></span></button>
+        </div>
       </div>
 
       <div class="group">
@@ -349,12 +344,6 @@ dialog::backdrop{background:rgba(20,40,35,.45)}
     <section class="pane" id="pane-building" role="tabpanel" aria-labelledby="tab-building" hidden></section>
     <section class="pane" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview" hidden></section>
 
-    <!-- thematic layers: cascading menu (level 1 = layers, level 2 = that layer's settings) -->
-    <div class="menu" id="thematicMenu" role="menu" aria-labelledby="thTitle" hidden>
-      <button type="button" class="mi" role="menuitem" data-sub="buildings" data-layer="buildings" aria-haspopup="true" aria-expanded="false" aria-controls="sub-buildings"><span class="swatch sw-b"></span><span class="mi-txt"><span data-i18n="lyrBuildings"></span><small class="st"><span class="when-on" data-i18n="stOn"></span><span class="when-off" data-i18n="stOff"></span></small></span><span class="arrow" aria-hidden="true"></span></button>
-      <button type="button" class="mi" role="menuitem" data-sub="pvout" data-layer="pvout" aria-haspopup="true" aria-expanded="false" aria-controls="sub-pvout"><span class="swatch sw-p"></span><span class="mi-txt"><span data-i18n="lyrPvout"></span><small class="st"><span class="when-on" data-i18n="stOn"></span><span class="when-off" data-i18n="stOff"></span></small></span><span class="arrow" aria-hidden="true"></span></button>
-      <button type="button" class="mi" role="menuitem" data-sub="districts" data-layer="districts" aria-haspopup="true" aria-expanded="false" aria-controls="sub-districts"><span class="swatch sw-d"></span><span class="mi-txt"><span data-i18n="lyrDistricts"></span><small class="st"><span class="when-on" data-i18n="stOn"></span><span class="when-off" data-i18n="stOff"></span></small></span><span class="arrow" aria-hidden="true"></span></button>
-    </div>
 
     <div class="submenu" id="sub-buildings" data-layer="buildings" role="group" data-i18n-aria="lyrBuildings" hidden>
       <div class="sm-head"><span class="txt"><strong data-i18n="lyrBuildings"></strong><small data-i18n="lyrBuildingsSub"></small></span><label class="switch"><input type="checkbox" data-toggle="buildings" data-i18n-aria="layerShow"><span></span></label></div>
@@ -424,7 +413,7 @@ const I18N = {
     title:'文山區屋頂太陽能潛力地圖', subtitle:'臺北市文山區 · 建物屋頂光電初步評估', docTitle:'文山區屋頂太陽能潛力地圖',
     searchPh:'搜尋建物名稱、編號或道路', about:'關於本圖',
     tabLayers:'圖層', tabBuilding:'建物資訊', tabOverview:'全區統計',
-    grpThematic:'主題圖層', thPick:'選擇主題圖層', stOn:'已開啟', stOff:'未開啟', layerShow:'顯示圖層', bmEmapSub:'國土測繪中心，含路名與地標', bmPhotoSub:'航空影像，可目視比對屋頂現況', ddNone:'未開啟任何圖層', grpBasemap:'底圖',
+    grpThematic:'主題圖層', stOn:'已開啟', stOff:'未開啟', layerShow:'顯示圖層', bmEmapSub:'國土測繪中心，含路名與地標', bmPhotoSub:'航空影像，可目視比對屋頂現況', grpBasemap:'底圖',
     lyrBuildings:'建物太陽能潛力', lyrBuildingsSub:'{nBld} 棟建物，依發電潛力分級上色',
     hintKwh:'顏色代表「整棟建物一年可發多少電」。屋頂越大，數值越高，適合找大型案場。',
     styleLabel:'顯示方式', styleFill:'填色', styleOutline:'只畫外框（看得到屋頂）',
@@ -508,7 +497,7 @@ const I18N = {
     title:'Wenshan Rooftop Solar Potential', subtitle:'Wenshan District, Taipei · Rooftop PV screening map', docTitle:'Wenshan Rooftop Solar Potential',
     searchPh:'Search building name, ID or road', about:'About',
     tabLayers:'Layers', tabBuilding:'Building', tabOverview:'Overview',
-    grpThematic:'Thematic layers', thPick:'Choose thematic layers', stOn:'On', stOff:'Off', layerShow:'Show layer', bmEmapSub:'NLSC map with road names and landmarks', bmPhotoSub:'Aerial imagery for checking rooftops', ddNone:'No layers on', grpBasemap:'Basemap',
+    grpThematic:'Thematic layers', stOn:'On', stOff:'Off', layerShow:'Show layer', bmEmapSub:'NLSC map with road names and landmarks', bmPhotoSub:'Aerial imagery for checking rooftops', grpBasemap:'Basemap',
     lyrBuildings:'Building solar potential', lyrBuildingsSub:'{nBld} buildings, classed by generation potential',
     hintKwh:'Colour shows how much the whole building could generate in a year. Bigger roofs score higher, which helps find large sites.',
     styleLabel:'Style', styleFill:'Filled', styleOutline:'Outline only (roof visible)',
@@ -941,8 +930,6 @@ function syncLayerUI() {
   document.querySelectorAll('[data-layer]').forEach(el => { const k = el.dataset.layer; el.classList.toggle('on', !!S.layers[k]); });
   document.querySelectorAll('[data-opacity]').forEach(el => el.value = S.opacity[el.dataset.opacity]);
   document.querySelectorAll('[data-basemap]').forEach(el => el.setAttribute('aria-checked', String(el.dataset.basemap === S.basemap)));
-  const on = [['buildings', 'lyrBuildings'], ['pvout', 'lyrPvout'], ['districts', 'lyrDistricts']].filter(([k]) => S.layers[k]).map(q => t(q[1]));
-  $('thematicOn').textContent = on.length ? on.join(lang === 'zh' ? '、' : ', ') : t('ddNone');
   $('bstyle').value = S.style; $('bfilter').value = S.filter;
   $('v2').setAttribute('aria-pressed', String(!S.mode3d)); $('v3').setAttribute('aria-pressed', String(S.mode3d));
   renderLegend();
@@ -981,59 +968,46 @@ function renderLegend() {
   $('lgToggle').onclick = () => { S.legendOpen = !S.legendOpen; renderLegend(); };
 }
 
-/* ---------------- thematic layer menu (cascading) ---------------- */
-// Level 1 lists the three thematic layers; pointing at / clicking one opens level 2 with its switch and settings.
-const tBtn = $('thematicBtn'), tMenu = $('thematicMenu'), mItems = [...tMenu.querySelectorAll('.mi')];
+/* ---------------- thematic layers ---------------- */
+// 三個主題圖層直接列在面板中；點一個圖層，就在旁邊打開它的設定選單（開關、篩選、透明度等）
+const tMenu = $('thematicMenu'), mItems = [...tMenu.querySelectorAll('.mi')];
 const subOf = mi => $('sub-' + mi.dataset.sub);
-// Popups live at <body> level in page coordinates, so they are never clipped by the scrolling side panel and move with the page on phones
-document.body.append(tMenu, ...document.querySelectorAll('.submenu'));
+// Submenus live at <body> level in page coordinates, so they are never clipped by the scrolling side panel and move with the page on phones
+document.body.append(...document.querySelectorAll('.submenu'));
 let openSub = null;
 function placeSub(mi) {
   const sub = subOf(mi); sub.hidden = false;
   const m = tMenu.getBoundingClientRect(), r = mi.getBoundingClientRect(), sw = sub.offsetWidth, sh = sub.offsetHeight;
   let left, top = Math.max(8, Math.min(r.top - 6, innerHeight - sh - 8));
-  if (innerWidth - m.right >= sw + 12) left = m.right + 4;                 // room on the right (desktop)
-  else if (m.left >= sw + 12) left = m.left - sw - 4;                       // else on the left
-  else { left = Math.max(8, Math.min(m.left, innerWidth - sw - 8)); top = m.bottom + 6; } // phone: below the whole menu, items stay tappable
+  if (innerWidth - m.right >= sw + 12) left = m.right + 8;                 // room on the right (desktop: over the map)
+  else { left = Math.max(8, Math.min(m.left, innerWidth - sw - 8)); top = r.bottom + 6; } // phone: below the item
   sub.style.left = left + scrollX + 'px'; sub.style.top = top + scrollY + 'px';
 }
-function closeSub() { if (!openSub) return; subOf(openSub).hidden = true; openSub.setAttribute('aria-expanded', 'false'); openSub = null; }
+function closeSub(focusItem) { if (!openSub) return; const mi = openSub; subOf(mi).hidden = true; mi.setAttribute('aria-expanded', 'false'); openSub = null; if (focusItem) mi.focus(); }
 function showSub(mi, focus) {
   if (openSub !== mi) { closeSub(); openSub = mi; mi.setAttribute('aria-expanded', 'true'); placeSub(mi); }
   if (focus) subOf(mi).querySelector('input, select')?.focus();
 }
-function openMenu(focusFirst) {
-  tMenu.hidden = false; tBtn.setAttribute('aria-expanded', 'true');
-  tMenu.style.width = Math.max(250, Math.min(tBtn.offsetWidth, innerWidth - 16)) + 'px';  // line up with the button
-  const r = tBtn.getBoundingClientRect(), w = tMenu.offsetWidth, h = tMenu.offsetHeight;
-  let top = r.bottom + 6; if (top + h > innerHeight - 8 && r.top - h - 6 >= 8) top = r.top - h - 6;
-  tMenu.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + scrollX + 'px'; tMenu.style.top = top + scrollY + 'px';
-  if (focusFirst) mItems[0].focus();
-}
-function closeMenu(focusBtn) { closeSub(); tMenu.hidden = true; tBtn.setAttribute('aria-expanded', 'false'); if (focusBtn) tBtn.focus(); }
-tBtn.addEventListener('click', () => tMenu.hidden ? openMenu(false) : closeMenu(false));
-tBtn.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(true); } });
 mItems.forEach((mi, i) => {
-  mi.addEventListener('mouseenter', () => showSub(mi, false));
-  mi.addEventListener('click', e => showSub(mi, e.detail === 0));           // keyboard (Enter/Space) moves focus into the submenu
+  mi.addEventListener('click', e => openSub === mi && e.detail !== 0 ? closeSub() : showSub(mi, e.detail === 0));  // click again to close; Enter/Space moves focus into the menu
   mi.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mItems[(i + (e.key === 'ArrowDown' ? 1 : mItems.length - 1)) % mItems.length].focus(); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); showSub(mi, true); }
-    else if (e.key === 'ArrowLeft' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+    else if (e.key === 'Escape' && openSub) { e.preventDefault(); e.stopPropagation(); closeSub(true); }
   });
 });
 document.querySelectorAll('.submenu').forEach(sub => sub.addEventListener('keydown', e => {
   const tag = e.target.tagName, typ = e.target.type;
-  if (e.key === 'Escape' || (e.key === 'ArrowLeft' && tag !== 'SELECT' && typ !== 'range')) { e.preventDefault(); e.stopPropagation(); const mi = openSub; closeSub(); mi && mi.focus(); }
+  if (e.key === 'Escape' || (e.key === 'ArrowLeft' && tag !== 'SELECT' && typ !== 'range')) { e.preventDefault(); e.stopPropagation(); closeSub(true); }
 }));
 document.addEventListener('pointerdown', e => {
-  if (tMenu.hidden || tBtn.contains(e.target) || tMenu.contains(e.target) || e.target.closest('.submenu')) return;
-  closeMenu(false);
+  if (!openSub || tMenu.contains(e.target) || e.target.closest('.submenu')) return;
+  closeSub();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tMenu.hidden) closeMenu(true); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && openSub) closeSub(true); });
 let menuW = innerWidth;  // phones fire resize when the address bar hides; only a width change closes the menu
-addEventListener('resize', () => { if (innerWidth !== menuW) { menuW = innerWidth; if (!tMenu.hidden) closeMenu(false); } });
-$('pane-layers').addEventListener('scroll', () => { if (!tMenu.hidden) closeMenu(false); });
+addEventListener('resize', () => { if (innerWidth !== menuW) { menuW = innerWidth; closeSub(); } });
+$('pane-layers').addEventListener('scroll', () => closeSub());
 
 // Basemap list behaves as a radio group: arrow keys move the choice
 const bmBtns = [...document.querySelectorAll('.bm-list [data-basemap]')];
