@@ -137,8 +137,8 @@ input[type=range]{flex:1;min-width:0;width:100%;margin:0;accent-color:var(--acce
 .kpi.sun,.ov-kpi.sun{background:var(--sun-soft);border-color:var(--sun-line)}
 .kpi small{display:block;color:var(--muted);font-size:12px}
 .kpi strong{display:block;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}
-.kpi.sun strong{font-size:24px}
-.kpi.sun strong span{display:block;font-weight:400;line-height:1.3}
+.kpi.sun strong{font-size:22px}
+.kpi.sun strong span{font-size:.5em;font-weight:400;margin-left:3px}
 .kpi span{font-size:12px;color:var(--muted)}
 .control{margin-top:14px}
 .control .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px}
@@ -970,6 +970,19 @@ function renderLegend() {
   $('lgToggle').onclick = () => { S.legendOpen = !S.legendOpen; renderLegend(); };
 }
 
+/* 發電量／經濟價值卡片：數字與單位同一行，字級自動縮到放得下 */
+function fitKpis() {
+  const els = [$('kGen'), $('kVal')].filter(e => e && e.offsetParent);
+  if (!els.length) return;
+  els.forEach(e => e.style.fontSize = '');
+  const ratio = Math.min(1, ...els.map(e => e.clientWidth / e.scrollWidth));
+  if (ratio >= 1) return;
+  let px = Math.max(13, Math.floor(22 * ratio * 2) / 2);
+  const set = () => els.forEach(e => e.style.fontSize = px + 'px'); set();
+  while (px > 13 && els.some(e => e.scrollWidth > e.clientWidth)) { px -= 0.5; set(); }  // 單位的固定間距會讓比例略有誤差，再微調到確實放得下
+}
+// 面板拉寬拉窄、或從別的分頁切回建物資訊時重新計算（隱藏的分頁量不到寬度）
+const kpiRO = new ResizeObserver(() => fitKpis()); kpiRO.observe(document.querySelector('.side')); kpiRO.observe($('pane-building') || document.querySelector('.side'));
 /* ---------------- thematic layers ---------------- */
 // 三個主題圖層直接列在面板中；點一個圖層，就在旁邊打開它的設定選單（開關、篩選、透明度等）
 const tMenu = $('thematicMenu'), mItems = [...tMenu.querySelectorAll('.mi')];
@@ -1092,12 +1105,13 @@ function renderBuilding() {
   $('bName').textContent = bName(r);
   const update = () => {
     const c = coverOf(j), mm = model(j, c);
-    // 發電量與經濟價值並排：數字大字一行，單位（萬 kWh/年、萬/年、million/yr）小字放在下一行
+    // 發電量與經濟價值並排：數字大字，單位（萬 kWh/年、萬/年、million/yr）小字接在同一行
     const unitSmall = (el, txt) => { el.textContent = ''; const m = txt.match(/^((?:NT\$ )?[\d.,]+)\s*(.+)$/); el.append(m ? m[1] : txt); if (m) { const u = document.createElement('span'); u.textContent = m[2]; el.append(u); } };
     unitSmall($('kGen'), energy(mm.gen));
     $('kGenSub').textContent = `${t('perKwp')} ${fmt(mm.yieldKwp)} kWh/kWp${t('perYear')}`;
     const self = S.rateMode === 'self', su = self ? selfUse(j, mm) : null;
     unitSmall($('kVal'), money(self ? su && su.total : mm.value));
+    fitKpis(); requestAnimationFrame(fitKpis);  // 再量一次：其餘內容畫完後面板可能出現捲軸、寬度變窄
     $('kValSub').textContent = t(self ? (su ? 'valNoteSelf' : 'selfNeed') : mm.value == null ? 'rateBelowMinShort' : 'valNote');
     $('kCap').textContent = capacity(mm.cap);
     $('kArea').textContent = `${t('panelArea')} ${fmt(mm.area, 1)} m²`;
